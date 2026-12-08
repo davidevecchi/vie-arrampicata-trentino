@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vie di arrampicata in Trentino</title>
+<style>
+body{font:14px system-ui,sans-serif;margin:0;padding:1em;background:#fde6cf;color:#333}
+h1{font-size:1.3em;margin:0 0 .5em}
+.row{display:flex;flex-wrap:wrap;gap:1em;margin:.8em 0}
+.card{background:#fff8;padding:.6em;border-radius:6px}
+.hist{display:flex;align-items:flex-end;height:110px;gap:1px;overflow-x:auto}
+.hist div{flex:1 0 12px;text-align:center;font-size:9px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.hist i{display:block;min-height:1px}
+.lab{display:flex;gap:1px;font-size:9px;overflow-x:auto}.lab span{flex:1 0 12px;text-align:center}
+.sl{display:flex;align-items:center;gap:.5em;margin:.2em 0}.sl b{min-width:11em}
+.sl input{flex:1}
+label{display:flex;flex-direction:column;font-size:12px}select{min-width:12em;padding:.3em}
+.bar{display:flex;align-items:center;gap:.4em;font-size:12px}.bar i{display:block;height:10px;background:#888}
+.bar span{min-width:9em}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:3px 6px;border-bottom:1px solid #0002;text-align:left}
+th{cursor:pointer;position:sticky;top:0;background:#fde6cf}
+</style>
+<h1>Vie di arrampicata in Trentino <small id="n"></small></h1>
+<div id="sliders" class="card"></div>
+<div class="row" id="hists"></div>
+<div class="row" id="sels"></div>
+<div class="row" id="stats"></div>
+<table><thead></thead><tbody></tbody></table>
+<script>
+// scale ordinate dei gradi: indice = difficoltà
+const R = "I II III IV V VI VII VIII IX X".split(" ");
+const SCALES = {
+  uiaa: {name: "UIAA", color: "#2da44e", list: R.flatMap(r => [r + "-", r, r + "+"])},
+  fr:   {name: "Francese", color: "#ff6a00", list: [4,5,6,7,8].flatMap(n => ["a","a+","b","b+","c","c+"].map(l => n + l))},
+  art:  {name: "Artificiale", color: "#666", list: ["A0","A1","A2","A3","A4"]},
+};
+const FILTERS = ["Monti","Gruppo","Parete","Settore","Giudizio su"];
+let rows = [], range = {}, sel = {}, sortCol = "Via", sortDir = 1;
+
+// grado massimo per scala, da G. libera + G. obbligato
+function parse(r) {
+  r.g = {};
+  for (const t of (r["G. libera"] + "," + r["G. obbligato"]).split(",")) {
+    const g = t.trim();
+    for (const [k, s] of Object.entries(SCALES)) {
+      const i = s.list.indexOf(g);
+      if (i >= 0) r.g[k] = Math.max(r.g[k] ?? -1, i);
+    }
+  }
+}
+
+// vero se la via passa tutti i filtri, tranne `skip`
+// slider a fondo scala = nessun filtro; altrimenti la via deve avere un grado nel range
+function ok(r, skip) {
+  for (const k in SCALES) {
+    if (k === skip) continue;
+    const [a, b] = range[k], max = SCALES[k].list.length - 1;
+    if (a === 0 && b === max) continue;
+    if (r.g[k] === undefined || r.g[k] < a || r.g[k] > b) return false;
+  }
+  return FILTERS.every(f => f === skip || !sel[f] || r[f] === sel[f]);
+}
+const pick = skip => rows.filter(r => ok(r, skip));
+const count = (rs, f) => { const m = {}; for (const r of rs) if (r[f]) m[r[f]] = (m[r[f]] || 0) + 1; return m; };
+const num = (rs, f) => rs.map(r => parseFloat(r[f])).filter(x => !isNaN(x));
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+function bars(m, n = 10) {
+  const e = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n), top = e[0]?.[1] || 1;
+  return e.map(([k, v]) => `<div class="bar"><span>${k}</span><i style="width:${v / top * 120}px"></i>${v}</div>`).join("");
+}
+
+function render() {
+  const cur = pick();
+  document.getElementById("n").textContent = `(${cur.length} / ${rows.length})`;
+  // istogrammi: ignorano il proprio slider
+  hists.innerHTML = Object.entries(SCALES).map(([k, s]) => {
+    const c = {}; for (const r of pick(k)) if (r.g[k] !== undefined) c[r.g[k]] = (c[r.g[k]] || 0) + 1;
+    const top = Math.max(1, ...Object.values(c)), [a, b] = range[k];
+    return `<div class="card" style="flex:${s.list.length}"><b style="color:${s.color}">${s.name}</b>
+      <div class="hist">${s.list.map((g, i) => `<div style="color:${s.color};opacity:${i >= a && i <= b ? 1 : .3}">${c[i] || 0}<i style="height:${(c[i] || 0) / top * 80}px;background:${s.color}"></i></div>`).join("")}</div>
+      <div class="lab">${s.list.map(g => `<span style="color:${s.color}">${g}</span>`).join("")}</div></div>`;
+  }).join("");
+  // menu a cascata con conteggi
+  sels.innerHTML = FILTERS.map(f => {
+    const m = count(pick(f), f);
+    return `<label>${f.replace(" su","")} (${Object.keys(m).length})<select data-f="${f}"><option value="">tutti</option>` +
+      Object.keys(m).sort().map(v => `<option value="${v}"${sel[f] === v ? " selected" : ""}>${v} (${m[v]})</option>`).join("") + `</select></label>`;
+  }).join("");
+  // statistiche
+  const dev = num(cur, "Disl+ totale"), t = num(cur, "Min. via"), sv = num(cur, "Sviluppo");
+  const avg = a => a.length ? Math.round(sum(a) / a.length) : "–";
+  stats.innerHTML = `<div class="card"><b>Totali</b><br>Vie: ${cur.length}<br>Sviluppo totale: ${sum(sv)} m<br>Dislivello medio: ${avg(dev)} m<br>Durata media: ${avg(t)} min</div>
+    <div class="card"><b>Esposizione</b>${bars(count(cur, "Esposizione"), 8)}</div>
+    <div class="card"><b>Comune (top 10)</b>${bars(count(cur, "Comune"))}</div>
+    <div class="card"><b>Giudizio</b>${bars(count(cur, "Giudizio su"))}</div>`;
+  // tabella
+  const cols = ["Via","Parete","Comune","G. libera","G. obbligato","Sviluppo","Giudizio"];
+  document.querySelector("thead").innerHTML = "<tr>" + cols.map(c => `<th data-c="${c}">${c}</th>`).join("") + "</tr>";
+  const cmp = (a, b) => (isNaN(a[sortCol]) || isNaN(b[sortCol]) ? String(a[sortCol]).localeCompare(b[sortCol]) : a[sortCol] - b[sortCol]) * sortDir;
+  document.querySelector("tbody").innerHTML = [...cur].sort(cmp).map(r =>
+    `<tr>${cols.map(c => `<td>${c === "Via" ? `<a href="${r.Url}" target="_blank">${r[c]}</a>` : r[c]}</td>`).join("")}</tr>`).join("");
+}
+
+// sliders: due range (min, max) per scala
+function initSliders() {
+  sliders.innerHTML = Object.entries(SCALES).map(([k, s]) => {
+    const m = s.list.length - 1; range[k] = [0, m];
+    return `<div class="sl"><b style="color:${s.color}">${s.name}: <span id="v${k}"></span></b>
+      <input type="range" min="0" max="${m}" value="0" data-k="${k}" data-i="0">
+      <input type="range" min="0" max="${m}" value="${m}" data-k="${k}" data-i="1"></div>`;
+  }).join("");
+  const show = k => document.getElementById("v" + k).textContent = SCALES[k].list[range[k][0]] + " – " + SCALES[k].list[range[k][1]];
+  for (const k in SCALES) show(k);
+  sliders.oninput = e => {
+    const {k, i} = e.target.dataset, v = +e.target.value, r = range[k];
+    r[i] = v;
+    if (r[0] > r[1]) { r[1 - i] = v; sliders.querySelector(`[data-k=${k}][data-i="${1 - i}"]`).value = v; } // i due cursori non si incrociano
+    show(k); render();
+  };
+}
+
+sels.onchange = e => {
+  sel[e.target.dataset.f] = e.target.value;
+  render();
+};
+document.querySelector("thead").onclick = e => {
+  const c = e.target.dataset.c; if (!c) return;
+  sortDir = c === sortCol ? -sortDir : 1; sortCol = c; render();
+};
+
+fetch("vie.tsv").then(r => r.text()).then(t => {
+  const [h, ...ls] = t.trim().split("\n").map(l => l.split("\t"));
+  rows = ls.map(l => Object.fromEntries(h.map((k, i) => [k, (l[i] || "").trim()])));
+  rows.forEach(parse);
+  initSliders(); render();
+});
+</script>
+</html>
