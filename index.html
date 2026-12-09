@@ -247,6 +247,7 @@ select:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .menu .grp>button::after{content:"›";padding-left:8px;color:var(--text3)}
 .menu .subs{display:none;position:fixed;min-width:180px;max-height:calc(100vh - 12px);overflow:auto;border:1px solid var(--c);background:var(--card)}
 .menu.zm{max-height:min(680px,85vh)} /* primo livello delle zone: tutti i gruppi senza scorrere */
+.menu .grp:has(.subs .on)>button{color:var(--red)} /* zone sopra quella scelta: il percorso in rosso */
 .menu .grp:hover>.subs{display:block}.menu .grp:hover>button{color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}
 .menu button.ph{color:var(--text3)} /* segnaposto (prima voce) grigio in tutti i menu */
 .menu button:has(.n){display:flex;align-items:center}.menu .n{order:1;margin-left:auto;padding-left:16px;color:var(--text3)} /* numero di vie a destra; la › dei gruppi resta dopo il nome */
@@ -736,7 +737,7 @@ function render() {
   // [id, etichetta (tenue), valore]
   // tipo e grado come nella frase: una fascia di grado è un chip solo, anche se tocca UIAA e francese
   const band = askBand(), sc = askScales();
-  if (S.off.size) chips.push(["off", "Tipo", tipoLab()]);
+  if (S.off.size) chips.push(["off", "Stile", tipoLab()]);
   if (band) chips.push(["grado", "Grado", BANDS[band].l]);
   for (const k in DIMS) if (!S.off.has(k) && active(k) && !(band && sc.includes(k))) chips.push([k, DIMS[k].name, rangeLabel(k)]);
   for (const f of SELECTS) if (S.sel[f]) chips.push(["sel:" + f, f, S.sel[f]]);
@@ -819,9 +820,9 @@ const BANDS = [ // fasce di grado; UIAA e francese insieme, così cambiare tipo 
 const EXPS = [["qualsiasi lato", []], ["Sud", ["Sud", "Sud-Est", "Sud-Ovest"]], ["Est", ["Est", "Nord-Est", "Sud-Est"]],
   ["Ovest", ["Ovest", "Nord-Ovest", "Sud-Ovest"]], ["Nord", ["Nord", "Nord-Est", "Nord-Ovest"]]];
 const TIMES = [["qualsiasi tempo"], ["fretta (< 3h)", 0, 180], ["mezzo dì (3–5h)", 180, 300], ["giornata (5–8h)", 300, 480], ["24 ore (8–24h)", 480]]; // fasce disgiunte: da lo incluso a hi escluso
-const TIPI = [["", "di qualsiasi tipo"], ["uiaa", "alpinistica"], ["fr", "sportiva"], ["art", "artificiale"]];
+const TIPI = [["", "di qualsiasi stile"], ["uiaa", "alpinistica"], ["fr", "sportiva"], ["art", "artificiale"]];
 const askScales = () => S.off.size === 2 && !S.off.has("art") ? ["art"] : ["uiaa", "fr"].filter(k => !S.off.has(k)); // scale della parola "grado"
-const tipoLab = () => TIPI.filter(([k]) => k && !S.off.has(k)).map(t => t[1]).join(" o ") || "nessun tipo";
+const tipoLab = () => TIPI.filter(([k]) => k && !S.off.has(k)).map(t => t[1]).join(" o ") || "nessuno stile";
 // fascia della frase che descrive i gradi: "" = nessun grado scelto, undefined = nessuna fascia
 const askBand = () => { const sc = askScales(); if (sc.every(k => !active(k))) return ""; const i = BANDS.findIndex(b => b[sc[0]] && sc.every(k => same(bandRange(k, b[k]), S.range[k]))); return i < 0 ? undefined : String(i); };
 const bandRange = (k, [lo, hi]) => [gi(k, lo), gi(k, hi)];
