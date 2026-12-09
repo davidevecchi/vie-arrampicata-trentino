@@ -17,24 +17,22 @@
   --head:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --data:var(--body);
   /* scala tortora: 10 gradini dal bianco (t0) a "Filtri" (t9), luminosità OKLCH con passo crescente (più fitto verso il bianco), tono uniforme (H 75, croma 0,026; 0,021 nel tema scuro; vicino al bianco quanto ci sta); t10 = testo. Tutto il resto pesca da qui */
   --t0:#ffffff; --t1:#fff7ed; --t2:#fbeede; --t3:#eee2d1; --t4:#dbcfbe; --t5:#c4b8a8; --t6:#a99d8e; --t7:#8a7e70; --t8:#675c4e; --t9:#42382a; --t10:#292013;
-  --bg:var(--t1); --card:var(--t0); --side:var(--t2); --warm:var(--t3); --line:var(--t5); --edge:var(--t5); --sector:var(--t3); --grid:var(--t2); --hl:var(--t2); --well:var(--t1);
+  --bg:var(--t1); --card:var(--t0); --edge:var(--t5); --sector:var(--t3); --hl:var(--t2); --well:var(--t1);
   /* testo: t10, stesso tono della scala ma un gradino a parte; secondario t9, note t8 (6,5:1 sul bianco; t7 non basta) */
   --text:var(--t10); --text2:var(--t9); --text3:var(--t8);
   /* arcobaleno di 6 tinte (OKLCH H 25 rosso, 60 arancio, 95 giallo, 145 verde, 255 blu, 315 viola): croma simile, luminosità più alta per il giallo, così nessuna tinta è spenta o accesa più delle altre. Contrasto testo su bianco ≥ 4,5:1 per rosso, verde, blu, viola (gradi); ≥ 3:1 per arancio e giallo (solo parole grandi e segni) */
   --c1:#b81c1e; --c2:#cb7310; --c3:#af9313; --c4:#0e8626; --c5:#0a67c5; --c6:#964bb4;
-  --uiaa:var(--c4); --fr:var(--c2); --art:var(--c6); --accent:var(--c5); --sel:var(--c1); --red:var(--c1);
-  /* barra della giornata e parole della frase */ --avv:var(--t7); --ink:var(--t9); --disc:var(--t6); --sun:var(--red); --t-tipo:var(--c2); --t-grado:var(--c4); --t-exp:var(--c3); --t-time:var(--c5); --t-zone:var(--c1);
+  --uiaa:var(--c4); --fr:var(--c2); --art:var(--c6); --accent:var(--c5); --red:var(--c1);
+  /* barra della giornata e parole della frase */ --avv:var(--t7); --ink:var(--t9); --disc:var(--t6); --sun:var(--red); --t-tipo:var(--c2); --t-grado:var(--c4); --t-exp:var(--c3); --t-time:var(--c5); --t-zone:var(--c1); --zone-ink:#ca322e; /* parola "zona" sul titolo scuro: --c1 un poco più chiaro (OKLCH L +0,05, stessi croma e tinta), 2,2:1 su t9 invece di 1,8:1; il menu resta rosso --c1 */
   /* esposizione, da N (0) a S (4): tinte di "plasma" (matplotlib) a luminosità OKLCH costante, così nessun colore pesa più degli altri */ --e0:#8f5de7; --e1:#b34dc8; --e2:#ce3e98; --e3:#de3950; --e4:#c65f06;
-  --shadow:none;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
 --t0:#221b11; --t1:#1e170e; --t2:#2c241a; --t3:#3d362b; --t4:#524a3f; --t5:#696055; --t6:#82796d; --t7:#9d9387; --t8:#bab0a3; --t9:#d9cfc1; --t10:#f7eddf;
-  --bg:var(--t1); --card:var(--t0); --side:var(--t2); --warm:var(--t3); --line:var(--t5); --edge:var(--t5); --sector:var(--t3); --grid:var(--t2); --hl:var(--t2); --well:var(--t3);
+  --bg:var(--t1); --card:var(--t0); --edge:var(--t5); --sector:var(--t3); --hl:var(--t2); --well:var(--t3);
   --text:var(--t10); --text2:var(--t9); --text3:var(--t8);
   --c1:#f90a1f; --c2:#fd9d44; --c3:#ebc831; --c4:#6ed274; --c5:#56a0fc; --c6:#ca83e9;
-  --avv:var(--t7); --ink:var(--t9); --disc:var(--t6); --e0:#b595fd; --e1:#da84ec; --e2:#f57ac0; --e3:#fd7e85; --e4:#fd8635;
-  --shadow:none;
+  --avv:var(--t7); --ink:var(--t9); --disc:var(--t6); --zone-ink:var(--c1); --e0:#b595fd; --e1:#da84ec; --e2:#f57ac0; --e3:#fd7e85; --e4:#fd8635;
 }
 *{box-sizing:border-box;scrollbar-width:none} ::-webkit-scrollbar{display:none} /* niente barre di scorrimento: si scorre lo stesso */
 html,body{margin:0}
@@ -42,52 +40,46 @@ body{background:var(--bg);color:var(--text);font:14px/1.5 var(--body);font-featu
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 [hidden]{display:none!important}
-/* cifre tabellari dove i numeri stanno in colonna o cambiano mentre sposti uno slider */
 
-/* layout: filtri a sinistra (sticky), risultati a destra */
-.app{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh}
-#side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-right:1px solid var(--edge);padding:18px 18px 90px}
-main{padding:0 28px 40px;min-width:0}
+/* layout: zone a sinistra (fisse), risultati a destra; --m = un solo margine: bordi della pagina e spazio tra zone e contenuto */
+.app{--m:32px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:var(--m);align-items:start;padding:var(--m)}
+#side{position:sticky;top:var(--m);max-height:calc(100vh - 2*var(--m));overflow-y:auto;background:var(--card);border:1px solid var(--edge)}
+main{min-width:0}
 
 /* sidebar */
-.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.side-head b{font:600 18px var(--head);letter-spacing:-.01em}
+.side-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--edge)}
+.side-head b{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
 .side-head div{display:flex;gap:10px;align-items:center}
-.sec{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--text2);margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--edge)}
-.sec .link{float:right;text-transform:none;letter-spacing:0;font:400 12px var(--body)}.sec .link.ms{font-family:"Material Symbols Sharp";font-size:18px}
-input[type=search],select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--edge);border-radius:0;padding:8px 10px;width:100%}
-input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.switch{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;cursor:pointer}
-.switch input{appearance:none;-webkit-appearance:none;width:34px;height:20px;border-radius:10px;background:var(--grid);position:relative;margin:0;cursor:pointer;flex:none;transition:background .15s}
-.switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px #0003;transition:left .15s}
-.switch input:checked{background:var(--accent)}.switch input:checked::after{left:16px}
+select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--edge);border-radius:0;padding:8px 10px;width:100%}
+select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+/* caselle di spunta: icone Material Symbols (check_box / check_box_outline_blank), grigie da spente, del colore della scala da accese; tutta l'intestazione è cliccabile */
+.switch{display:flex;align-items:center;gap:8px;flex:none;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:0;position:relative;margin:0;cursor:pointer;flex:none}
+.switch input::after{content:"check_box_outline_blank";position:absolute;inset:0;font-size:22px;color:var(--t8)}
+.switch input:checked::after{content:"check_box";color:var(--c,var(--accent))}
 .switch input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.switch small{color:var(--text3)}
+.switch .nm{font:600 15px var(--head);color:var(--text)}
 
-.card{background:var(--card);border:1px solid var(--edge);border-radius:0;padding:12px 14px;box-shadow:var(--shadow);min-width:0}
-.card header{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}
-.card header b{flex:1;display:flex;align-items:center;gap:7px;font:600 15px var(--head)}
-.card header .key{width:10px;height:10px;border-radius:0;background:var(--c)}
-.rng{color:var(--text2);font:12px var(--data)}
+.card{min-width:0}
 .link{color:var(--text3);font-size:12px}.link.ms{font-size:18px;vertical-align:middle}.link:hover{color:var(--text)}
 #shuffle{vertical-align:-4px;line-height:0;margin-left:8px}#shuffle .ms{display:block;font-size:22px;color:var(--red);transform:rotate(12deg);transition:transform .25s}#shuffle:hover .ms{transform:rotate(-8deg)}#shuffle:active .ms{transform:rotate(90deg)}
-#grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:700px){#grades{grid-template-columns:1fr}}#nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 48px}
+#grades{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,2fr)}#nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .hist{display:flex;align-items:flex-end;height:70px;border-bottom:1px solid var(--edge)}
 .col{flex:1 1 0;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
 .col i{display:block;width:calc(100% - 2px);background:var(--c);transition:height .25s ease,opacity .15s;position:relative}
 /* colonna ombreggiata: conteggio originale, su tutte le vie senza filtri */
-.col i.all{position:absolute;bottom:0;opacity:.16}
-.col.off i:not(.all){opacity:.25}
+.col i.all{position:absolute;bottom:0;background:var(--t4)}
+.col.off i:not(.all){opacity:0}
 .col:hover i:not(.all){filter:brightness(1.15)}
 /* asse: una colonna per grado, tutte larghe uguali; etichetta solo per i gradi senza + o - */
 .axis{display:flex}
-.axis span{flex:1 1 0;min-width:0;display:flex;justify-content:center;font:11px var(--data);color:var(--text2);padding-top:4px;white-space:nowrap}
-.axis span.out{color:var(--text3)}
+.axis span{flex:1 1 0;min-width:0;display:flex;justify-content:center;font:11px var(--data);color:var(--text3);padding-top:4px;white-space:nowrap}
+.axis span.out{opacity:.5}
 
 /* doppio slider: con l'istogramma i pollici sono centrati sulla prima e sull'ultima colonna */
 .dual{position:relative;height:24px;margin:4px calc(50% / var(--n) - 9px) 0}
-.dual .track{position:absolute;left:9px;right:9px;top:10px;height:4px;border-radius:2px;background:var(--grid)}
+.dual .track{position:absolute;left:9px;right:9px;top:10.5px;height:3px;border-radius:2px;background:var(--t5)}
 .dual .fill{position:absolute;top:0;bottom:0;background:var(--c);border-radius:2px}
 .dual input{position:absolute;inset:0;width:100%;height:24px;margin:0;appearance:none;-webkit-appearance:none;background:none;pointer-events:none}
 /* pollice = barretta piatta come le colonne dell'istogramma; 18px di ingombro (serve all'allineamento), disegnata larga 5px con clip-path */
@@ -97,16 +89,12 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .dual input::-moz-range-track{background:none}
 
 /* scala esclusa: grafico spento, slider bloccato */
-.switch.sm{margin:0;gap:0}
-.switch.sm input{width:28px;height:16px}.switch.sm input::after{width:12px;height:12px}.switch.sm input:checked::after{left:14px}
-.switch.sm input:checked{background:var(--c)}
 .grade .cnt{color:var(--text3);font-weight:400;font-size:12px}
 .grade.excluded .hist,.grade.excluded .dual{--c:var(--t5)} /* scala esclusa: colonne e slider in t5, sopra le colonne "tutte le vie" (t4) */
 .grade.excluded .dual input{pointer-events:none}
 .grade.excluded .dual input::-webkit-slider-thumb{pointer-events:none}
 .grade.excluded .dual input::-moz-range-thumb{pointer-events:none}
 .grade.excluded .cnt{font-size:0}.grade.excluded .cnt::after{content:"· escluse";font-size:12px}
-
 
 .show-btn{display:none}
 
@@ -123,59 +111,62 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .chip:hover{background:var(--t4);color:var(--text)}.chip::after{content:"✕";color:var(--text3);font-size:11px;transition:color .15s}.chip:hover::after{color:var(--red)}
 .chip:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
-
+.toolbar:has(.chips:empty){display:none} /* senza filtri attivi niente fascia vuota */
 .toolbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:14px;color:var(--text2)}
-.toolbar label{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--text3);white-space:nowrap}
-/* ordinamento: select e verso in un solo controllo, stessa altezza dei chip */
-.sortbox{display:flex}
-.sortbox select{appearance:none;width:auto;height:30px;padding:0 30px 0 10px;font:500 16px var(--head);letter-spacing:-.01em;--c:var(--text)} /* font e --c come il menu .menu che apre */
-.sortbox .btn{width:30px;height:30px;padding:0;border-left:0;font-size:15px;line-height:1}
+/* ordinamento nella cella sinistra dell'intestazione: select e verso in un solo controllo */
+/* testo come le altre intestazioni (12px maiuscolo): "ORDINA PER: NOME ⌄ ↑", senza riquadro; fondo tenue al passaggio */
+.sorth{container-type:inline-size;display:flex;align-items:baseline;gap:8px}@container (max-width:250px){.sorth label{display:none}} /* colonna stretta: resta solo il menu */.sorth label{color:var(--text3);white-space:nowrap}
+.sortbox{display:flex;align-items:baseline;gap:2px}
+.sortbox select{appearance:none;field-sizing:content;width:auto;height:auto;margin:-3px 0;padding:3px 20px 3px 4px;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--text);cursor:pointer;--c:var(--text)} /* --c: colore del menu .menu che apre */
+.sortbox .btn{margin:-3px 0;padding:3px 5px;border:0;background:none;font-size:13px;line-height:1;color:var(--text)}
+.sortbox select:hover,.sortbox select.open,.sortbox .btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 
 /* lista vie: <details> nativo, una riga = summary */
 /* filtri attivi, ordinamento e intestazione restano in alto insieme; l'intestazione chiude in alto la scheda della lista */
 .list-head{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:8px;margin-top:-8px}
 .list{overflow:clip;border-bottom:2px solid var(--ink)} /* chiude la tabella come la riga d'intestazione .row; clip e non hidden: hidden toglie lo sticky alle intestazioni di parete */
-.row,.route>summary{display:grid;grid-template-columns:minmax(0,1fr) var(--r-grade,160px) var(--r-len,80px) minmax(150px,.48fr) var(--esp,64px); /* larghezze da fitCols */gap:clamp(14px,1.8vw,32px); /* stesso spazio tra tutte le colonne, cresce con lo schermo */align-items:center;padding:20px 20px}
-.row{padding-top:12px;padding-bottom:10px;align-items:end;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--text2);border-bottom:2px solid var(--ink)}
+/* righe, intestazione e fasce di parete: le stesse colonne, così grado ed esposizione cadono sotto le intestazioni */
+.row,.route>summary,.gh{display:grid;grid-template-columns:minmax(0,1fr) var(--r-grade,160px) var(--r-len,80px) var(--r-tot,64px) var(--r-bar,150px) var(--esp,64px); /* colonne larghe quanto il contenuto più largo (fitCols), la barra quanto la sua legenda; lo spazio in più va al nome */gap:clamp(12px,1.2vw,32px); /* stesso spazio tra tutte le colonne, cresce con lo schermo */align-items:center}
+.row{padding:8px 16px 8px 12px;align-items:end;font:600 12px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--text2);border-bottom:2px solid var(--ink)}
 .route{border-bottom:1px solid var(--edge)}
 .route:last-child{border-bottom:0}
-.route>summary{list-style:none;cursor:pointer;padding-block:28px}
+.route>summary{list-style:none;cursor:pointer;padding:10px 16px 10px 12px;height:64px} /* tutte le righe uguali; stessi margini della fascia e dell'intestazione: le stesse colonne, al pixel. A destra 16px, come il nome della via a sinistra (12 + 4) */
 .route>summary::-webkit-details-marker{display:none}
 .route>summary:hover{background:var(--hl)}
 .route[open]>summary{background:var(--hl)}
 .r-name b{display:block;font:700 16px/1.3 var(--head);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{color:var(--text2);font-size:13px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r-name .via{font-weight:600}.r-name .set{font-weight:400;font-size:14px}
-.gh{position:sticky;top:calc(var(--lh,0px) - 1px);z-index:1;display:flex;align-items:center;gap:10px;min-height:64px;padding:0 20px;background:var(--sector);font:700 14px var(--body)} /* fissa sotto l'intestazione della lista; -1px: la linea sopra la fascia sta sotto l'intestazione, senza spazio */
+.gh{position:sticky;top:calc(var(--lh,0px) - 1px);z-index:1;width:100%;min-height:64px;padding:0 16px 0 12px;border-block:1px solid var(--text3);background:var(--sector);font:700 14px var(--body);text-align:left;cursor:pointer} /* linee sopra e sotto la fascia: grigie; fissa sotto l'intestazione della lista; -1px: la linea sopra la fascia sta sotto l'intestazione, senza spazio */
 /* ogni parete è un blocco a sé: la fascia resta fissa solo finché ci sono le sue vie (chiusa, scorre via normalmente) */
 .gh[aria-expanded=false]{position:static} /* sticky solo da aperta */
 .gb.shut{height:0;overflow:hidden;visibility:hidden} /* chiusa ma ancora in layout: fitCols e placeTot continuano a misurare le righe */
-.gh{width:100%;text-align:left;cursor:pointer}.gh b{font-size:18px;white-space:nowrap;color:var(--ink)}.gh .gp{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* la fascia usa le colonne delle righe, così grado ed esposizione cadono sotto le intestazioni */
-.gh{display:grid;grid-template-columns:minmax(0,1fr) var(--r-grade,160px) var(--r-len,80px) minmax(150px,.48fr) var(--esp,64px);gap:clamp(14px,1.8vw,32px)}
+.gh b{font-size:18px;white-space:nowrap;color:var(--ink)}.gh .gp{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gh .gcw{display:flex;align-items:baseline;gap:4px;margin-right:8px;flex:none}.gh .gc{font:700 15px/1 var(--body);color:var(--red);min-width:22px;text-align:right} /* il numero in colore, allineato a destra così le unità cadono in colonna;, "vie" come il percorso Monti – Gruppo */
-.gh .gn{display:flex;align-items:center;gap:6px;min-width:0}.gh .gn>b{margin-right:4px;position:relative;line-height:1}
+.gh .gn{display:flex;align-items:center;gap:6px;min-width:0}.gh .gn>b{margin-right:4px;position:relative;line-height:1;flex:none} /* nome della parete sempre intero; si accorcia solo il percorso */
 /* giudizio medio sotto il nome, 8px sotto; al passaggio sulla fascia come i dettagli delle righe: nome e percorso salgono, le stelle compaiono e salgono con loro */
-.gh .grate{position:absolute;left:0;top:calc(100% + 8px)}
+/* seconda riga sotto il nome: stelle e, se il percorso in riga è tagliato (.cut), il percorso intero; larga al più fino alla fine della colonna (cutPaths) */
+.gh .g2{position:absolute;left:0;top:calc(100% + 8px);height:13px;display:flex;align-items:center;gap:8px;white-space:nowrap}.gh .g2 .gp{display:none;line-height:13px}.gh .g2 .rate{flex:none}
 @media (hover:hover){
   .gh{--ease:.22s cubic-bezier(.2,.7,.2,1)}
-  .gh .gn>b,.gh .gp{transition:transform var(--ease)}.gh .grate{top:calc(100% + 10px);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease)}
-  .gh:hover .gn:has(.grate)>b,.gh:hover .gn:has(.grate)>.gp{transform:translateY(-8px)} /* al passaggio sulla fascia, come gli altri dettagli: nome e percorso salgono insieme */.gh:hover .grate{opacity:1;pointer-events:auto;transform:translateY(-2px)}
+  .gh .gn>b,.gh .gp{transition:transform var(--ease)}.gh .g2{top:calc(100% + 10px);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease)}
+  .gh:is(:has(.grate),.cut):hover .gn>b,.gh:is(:has(.grate),.cut):hover .gn>.gp{transform:translateY(-10.5px)} /* nome (18px) + 8px + seconda riga (13px) al centro: sale di (8 + 13) / 2; il percorso sale con lui */.gh:hover .g2{opacity:1;pointer-events:auto;transform:translateY(-2px)}
+  .gh.cut:hover .gn>.gp{visibility:hidden}.gh.cut:hover .g2 .gp{display:block} /* percorso tagliato: al passaggio va intero nella seconda riga */
 }
 .gh .gi{display:contents}.gh .gi .guiaa{color:var(--uiaa)}.gh .gi .gfr{color:var(--fr)}.gh .gi .gart{color:var(--art)}
 .gh .gg{grid-column:2;display:flex;justify-content:center;white-space:pre}
 /* sotto ogni intervallo di grado, centrato: quante vie hanno il primo grado in quella scala, nel colore della scala */
-.gh .gg1{position:relative}.gh .gg1>i{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;min-width:18px;padding:0 5px;font:700 12px/16px var(--body);font-style:normal;letter-spacing:0;text-align:center;color:var(--t1);background:var(--k)}.gh .gi .gsep{font-weight:400;color:var(--text3);margin-right:.5em}.gh .gt{grid-column:4;display:flex}.gh .gt .day{flex:1;background:linear-gradient(var(--t4),var(--t4)) center/100% 2px no-repeat}
+.gh .gg1{position:relative}.gh .gg1>i{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;min-width:18px;padding:0 5px;font:700 12px/16px var(--body);font-style:normal;letter-spacing:0;text-align:center;color:var(--t1);background:var(--k)}.gh .gi .gsep{font-weight:400;color:var(--text3);margin-right:.5em}.gh .gt{grid-column:5;display:flex}.gh .gt .day{flex:1;background:linear-gradient(var(--t4),var(--t4)) center/100% 2px no-repeat}
 /* sviluppo (più corta › più lunga) sotto "Sviluppo", allineato a destra; quota mediana sotto, come il dislivello nelle righe */
 .gh .gi .glen{grid-column:3;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:8px;white-space:nowrap}
-.gh .glen>b{font:700 15px/1 var(--head);letter-spacing:.04em;color:var(--text)}.gh .glen>b.na{color:var(--text3)}.gh .glen>span{font-size:12px;line-height:1}
+.gh .glen>b,.gh .gtot>b{font:700 15px/1 var(--head);letter-spacing:.04em;color:var(--text)}.gh .gi .gtot{grid-column:4;justify-self:end;white-space:nowrap}.gh .glen>b.na{color:var(--text3)}.gh .glen>span{font-size:12px;line-height:1}
 /* fascia: valori ed etichette al passaggio con riga di 1em, così gli 8px di distacco valgono dal testo (nome e stelle, gradi e conteggi, sviluppo e quota) */
-.gh .gi .gl{font:700 15px/1.25 var(--head);letter-spacing:.04em;white-space:nowrap}.gh .gi .gg .gl{line-height:1}.gh .gi .esp{grid-column:5;font:600 14px/1.25 var(--head);letter-spacing:-.01em;color:var(--text)} /* grado e esposizione come nelle righe delle vie */
+.gh .gi .gl{font:700 15px/1.25 var(--head);letter-spacing:.04em;white-space:nowrap}.gh .gi .gg .gl{line-height:1}.gh .gi .esp{grid-column:6;font:600 14px/1.25 var(--head);letter-spacing:-.01em;color:var(--text)} /* grado e esposizione come nelle righe delle vie */
 @media (hover:hover){ /* al passaggio sulla fascia, come nelle righe: gradi e sviluppo salgono, conteggi per tipo e quota compaiono sotto */
   .gh .gi .glen{position:relative;align-self:stretch;justify-content:center}
   .gh .glen>b,.gh .gg{transition:transform var(--ease)}
-  .gh .glen>span{position:absolute;right:0;top:calc(50% + 7.5px + 10px);opacity:0; /* 7,5px = metà dello sviluppo (15px): dopo la salita (-8px / -10px) resta a 8px sotto */pointer-events:none;transition:opacity var(--ease),transform var(--ease)}
-  .gh:hover .glen:has(>span)>b{transform:translateY(-8px)}.gh:hover .gg:has(i){transform:translateY(-12px)} /* gradi: (8px + 16px del conteggio) / 2, così gradi e conteggi stanno al centro della fascia */.gh:hover .glen>span{opacity:1;pointer-events:auto;transform:translateY(-10px)}
+  .gh .glen>span{position:absolute;right:0;top:calc(50% + 7.5px - 10px + 8px + 10px);opacity:0; /* metà dello sviluppo (15px), salita dello sviluppo, 8px di distacco, salita della quota */pointer-events:none;transition:opacity var(--ease),transform var(--ease)}
+  .gh:hover .glen:has(>span)>b{transform:translateY(-10px)} /* sviluppo (15px) + 8px + quota (12px) al centro: (8 + 12) / 2 */.gh:hover .gg:has(i){transform:translateY(-12px)} /* gradi: (8px + 16px del conteggio) / 2, così gradi e conteggi stanno al centro della fascia */.gh:hover .glen>span{opacity:1;pointer-events:auto;transform:translateY(-10px)}
   /* conteggi: dentro i gradi, salgono con loro (come le stelle sotto il nome) */
   .gh .gg1>i{top:calc(100% + 10px);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease)}.gh:hover .gg1>i{opacity:1;pointer-events:auto;transform:translateY(-2px)}
 }
@@ -190,58 +181,55 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .n{font:13px var(--data);color:var(--text)}
 /* sviluppo sopra, dislivello sotto, allineati a destra */
 .r-len{display:flex;flex-direction:column;gap:4px;align-items:flex-end;white-space:nowrap}
-.r-len b{font:700 17px/1.25 var(--head);letter-spacing:.04em;color:var(--text)}.r-len b.na{color:var(--text3)}.r-len span{font:12px var(--data);color:var(--text2)}
-.n.na,.stars.na{color:var(--text3)}
-.n.right{text-align:right}
+.r-len b,.r-tot b{font:700 17px/1.25 var(--head);letter-spacing:.04em;color:var(--text)}.r-len b.na,.r-tot b.na{color:var(--text3)} /* ore come lo sviluppo */.r-len span{font:12px var(--data);color:var(--text2)}
+.n.na{color:var(--text3)}
 /* gradi in libera su una riga, separati da virgola e colorati per scala; obbligato sotto */
-.r-grade{display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}.row>*{text-align:center}.row .leg{justify-content:center} /* colonna centrata, intestazione compresa */
+.r-grade{display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}.row>:not(.sorth){text-align:center}.row .day-h{align-items:center} /* intestazioni al centro della colonna, tranne l'ordinamento */
 .gl{font:700 17px/1.25 var(--head);letter-spacing:.04em;color:var(--text3)}.gl .sep{font-weight:400}
 .r-times{min-width:0;align-self:center}
 /* grado, sviluppo e barra hanno la stessa altezza (--bar): le etichette sotto cadono tutte alla stessa quota, con lo stesso distacco */
 :root{--bar:24px}
-.r-grade .gl,.r-len>b{line-height:var(--bar)}
+.r-grade .gl,.r-len>b,.r-tot>b{line-height:var(--bar)}
+/* ore: durata complessiva, allineata a destra come lo sviluppo */
+.r-tot{display:flex;justify-content:flex-end;white-space:nowrap}
 /* dettagli al passaggio sulla riga (o a riga aperta): grado obbligato, dislivello e etichette dei tempi.
    Tutti uguali: il valore principale sale di 10px, il dettaglio compare sotto con dissolvenza e sale insieme; fuori dal flusso, così la riga non cambia altezza.
    A riposo il valore principale è centrato nella riga. Sul tocco (senza hover) i dettagli restano visibili. */
 @media (hover:hover){
-  .route>summary{--ease:.22s cubic-bezier(.2,.7,.2,1);--up:-10px;--lift:-8px} /* --up: etichette; --lift: valori principali (2px più in basso: distacco di 4px) */
+  .route>summary{--ease:.22s cubic-bezier(.2,.7,.2,1);--up:-10px;--lift:-9.5px;--lift-t:-11.5px} /* ogni cella centrata da sola: valore + 4px + etichetta (15px) al centro della riga, quindi il valore sale di (4 + 15) / 2; la barra ha 8px di distacco: sale di (8 + 15) / 2; --up: salita delle etichette mentre compaiono */
   .r-grade,.r-len{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center} /* celle alte quanto la riga, contenuto centrato: stesso riferimento per tutte */
   .r-grade .gl,.r-len>b{transition:transform var(--ease)}
-  .r-grade .obbl,.r-len>span{position:absolute;left:0;right:0;top:calc(50% + var(--bar) / 2 + 6px);height:15px;line-height:15px;margin:0;opacity:0;transition:opacity var(--ease),transform var(--ease)}
+  .r-grade .obbl,.r-len>span{position:absolute;left:0;right:0;top:calc(50% + var(--bar) / 2 + var(--lift) + 4px - var(--up));height:15px;line-height:15px;margin:0;opacity:0;transition:opacity var(--ease),transform var(--ease)}
   .r-grade .obbl{text-align:center}.r-len>span{text-align:right}
   .route>summary:hover .r-grade:has(.obbl) .gl,.route[open]>summary .r-grade:has(.obbl) .gl,
   .route>summary:hover .r-len:has(>span)>b,.route[open]>summary .r-len:has(>span)>b{transform:translateY(var(--lift))} /* valore principale: 4px sopra l'etichetta; sale solo se c'è un dettaglio da mostrare */
   .route>summary:hover .obbl,.route>summary:hover .r-len>span,.route[open]>summary .obbl,.route[open]>summary .r-len>span{opacity:1;transform:translateY(var(--up))}
-  /* tempi: come grado e sviluppo, la barra sale e le etichette compaiono 4px sotto la barra (non alla quota delle altre); il totale resta fermo (compensa la salita) */
+  /* tempi: come grado e sviluppo, la barra sale e le etichette compaiono alla stessa quota di obbligato e dislivello (stesso fondo) */
   .r-times{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
-  .r-times .day,.r-times .tot{transition:transform var(--ease)}
-  .r-times .day-t{position:absolute;left:0;right:0;top:calc(50% + 2.5px + 4px);margin:0;opacity:0;transition:opacity var(--ease),transform var(--ease);pointer-events:none}
-  .route>summary:hover .r-times:has(.day-t span) .day,.route[open]>summary .r-times:has(.day-t span) .day{transform:translateY(var(--lift))}
-  .route>summary:hover .r-times:has(.day-t span) .tot,.route[open]>summary .r-times:has(.day-t span) .tot{transform:translateY(calc(-50% - var(--lift)))}
-  .route>summary:hover .day-t,.route[open]>summary .day-t{opacity:1;transform:translateY(var(--lift))} /* sale con la barra: resta a 4px sotto */
+  .r-times .day{transition:transform var(--ease)}
+  .r-times .day-t{position:absolute;left:0;right:0;top:calc(50% + 2.5px + var(--lift-t) + 8px - var(--up));margin:0;opacity:0;transition:opacity var(--ease),transform var(--ease);pointer-events:none}
+  .route>summary:hover .r-times:has(.day-t span) .day,.route[open]>summary .r-times:has(.day-t span) .day{transform:translateY(var(--lift-t))}
+  .route>summary:hover .day-t,.route[open]>summary .day-t{opacity:1;transform:translateY(var(--up))} /* barra (5px) + 8px + etichette: centrate nella cella */
   .route>summary:hover .day-t span,.route[open]>summary .day-t span{pointer-events:auto} /* tooltip solo da visibili; lo spazio tra le etichette resta della riga */
 }
-/* barra della giornata: avvicinamento + via + discesa su 0–12 h; la linea a 9 h è la luce di dicembre.
-   Alta 5px; 52px liberi a destra, così il totale sta sempre dopo la fine della barra */
-.day{position:relative;isolation:isolate;display:flex;height:5px;margin-right:52px;background:linear-gradient(var(--t4),var(--t4)) center/100% 2px no-repeat}
+/* barra della giornata: avvicinamento + via + discesa su 0–12 h; la linea rossa è la luce di oggi. Alta 5px */
+.day{position:relative;isolation:isolate;display:flex;height:5px;background:linear-gradient(var(--t4),var(--t4)) center/100% 2px no-repeat}
 .day i,.leg i{display:block;height:100%}
 .day i+i{border-left:2px solid transparent;background-clip:padding-box} /* 2px tra i tratti, presi dal tratto stesso: la scala resta esatta */
 .s-a{background:var(--avv)}.s-v{background:var(--ink)}.s-d{background:var(--disc)}
 .day::after{content:"";position:absolute;left:var(--light);top:-3px;bottom:-3px;width:3px;background:var(--sun)}
-/* totale: in colonna a destra della traccia, allineato a destra (bordo della cella): le cifre si leggono in colonna */
-.gh .tot.gtr span{font:inherit;font-weight:400;color:var(--text3);margin-right:3px} /* "da" e "a" tenui */
-.day .tot{position:absolute;top:50%;transform:translateY(-50%);right:-52px;text-align:right;font:600 12px/1.2 var(--body);color:var(--text);white-space:nowrap}
 /* etichette dei tempi centrate sotto il proprio segmento; placeTot le sposta a destra se si toccano */
 .day-t{position:relative;height:15px;margin-top:4px;font:12px/15px var(--data);color:var(--text2)}
-.day-t i{font-style:normal}.day-t i.ob{font-size:18px;line-height:1} /* ↗ ↘ sono più piccole di ↑ */
-.day-t span{position:absolute;display:flex;align-items:center;gap:3px;top:0;left:var(--c);transform:translateX(-50%);white-space:nowrap}
+.day-t i{font-style:normal;line-height:0}.day-t i.ob{font-size:18px} /* ↗ ↘ sono più piccole di ↑; line-height 0: la freccia non cambia l'altezza, tutte le etichette hanno la stessa linea di base */
+.day-t span{position:absolute;display:flex;align-items:baseline;gap:3px;top:0;left:var(--c);transform:translateX(-50%);white-space:nowrap}
 .day-h{display:flex;flex-direction:column;gap:4px;text-transform:none} /* come le altre intestazioni (11px, 600, spaziatura), ma in minuscolo */
-.leg{display:flex;gap:8px;align-items:center}.leg span{display:flex;align-items:center;gap:4px}.leg i{width:8px;height:8px;border-radius:0}
+.leg{display:flex;gap:8px;align-items:center;white-space:nowrap;width:max-content}.leg span{display:flex;align-items:center;gap:4px}.leg i{width:8px;height:8px}
 .leg .sun-l{color:var(--sun)}.leg .sun-l i{width:3px;height:11px;background:var(--sun)}
 /* frase-filtro: ogni parola è un <select> nativo */
-.ask{background:var(--card);border:1px solid var(--edge);border-radius:0;padding:18px 24px;margin:0 0 28px}
-.ask-k{display:flex;align-items:center}.ask-k .ask-n{margin-left:auto;text-transform:none;letter-spacing:0}.ask-k{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
-.ask p{margin:12px 0 14px;font:500 clamp(20px,2.2vw,28px)/1.5 var(--head);letter-spacing:-.015em}
+/* scheda "Cosa cerchi?": due colonne, a sinistra la frase, a destra conteggio e comando; --g = passo unico di spazio */
+.ask{--g:28px;display:grid;grid-template-columns:minmax(0,1fr) 260px;background:var(--card);border:1px solid var(--edge);margin:0 0 20px}
+.ask-k{display:flex;align-items:center;min-height:32px;font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
+.ask p{margin:8px 0 0;min-height:3em;font:500 clamp(20px,2.2vw,28px)/1.5 var(--head);letter-spacing:-.015em} /* min-height: spazio per 2 righe (line-height 1.5): il riquadro non salta tra frasi corte e lunghe */
 .tok{appearance:none;-webkit-appearance:none;field-sizing:content;width:auto;max-width:100%;font:inherit;line-height:1.4;color:var(--c,var(--text));border:0;border-bottom:3px solid transparent;background:linear-gradient(90deg,currentColor var(--d,2px),transparent 0) 0 100%/calc(var(--d,2px) + 5px) var(--d,2px) repeat-x border-box;border-radius:0;padding:0 4px;cursor:pointer} /* puntini disegnati col gradiente: border dotted non regola lo spazio (5px) */
 .tok:not(:has(option:first-child:checked)){font-weight:700;--d:3px;border-bottom-color:currentColor;background-image:none} /* parola scelta (non la prima voce, "qualsiasi"): grassetto e sottolineatura piena */
 .tok:not(:has(option:first-child:checked)){background-color:color-mix(in srgb,currentColor 8%,transparent)}
@@ -264,7 +252,6 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .menu button:has(.n){display:flex;align-items:center}.menu .n{order:1;margin-left:auto;padding-left:16px;color:var(--text3)} /* numero di vie a destra; la › dei gruppi resta dopo il nome */
 .menu button.zero{opacity:.45} /* voce senza vie: sbiadita ma si può scegliere */
 .nw{white-space:nowrap}
-.ask-n{font-size:13px;color:var(--text2)}.ask-n b{color:var(--text)}
 /* bussola piccola: un settore per esposizione, nord in alto */
 .mini{width:32px;height:32px;display:block;flex:none}
 .esp{display:flex;align-items:center;gap:6px;font:600 14px/1.25 var(--head);letter-spacing:-.01em;color:var(--text)}
@@ -275,8 +262,8 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 /* giudizio: 5 stelle disegnate in SVG (maschera), grigie sotto e colorate sopra, tagliate a --r / 5 (mezza stella = mezza forma).
    Stupenda (5,5) = 5 stelle + un "+" nello stesso stile (stesso riempimento, stesso spazio di 2/24 di cella prima della forma; cella larga 18/24), con i colori dell'arcobaleno.
    Forme proprie e non glifi: ★ e ✚ vengono da font diversi a seconda del sistema e non si somigliano. */
-.rate{--s:13px;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath transform='translate(0) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(24) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(48) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(72) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(96) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E") 0 0/calc(5 * var(--s)) var(--s) no-repeat;position:relative;display:inline-block;vertical-align:-1px;width:calc(5 * var(--s));height:var(--s)}
-.rate.top{width:calc(5.75 * var(--s));--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath transform='translate(0) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(24) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(48) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(72) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(96) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E") 0 0/calc(5 * var(--s)) var(--s) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath d='M7 5h4v5h5v4h-5v5H7v-5H2v-4h5z'/%3E%3C/svg%3E") right/calc(.75 * var(--s)) var(--s) no-repeat}
+.rate{--s:13px;--m5:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath transform='translate(0) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(24) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(48) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(72) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(96) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E") 0 0/calc(5 * var(--s)) var(--s) no-repeat;--m:var(--m5);position:relative;display:inline-block;vertical-align:-1px;width:calc(5 * var(--s));height:var(--s)}
+.rate.top{width:calc(5.75 * var(--s));--m:var(--m5),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath d='M7 5h4v5h5v4h-5v5H7v-5H2v-4h5z'/%3E%3C/svg%3E") right/calc(.75 * var(--s)) var(--s) no-repeat}
 .rate::before,.rate::after{content:"";position:absolute;inset:0;-webkit-mask:var(--m);mask:var(--m);background:var(--t6)}
 .rate::after{right:auto;width:calc(min(var(--r), 5) / 5 * 100%);background:var(--sun)}
 /* un colore dell'arcobaleno per ogni cella (rosso → blu), il "+" da indaco a viola */
@@ -308,69 +295,50 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .dial text{font:11px var(--data);fill:var(--text3);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .dial g.off text{opacity:.5}.dial g.on text{font-weight:700}
 
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font:12px var(--body);padding:4px 8px;border-radius:0;opacity:0;transition:opacity .1s;z-index:30;white-space:nowrap}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font:12px var(--body);padding:4px 8px;opacity:0;transition:opacity .1s;z-index:30;white-space:nowrap}
 footer{color:var(--text3);font-size:12px;margin-top:24px}
 
 
 /* chevron con apertura di 90° e estremi dritti; ruota di 90° quando aperto (albero, fasce, filtri) */
 /* icone: Material Symbols Sharp, piene (FILL 1); il nome dell'icona è il testo (legatura) */
-.ms,.tree .ch::before,.gh .ch::before,.sortbox .ch::before,.adv-handle::after{font-family:"Material Symbols Sharp";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:"liga";font-variation-settings:"FILL" 1;-webkit-font-smoothing:antialiased}
+.ms,.tree .ch::before,.gh .ch::before,.sortbox .ch::before,.adv-handle::after,.switch input::after{font-family:"Material Symbols Sharp";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:"liga";font-variation-settings:"FILL" 1;-webkit-font-smoothing:antialiased}
 .tree .ch,.gh .ch{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;font-size:0;color:var(--text2);transition:transform .15s ease}
-.gh .ch::before{content:"chevron_right";font-size:18px}
+.gh .ch::before{content:"chevron_right";font-size:18px}.gh .ch{margin-left:6px} /* chevron della parete a 18px dal bordo (12 + 6) */
 .tree .ch{color:var(--c);width:22px;height:22px;margin:-4px}
 .tree .ch::before{content:"chevron_right";font-size:20px}
 .tree .ch:empty::before{display:none}
 /* chevron dell'ordinamento al posto della freccia nativa: giù, su quando il menu è aperto */
-.sortbox .sel{position:relative;display:flex}.sortbox .ch{position:absolute;right:6px;top:50%;margin-top:-9px;width:18px;height:18px;display:grid;place-items:center;pointer-events:none;color:var(--text2);transform:rotate(90deg)}
-.sortbox .ch::before{content:"chevron_right";font-size:18px}.sortbox select.open+.ch{transform:rotate(-90deg)}
+.sortbox .sel{position:relative;display:flex}.sortbox .ch{position:absolute;right:3px;top:50%;margin-top:-7px;width:14px;height:14px;display:grid;place-items:center;pointer-events:none;color:var(--text2);transform:rotate(90deg)}
+.sortbox .ch::before{content:"chevron_right";font-size:14px}.sortbox select.open+.ch{transform:rotate(-90deg)}
 #dir span{display:inline-block}#dir.down span{transform:rotate(180deg)} /* verso: freccia capovolta */
 @media (hover:hover){.tree .ch[data-chev]:hover::before{font-variation-settings:"FILL" 1,"wght" 700;-webkit-text-stroke:1.2px currentColor}} /* al passaggio il tratto si ispessisce */
 .tree [aria-expanded=true] .ch,.gh[aria-expanded=true] .ch{transform:rotate(90deg)}
 
 /* zone: albero nella barra laterale; filtri completi dentro la scheda "Cosa cerchi?" */
-.tree button{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 8px;text-align:left;border-radius:0;font-size:14px}
-.tree button:hover,.tree button.on{background:var(--sector)}.tree button.on{font-weight:600}
+/* barra laterale: rientro di 14px per livello, riga scelta evidenziata, genitori fissi */
+.tree button{position:relative;isolation:isolate;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 8px 0 calc(14px + var(--d) * 14px);text-align:left;font-size:15px}
+.tree button:hover,.tree button.on{background:var(--sector)}.tree button.on,.tree button[style*="--d:0"]{font-weight:600}
 .tree .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tree .n{color:var(--text3);font-size:12px}
 .tree .z{opacity:.45}
-#adv{margin-top:14px;border-top:1px solid var(--edge)}
-.adv-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 32px}.adv-grid .sec:first-child{margin-top:8px}
-
-/* ---- aspetto "Esplora": intestazione in alto, zone in una scheda, lista piatta con fasce per parete ---- */
-.app{--m:32px;grid-template-columns:360px minmax(0,1fr);gap:var(--m);align-items:start;min-height:0;padding:var(--m)} /* --m = un solo margine: bordi della pagina e spazio tra zone e contenuto */
-main{padding:0}
-#side{top:var(--m);height:auto;max-height:calc(100vh - 2*var(--m));background:var(--card);border:1px solid var(--edge);border-radius:0;padding:0}
 @media (min-width:901px){#side{position:fixed;top:var(--m);left:var(--m);width:360px}main{grid-column:2}} /* fisso: stesso margine in alto e a sinistra, non scorre con la pagina */
-.side-head{margin:0;padding:12px 14px;border-bottom:1px solid var(--edge)}
-.side-head b{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
-.side-head .link{font:400 13px var(--body);text-decoration:underline;color:var(--text2)}
-.tree button{min-height:44px;font-size:15px}.tree button[style*="--d:0"]{font-weight:600}
-.row{padding:8px 16px 8px 12px}
-.route>summary{padding:10px 16px 10px 12px;height:64px} /* tutte le righe uguali; stessi margini della fascia e dell'intestazione: le stesse colonne, al pixel. A destra 16px, come il nome della via a sinistra (12 + 4) */
 .route .r-name{padding-left:4px} /* rientro della via sotto la parete, dentro la colonna e non nel margine */
 .r-name .sub:empty{display:none} /* senza seconda riga la via resta centrata */
-.gh{padding:0 16px 0 12px;border-block:1px solid var(--text3)} /* linee sopra e sotto la fascia: grigie */
 .list>.grp:first-child .gh,.grp:has(.gb.shut)+.grp .gh{border-top:0} /* una sola linea tra due fasce: niente doppio spessore */
-/* marcatori di zona: l'esagono con foro delle stelle, ruotato di -10° (al posto dei quadratini) */
 /* mobile: la barra laterale (zone) diventa un pannello a schermo intero */
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
-  .adv-grid{grid-template-columns:1fr}
-  .app{padding:16px}.ask   #side{position:fixed;inset:0;height:auto;max-height:none;border-radius:0;padding-bottom:90px;z-index:20;border:0;transform:translateY(100%);transition:transform .25s ease;visibility:hidden}
+  .app{padding:16px}.ask   #side{position:fixed;inset:0;height:auto;max-height:none;padding-bottom:90px;z-index:20;border:0;transform:translateY(100%);transition:transform .25s ease;visibility:hidden}
   body.filters-open #side{transform:none;visibility:visible}
   body.filters-open{overflow:hidden}
-  .show-btn{display:block;position:fixed;left:18px;right:18px;bottom:16px;z-index:21;background:var(--accent);color:var(--card);font-weight:600;padding:12px;border-radius:0;box-shadow:var(--shadow)}
+  .show-btn{display:block;position:fixed;left:18px;right:18px;bottom:16px;z-index:21;background:var(--accent);color:var(--card);font-weight:600;padding:12px}
   body:not(.filters-open) .show-btn{display:none}
   .btn.filters-btn{display:inline-block;background:var(--accent);border-color:var(--accent);color:var(--card)}
   main{padding:0 14px 40px}
-  .row{display:none}
-  .list{border-radius:0}
-  .route>summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "grade len" "times esp";gap:6px 12px;padding:16px 14px}
-  .r-name{grid-area:name}.r-len{grid-area:len}.r-grade{grid-area:grade;align-items:flex-start}.r-times{grid-area:times}.esp{grid-area:esp}
-  .ask{padding:14px 16px}
+  .row{display:flex}.row>:not(.sorth){display:none} /* mobile: dell'intestazione resta solo l'ordinamento */
+  .route>summary{grid-template-columns:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name name name" "grade len len" "times tot esp";gap:6px 12px;padding:16px 14px}
+  .r-name{grid-area:name}.r-len{grid-area:len}.r-grade{grid-area:grade;align-items:flex-start}.r-times{grid-area:times}.r-tot{grid-area:tot}.esp{grid-area:esp}
   .detail{gap:14px 24px;margin:0 14px}
 }
-/* barra laterale: rientro di 12px, riga scelta evidenziata, genitori fissi */
-.tree button{position:relative;isolation:isolate;padding-left:calc(14px + var(--d) * 14px)}
 .tree button.on,.tree button.path{box-shadow:inset 3px 0 0 var(--c,var(--ink))} /* riga scelta e i suoi genitori */
 .tree button.all{min-height:48px;border-bottom:1px solid var(--edge);font-weight:600}
 .tree .all .ch::before{display:block;content:"landscape";color:var(--text2)} /* "Tutto il Trentino": icona dei monti al posto del chevron */
@@ -382,28 +350,21 @@ main{padding:0}
 .tree .tn:has(>button.l1[aria-expanded=true])::after{inset:auto 0 0}
 .tree :is(.all,.tn:has(>button.l1[aria-expanded=true]))+.tn::before{display:none} /* una linea sola tra due blocchi vicini */
 
-/* ---- scheda "Cosa cerchi?": due colonne, a sinistra la frase, a destra conteggio e comando; --g = passo unico di spazio ---- */
-.ask{--g:28px;padding:0;margin-bottom:20px;display:grid;grid-template-columns:minmax(0,1fr) 260px}
 .ask-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--g);background:var(--ink);color:var(--card)} /* come "Filtri" con filtri attivi */
-.ask-top h1{margin:0;font:600 clamp(28px,3.6vw,48px)/1.05 "Space Grotesk",var(--head);letter-spacing:-.03em}
+.ask-top h1{margin:0;font:500 clamp(28px,3.6vw,48px)/1.05 "Space Grotesk",var(--head);letter-spacing:-.03em}
 .ask-top h1 .tok{line-height:1.25;font-weight:700}
-#askZ .tok:not(:hover,.open){background-color:transparent} /* zona scelta: fondo tenue solo al passaggio o col menu aperto */ /* evidenziatura bassa: la parola grande non usa l'interlinea della frase */
+#askZ .tok{color:var(--zone-ink)}#askZ .tok:not(:hover,.open){background-color:transparent} /* zona scelta: fondo tenue solo al passaggio o col menu aperto */ /* evidenziatura bassa: la parola grande non usa l'interlinea della frase */
 .ask-top .btn{border-color:transparent;background:none;color:inherit;font-size:18px;padding:4px 10px}.ask-top .btn:hover{background:var(--t8);border-color:transparent}
 .ask-main{grid-row:2;padding:18px var(--g) 20px;min-width:0}
-#adv .card header b{font:600 15px var(--head);letter-spacing:0}#adv .card header .rng{font:12px var(--data)}
-.ask-k{min-height:32px}
-.ask p{margin:8px 0 0;min-height:3em} /* spazio per 2 righe (line-height 1.5): il riquadro non salta tra frasi corte e lunghe */
 .ask-r{grid-column:2;grid-row:2;display:grid;grid-template-rows:1fr auto;border-left:1px solid var(--edge)}
 #reset2{flex:none;width:44px;background:var(--red);color:#fff;border:0;border-left:1px solid var(--edge);font-size:20px;cursor:pointer;transition:opacity .15s}#reset2:hover{opacity:.85}#reset2:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 .ask-bar{display:flex;border-top:1px solid var(--edge)}.ask-bar .adv-handle{flex:1;min-width:0}
 .ask-r .ask-n{display:flex;flex-wrap:nowrap;white-space:nowrap;flex-direction:column;align-items:center;justify-content:center;gap:4px;align-self:center;padding:18px var(--g);font:500 14px var(--body);color:var(--text2)}
-.ask-n b{font:700 44px/1 var(--head);letter-spacing:-.03em;color:var(--red);margin-right:14px}
-.ask-n .nr{display:flex;align-items:baseline;gap:10px}.ask-n .nr b{margin:0}.ask-n .nr .u{font:500 16px var(--body);color:var(--text2)}.ask-n .np{line-height:1.25;font:500 13px/1.25 var(--body);color:var(--text2)}.ask-n .np b{font:700 18px var(--head);color:var(--text);margin:0 2px}.ask-n .u{display:flex;flex-direction:column;gap:2px;line-height:1.2}.ask-n small{color:var(--text3);font-size:13px}
+.ask-n .nr{display:flex;align-items:baseline;gap:10px}.ask-n .nr b{font:700 44px/1 var(--head);letter-spacing:-.03em;color:var(--red)}.ask-n .u{display:flex;flex-direction:column;gap:2px;font:500 16px var(--body);color:var(--text2)}.ask-n .np{font:500 13px/1.25 var(--body);color:var(--text2)}.ask-n .np b{font:700 18px var(--head);letter-spacing:-.03em;color:var(--text);margin:0 2px}
 .adv-handle{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 var(--g);line-height:1;background:var(--sector);border:0;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text);cursor:pointer;white-space:nowrap;transition:opacity .15s}
 .adv-handle:hover{background:var(--t4)}
 .adv-handle:has(i:not(:empty)){background:var(--ink);color:var(--card)}.adv-handle:has(i:not(:empty)):hover{background:var(--t8)} /* scuro solo con filtri attivi e pannello chiuso */
 .adv-handle[aria-expanded=true]{background:var(--sector);color:var(--text)}.adv-handle[aria-expanded=true]:hover{background:var(--t4)}
-#adv{background:var(--sector)}
 .adv-handle i{display:none;min-width:16px;height:16px;padding:0 4px;background:var(--red);color:#fff;font:700 11px/16px var(--body);letter-spacing:0;text-align:center;font-style:normal}
 .adv-handle i:not(:empty){display:inline-block;margin-left:auto}
 .adv-handle::after{content:"add";flex:none;font-size:18px;margin-left:auto}
@@ -411,47 +372,28 @@ main{padding:0}
 .adv-handle[aria-expanded=true]::after{content:"remove"}
 .adv-handle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* filtri: pannello piatto a tutta larghezza; righe separate da filetti, colonne da filetti verticali */
-#adv{--g:20px;grid-column:1/-1;margin:0;border-top:1px solid var(--edge)} /* una sola misura per tutto il pannello: spazio tra le schede, margine interno, spazio tra i grafici */
-#adv .adv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 var(--g) var(--g)}
-#adv .card{background:none;border:0;box-shadow:none;padding:0}
-#adv .sec{margin:var(--g) 0 16px;padding:0;border:0;font-size:11px}
-#adv #grades{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,2fr);gap:0}
+#adv{--g:20px;grid-column:1/-1;border-top:1px solid var(--edge);background:var(--sector)} /* una sola misura per tutto il pannello: spazio tra le schede, margine interno, spazio tra i grafici */
+/* grafici su pozzetti bianchi, tracce e colonne "tutte le vie" in --t5, colore solo per ciò che è selezionato */
+#adv .adv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);padding:var(--g)}
+#adv .adv-grid>div{background:var(--bg);border:1px solid var(--edge);padding:var(--g)}
 #adv #grades>.card{padding:0 var(--g)}#adv #grades>.card:first-child{padding-left:0}#adv #grades>.card:last-child{padding-right:0}
 #adv #grades>.card+.card{border-left:1px solid var(--edge)}
-#adv #nums{gap:0}#adv #nums>.num:nth-child(n+3){padding-top:var(--g)}#adv #nums>.num:nth-child(odd){padding-right:var(--g)}#adv #nums>.num:nth-child(even){padding-left:var(--g);border-left:1px solid var(--edge)} /* separatore verticale come tra le scale dei gradi */
-#adv .adv-grid>div:nth-child(n+2){margin-top:var(--g);border-top:1px solid var(--edge)}
-#adv .adv-grid>div:nth-child(2){padding-right:var(--g)}
-#adv .adv-grid>div:nth-child(3){grid-column:span 2;padding-left:var(--g);border-left:1px solid var(--edge)}
+#adv #nums>.num:nth-child(n+3){padding-top:var(--g)}#adv #nums>.num:nth-child(odd){padding-right:var(--g)}#adv #nums>.num:nth-child(even){padding-left:var(--g);border-left:1px solid var(--edge)} /* separatore verticale come tra le scale dei gradi */
+#adv .adv-grid>div:nth-child(3){grid-column:span 2}
 @media(prefers-reduced-motion:no-preference){#adv:not([hidden]) .adv-grid{animation:advIn .2s ease}}
 @keyframes advIn{from{opacity:0;transform:translateY(-6px)}}
 @media(max-width:900px){
   .ask{--g:16px;grid-template-columns:1fr}.ask-r{grid-column:1;grid-row:3;grid-template-rows:none;grid-template-columns:1fr auto;border-left:0;border-top:1px solid var(--edge)}.ask-r .ask-n{padding-block:16px}.ask-bar{border-top:0}.adv-handle{height:auto;padding:0 var(--g)}
   #adv .adv-grid{grid-template-columns:1fr}
-  #adv .adv-grid>div:nth-child(2){padding-right:0}#adv .adv-grid>div:nth-child(3){grid-column:auto;padding-left:0;border-left:0}
+  #adv .adv-grid>div:nth-child(3){grid-column:auto}
   #adv #grades{grid-template-columns:1fr}#adv #grades>.card{padding:var(--g) 0}#adv #grades>.card:first-child{padding-top:0}#adv #grades>.card+.card{border-left:0;border-top:1px solid var(--edge)}
 }
 @media(min-width:901px){.side-head{display:none}} /* l'intestazione "Zone" serve solo su schermi piccoli, dove c'è il tasto di chiusura */
-/* pannello filtri: grafici su pozzetti bianchi, tracce e colonne "tutte le vie" in --t5, colore solo per ciò che è selezionato */
-#adv .adv-grid{gap:var(--g);padding:var(--g)}
-#adv .adv-grid>div:nth-child(n){background:var(--bg);border:1px solid var(--edge);margin:0;padding:var(--g)}
-#adv .sec{margin:16px 0 12px}
-.col i.all{opacity:1;background:var(--t4)}
-.col.off i:not(.all){opacity:0}
-.dual .track{background:var(--t5);height:3px;top:10.5px}
-.rng,.grade .cnt,.axis span{color:var(--text3)}.axis span.out{opacity:.5}
-#adv .card header b{color:var(--text)}
-/* caselle di spunta: icone Material Symbols (check_box / check_box_outline_blank), grigie da spente, del colore della scala da accese; tutta l'intestazione è cliccabile */
-.switch input,.switch.sm input{width:22px;height:22px;border:0;border-radius:0;background:none;position:relative;transition:none}
-.switch input::after,.switch.sm input::after,.switch input:checked::after,.switch.sm input:checked::after{content:"check_box_outline_blank";position:absolute;inset:0;left:0;top:0;width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;transform:none;opacity:1;transition:none;font:400 22px/1 "Material Symbols Sharp";letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:"liga";font-variation-settings:"FILL" 1;-webkit-font-smoothing:antialiased;color:var(--t8)}
-.switch input:checked,.switch.sm input:checked{background:none;border:0}
-.switch input:checked::after,.switch.sm input:checked::after{content:"check_box";color:var(--c,var(--accent))}
-.card header .switch.sm{flex:none;gap:8px}
-.switch .nm{font:600 15px var(--head);color:var(--text)}
 #adv .grade.excluded .nm{color:var(--text2)}
 #adv .grade header .rng{margin-left:auto}
 /* intestazioni del pannello filtri: stessa riga per tutti, "titolo ···· valore [azzera]"; il valore sta sempre prima di uno slot fisso da 20px */
 #adv header{display:flex;align-items:center;gap:8px;min-height:22px;margin-bottom:8px}
-#adv .adv-grid>div>header>b{flex:1;font:600 15px var(--head);color:var(--text);letter-spacing:0}
+#adv header>b{flex:1;font:600 15px var(--head);color:var(--text)}
 #adv header .rng{color:var(--text3);font:12px var(--data)}
 #adv header.dirty .rng{color:var(--text);font-weight:600}
 #adv header .link{width:20px;height:20px;flex:none;display:none;place-items:center;color:var(--text3)}
@@ -496,16 +438,16 @@ main{padding:0}
       <div class="list-head">
         <div class="toolbar">
           <div class="chips" id="chips"></div>
-          <label for="sort">Ordina per</label>
+        </div>
+        <div class="row"><span class="sorth"><label for="sort">Ordina per:</label>
           <span class="sortbox"><span class="sel"><select id="sort">
-            <option value="nome">Nome</option><option value="grado">Grado</option><option value="len">Sviluppo</option>
+            <option value="nome">Nome</option><option value="vie">Numero di vie</option><option value="grado">Grado</option><option value="len">Sviluppo</option>
             <option value="tot">Durata complessiva</option><option value="avv">Avvicinamento</option><option value="quota">Quota partenza</option><option value="giud">Giudizio</option>
           </select><span class="ch" aria-hidden="true"></span></span>
-          <button class="btn" id="dir" aria-label="Inverti ordine"><span>↑</span></button></span>
-        </div>
-        <div class="row" aria-hidden="true"><span></span><span data-col="r-grade">Grado</span><span data-col="r-len">Sviluppo</span>
-          <span class="day-h"><span class="leg"><span><i class="s-a"></i>avv.</span><span><i class="s-v"></i>via</span><span><i class="s-d"></i>discesa</span><span class="sun-l" id="sunL"></span></span></span>
-          <span data-col="esp">Espos.</span></div>
+          <button class="btn" id="dir" aria-label="Inverti ordine"><span>↑</span></button></span></span>
+          <span aria-hidden="true" data-col="r-grade">Grado</span><span aria-hidden="true" data-col="r-len">Sviluppo</span><span aria-hidden="true" data-col="r-tot">Ore</span>
+          <span class="day-h" aria-hidden="true"><span class="leg"><span><i class="s-a"></i>avv.</span><span><i class="s-v"></i>via</span><span><i class="s-d"></i>disc.</span><span class="sun-l" id="sunL"></span></span></span>
+          <span aria-hidden="true" data-col="esp">Espos.</span></div>
       </div>
       <div class="list">
         <div id="list"></div>
@@ -523,9 +465,13 @@ main{padding:0}
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const fmt = n => n.toLocaleString("it-IT");
+const toks = s => s.split(",").map(t => t.trim()).filter(Boolean);
 // minuti → "40'", "4h", "4h 05'"
 const hm = (m, z) => { if (isNaN(m)) return "—"; m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; // z: minuti sempre, anche 00' (totali in colonna)
   return h ? `${h}h` + (r || z ? ` ${String(r).padStart(2, "0")}'` : "") : `${r}'`; };
+// barra della giornata su 0–W: tratti di avvicinamento, via e discesa (0 o undefined = niente), linea della luce
+const dayBar = (vs, W, tip) => `<span class="day" style="--light:${(LIGHT / W * 100).toFixed(2)}%" data-tip="${tip}">${
+  vs.map((v, i) => v ? `<i class="${["s-a", "s-v", "s-d"][i]}" style="width:${(v / W * 100).toFixed(2)}%"></i>` : "").join("")}</span>`;
 const dayTip = (a, v, d, est, med) => `Avvicinamento ${hm(a ?? NaN)} · Via ${hm(v ?? NaN)}${est ? " (stimata)" : ""} · Discesa ${hm(d ?? NaN)}${med ? " (mediane)" : ""}`; // tooltip della barra della giornata: righe e mediane di parete
 
 /* ---------- dimensioni filtrabili a intervallo ---------- */
@@ -539,16 +485,12 @@ const GRADES = {
 // numeri: passi scelti a mano; il primo vale "da zero" (include ogni valore minore) e l'ultimo è aperto ("1000 m+" = da lì in su), così gli estremi dei dati non allungano la scala
 const NUMS = {
   len:   {name: "Sviluppo",       u: "m", r: 10, field: "Sviluppo",   steps: [0,50,100,150,200,250,300,350,400,500,1000],          f: v => fmt(v) + " m"},
-  dur:   {name: "Durata via",     field: "Min. via",           steps: [0,60,120,180,240,300,360,480,600],                    f: hm},
-  tot:   {name: "Durata complessiva", r: 5,      field: "",          steps: [0,120,180,240,300,360,480,600,720],                   f: hm}, // avvicinamento + via + discesa, calcolata in prep; 180, 300, 480 servono alle parole della frase (TIMES)
+  tot:   {name: "Durata complessiva", r: 5,                          steps: [0,120,180,240,300,360,480,600,720],                   f: hm}, // avvicinamento + via + discesa, calcolata in prep; 180, 300, 480 servono alle parole della frase (TIMES)
   avv:   {name: "Avvicinamento", r: 5,  field: "Min. avvicinamento", steps: [0,10,15,20,30,45,60,90,120],                      f: hm},
   quota: {name: "Quota partenza", u: "m", r: 10, field: "Quota partenza", steps: [50,150,250,500,1000,1500,2000],        f: v => fmt(v) + " m"},
 };
-function setSteps() {
-  for (const d of Object.values(NUMS)) d.labels = d.steps.map((v, i) => d.f(v) + (i === d.steps.length - 1 ? "+" : ""));
-}
-const {dur, ...FILTRI} = NUMS; // la durata della sola via resta nei dati, non è un filtro
-const DIMS = {...GRADES, ...FILTRI};
+for (const d of Object.values(NUMS)) d.labels = d.steps.map((v, i) => d.f(v) + (i === d.steps.length - 1 ? "+" : ""));
+const DIMS = {...GRADES, ...NUMS};
 const SELECTS = ["Monti", "Gruppo", "Sottogruppo", "Parete", "Settore"];
 const RANK = ["Stupenda","Ottima","Molto bella","Bella","Buona","Discreta","Sufficiente","Scarsa"];
 const PTS = [11, 10, 9, 8, 6, 4, 2, 1]; // punti per ogni voce di RANK, per la media di una parete
@@ -597,11 +539,6 @@ const scaleOf = g => Object.keys(GRADES).find(k => GRADES[k].labels.includes(g))
 // grado massimo della via in una scala; senza artificiale = "libera" (indice 0), così A0–A4 = almeno un grado artificiale
 const RK = {uiaa: 0, fr: 100, art: 200}; // scala unica dei gradi per disambiguare l'ordine: UIAA < francese < artificiale
 const maxOf = (r, k) => r.tok[k].length ? Math.max(...r.tok[k]) : k === "art" ? 0 : undefined;
-// istogramma delle schede zona: un grado intero alpinistico (II…X) o sportivo (4…8) per colonna, in ordine di difficoltà
-// (prima gli alpinistici, poi gli sportivi, poi gli artificiali); colori delle scale come nella sidebar
-const SLOTS = [...ROM.map((l, g) => ({k: "uiaa", g, l, n: 3, c: "--c4", t: "alpinistiche"})),
-  ...[4, 5, 6, 7, 8].map((l, g) => ({k: "fr", g, l, n: 6, c: "--c2", t: "sportive"})),
-  {k: "art", g: 0, l: "A", n: 99, c: "--c6", t: "artificiali"}]; // tutti gli artificiali in una colonna, in fondo
 
 // slider numerici continui: posizione p (0 … n tacche, n = "senza limite") → valore, lineare tra due tacche e arrotondato a NUMS[k].r;
 // tra l'ultima tacca e "senza limite" il passo è quello dell'ultimo intervallo
@@ -632,15 +569,13 @@ function rangeLabel(k, [a, b] = S.range[k]) {
 
 function prep(r, i) {
   r.id = i;
+  const gs = toks(r["G. libera"]).map(t => { const k = scaleOf(t); return k && [k, GRADES[k].labels.indexOf(t)]; }), gl = gs.filter(Boolean); // [scala, indice] per ogni grado in libera
+  r.g0 = gs[0]; // primo grado della lista, se ha una scala: grado della parete
   r.tok = {uiaa: [], fr: [], art: []}; // indici dei gradi in libera, per scala, senza doppioni
-  for (const t of r["G. libera"].split(",").map(t => t.trim())) {
-    const k = scaleOf(t), i = k && GRADES[k].labels.indexOf(t);
-    if (k && !r.tok[k].includes(i)) r.tok[k].push(i);
-  }
-  const g0 = r["G. libera"].split(",")[0].trim(), k0 = scaleOf(g0); // solo il primo grado della lista, per l'istogramma delle schede zona
-  r.g0 = k0 && {k: k0, i: GRADES[k0].labels.indexOf(g0)};
-  r.n = {};
-  for (const k in NUMS) { const v = parseFloat(r[NUMS[k].field]); if (!isNaN(v)) r.n[k] = v; }
+  for (const [k, i] of gl) if (!r.tok[k].includes(i)) r.tok[k].push(i);
+  const num = f => { const v = parseFloat(r[f]); return isNaN(v) ? undefined : v; };
+  r.n = {dur: num("Min. via")}; // la durata della sola via resta nei dati, non è un filtro
+  for (const k in NUMS) r.n[k] = num(NUMS[k].field);
   // durata mancante: stima 0,6 min per metro di sviluppo + 60 min, arrotondata a 30 min. Vale per lista, filtro, ordine e statistiche.
   r.durEst = r.n.dur === undefined && r.n.len !== undefined;
   if (r.durEst) r.n.dur = Math.round((0.6 * r.n.len + 60) / 30) * 30;
@@ -648,8 +583,7 @@ function prep(r, i) {
   if (r.n.dur !== undefined) r.n.tot = r.n.dur + (r.n.avv || 0) + (+r["Min. discesa"] || 0);
   // per ordinare: [scala del primo grado (0 UIAA, 1 francese, 2 artificiale), poi ogni grado in libera nell'ordine della lista su una scala unica
   // I < … < X < 4a < … < 8c+ < A0 < … < A4 (RK)]; il primo grado decide, gli altri disambiguano. Senza gradi undefined
-  const gl = r["G. libera"].split(",").map(t => t.trim()).map(t => [scaleOf(t), t]).filter(([k]) => k);
-  r.diff = gl.length ? [Object.keys(GRADES).indexOf(gl[0][0]), ...gl.map(([k, t]) => RK[k] + GRADES[k].labels.indexOf(t))] : undefined;
+  r.diff = gl.length ? [Object.keys(GRADES).indexOf(gl[0][0]), ...gl.map(([k, i]) => RK[k] + i)] : undefined;
   r.exp = r.Esposizione ? r.Esposizione.split(",").map(s => s.trim()) : [];
   r.rank = RANK.indexOf(r["Giudizio su"]);
 }
@@ -662,7 +596,7 @@ function ok(r, skip) {
     if (k === skip) continue;
     if (S.off.has(k) ? r.tok[k].length : active(k) && !inRange(r, k)) return false;
   }
-  for (const k in FILTRI) if (k !== skip && active(k) && !inRange(r, k)) return false;
+  for (const k in NUMS) if (k !== skip && active(k) && !inRange(r, k)) return false;
   if (skip !== "exp" && S.exp.size && !r.exp.some(d => S.exp.has(d))) return false; // almeno una delle esposizioni scelte
   if (S.tipo && !r.tok[S.tipo].length) return false; // tipo = almeno un grado in libera di quella scala
   // un livello di zona ignora sé stesso e quelli sotto: il menu di Monti mostra tutti i monti anche con un gruppo scelto (navigazione libera)
@@ -739,7 +673,7 @@ function build() {
   const card = k => {
     const L = GRADES[k].labels, n = GRADES[k].name;
     return `<section class="card grade" id="card-${k}" data-k="${k}" style="--c:var(--${k});--n:${L.length}">
-      <header><label class="switch sm" data-tip="Includi le vie con gradi ${n}"><input type="checkbox" data-scale="${k}" aria-label="Includi le vie con gradi ${n}">
+      <header><label class="switch" data-tip="Includi le vie con gradi ${n}"><input type="checkbox" data-scale="${k}" aria-label="Includi le vie con gradi ${n}">
         <span class="nm">${n}</span></label><span class="cnt" id="cnt-${k}"></span>${tail(k)}
       ${chart(k, L.length)}</section>`;
   };
@@ -787,13 +721,10 @@ function render() {
     const all = ALL[k], c = tally(pick(k), r => maxOf(r, k)), top = Math.max(1, ...GRADES[k].labels.map((g, i) => g === "libera" ? 0 : all[i] || 0)), [a, b] = S.range[k];
     $("cnt-" + k).textContent = `· ${fmt(cur.filter(r => r.tok[k].length).length)} vie`;
     $("hist-" + k).innerHTML = GRADES[k].labels.map((g, i) => col(k, i, i < a || i > b, `${g} · ${c[i] || 0} vie su ${all[i] || 0}`, all[i] || 0, c[i] || 0, top, 60)).join("");
-    $("axis-" + k).innerHTML = GRADES[k].labels.map((g, i) => {
-      const major = !/[+-]$/.test(g); // etichetta solo per i gradi senza + o -
-      return `<span class="${major ? "major" : ""}${i < a || i > b ? " out" : ""}">${major ? g : ""}</span>`;
-    }).join("");
+    $("axis-" + k).innerHTML = GRADES[k].labels.map((g, i) => `<span${i < a || i > b ? ' class="out"' : ""}>${/[+-]$/.test(g) ? "" : g}</span>`).join(""); // etichetta solo per i gradi senza + o -
   }
   // istogrammi dei filtri numerici: una colonna per passo, "da questo passo al successivo"; stessa logica dei gradi
-  for (const k in FILTRI) {
+  for (const k in NUMS) {
     // c = vie della colonna con gli altri filtri; in = quelle anche dentro l'intervallo: una colonna tagliata a metà dallo slider mostra solo le sue vie scelte
     const bin = r => r.h[k] === undefined ? undefined : binOf(k, r.h[k]), p = pick(k), c = tally(p, bin), inn = tally(p.filter(r => inRange(r, k)), bin);
     const all = ALL[k], st = NUMS[k].steps, f = NUMS[k].f, top = Math.max(1, ...st.map((_, i) => all[i] || 0)), [a, b] = S.range[k];
@@ -802,10 +733,6 @@ function render() {
     $("axis-" + k).innerHTML = st.map((x, i) => `<span class="${i < a || i > b ? "out" : ""}" style="left:${i / st.length * 100}%">${f(x).replace(/ m$| /g, "")}</span>`).join("") + `<span class="${b < st.length ? "out" : ""}" style="left:100%">+</span>`; // etichette sui bordi tra le colonne (dove stanno i pollici), senza unità né spazi (1h30'); in fondo "+": l'ultima colonna è aperta
   }
 
-  // colore della zona = colore dei monti (--c1…--c6 in ordine alfabetico); colora la parola "zona" della frase
-  const lastSel = SELECTS.findLastIndex(f => S.sel[f]);
-  const curM = lastSel < 0 ? "" : rows.find(r => SELECTS.every(f => !S.sel[f] || r[f] === S.sel[f]))?.Monti;
-  document.body.style.setProperty("--zc", curM ? mc(curM) : "var(--t-zone)");
   renderTree();
 
   // filtri attivi
@@ -827,12 +754,12 @@ function render() {
   $("askN").innerHTML = `<div class="nr"><b>${fmt(cur.length)}</b><span class="u">${cur.length === 1 ? "via" : "vie"}</span></div><div class="np">su <b>${fmt(wc)}</b> ${wc === 1 ? "parete" : "pareti"}</div>`;
   renderAsk(cur.length);
 
-  renderList(cur); fitCols(); placeTot();
+  renderList(cur); fitCols(); placeTot(); cutPaths();
 }
 
 const gopen = new Map(); // pareti aperte/chiuse a mano
 const SORTS = {
-  nome: r => r.Via, grado: r => r.diff, len: r => r.n.len, dur: r => r.n.dur, tot: r => r.n.tot,
+  nome: r => r.Via, vie: () => undefined, grado: r => r.diff, len: r => r.n.len, tot: r => r.n.tot,
   avv: r => r.n.avv, quota: r => r.n.quota, giud: r => r.rank < 0 ? undefined : r.rank,
 };
 const coll = new Intl.Collator("it");
@@ -849,17 +776,27 @@ const DAY = Math.max(12, Math.ceil(LIGHT / 180) * 3) * 60; // scala della barra:
 $("sunL").innerHTML = `<i></i>${hm(Math.floor(LIGHT / 5) * 5)} luce`; // durata della luce di oggi, per difetto a 5'
 // Colonne larghe quanto la cella più larga, tranne Via e la barra. Ogni riga è una griglia a sé: misuro le celle con le colonne
 // a max-content (intestazione compresa), poi do a tutte le righe la larghezza massima.
-const COLS = ["r-grade", "r-len", "esp"];
+const COLS = ["r-grade", "r-len", "r-tot", "esp"];
 function fitCols() {
   const st = $("panel-vie").style;
   COLS.forEach(c => st.setProperty("--" + c, "max-content"));
   const w = COLS.map(c => Math.max(0, ...[...$("panel-vie").querySelectorAll(`#list .${c},#list [data-fit=${c}],[data-col=${c}]`)].map(e => e.getBoundingClientRect().width)));
   COLS.forEach((c, i) => st.setProperty("--" + c, Math.ceil(w[i]) + "px"));
+  st.setProperty("--r-bar", Math.ceil(document.querySelector(".day-h .leg").getBoundingClientRect().width) + "px"); // barra: almeno larga quanto la sua legenda (avv. … luce), su una riga
 }
-document.fonts?.ready.then(() => { fitCols(); placeTot(); }); // i font cambiano le larghezze
+document.fonts?.ready.then(() => { fitCols(); placeTot(); cutPaths(); }); // i font cambiano le larghezze
 
 // Tutte le barre hanno la stessa larghezza: basta misurarne una. Le larghezze dei testi sono stimate dal numero di caratteri.
 // Etichette dei tempi centrate sopra il segmento, spostate a destra quanto basta per non toccarsi, mai oltre la barra.
+// fasce di parete: .cut se il percorso in riga è tagliato (al passaggio va nella seconda riga); la seconda riga finisce con la colonna del nome
+function cutPaths() {
+  for (const g of $("list").querySelectorAll(".gh")) {
+    if (g.matches(":hover")) continue; // al passaggio il percorso è nella seconda riga: misura solo a riposo
+    const p = g.querySelector(".gn>.gp"), b = g.querySelector(".gn>b");
+    g.classList.toggle("cut", p.scrollWidth > p.clientWidth);
+    b.querySelector(".g2").style.maxWidth = g.querySelector(".gn").getBoundingClientRect().right - b.getBoundingClientRect().left + "px";
+  }
+}
 function placeTot() {
   const bw = $("list").querySelector(".day")?.clientWidth;
   if (!bw) return;
@@ -871,7 +808,7 @@ function placeTot() {
     for (const [l, x] of ls) l.style.cssText = `left:${Math.max(0, x - over)}px;transform:none`;
   }
 }
-new ResizeObserver(placeTot).observe($("list"));
+new ResizeObserver(() => { placeTot(); cutPaths(); }).observe($("list"));
 new ResizeObserver(([e]) => document.body.style.setProperty("--lh", e.target.offsetHeight + "px")).observe(document.querySelector(".list-head")); // le intestazioni di parete si fermano sotto di essa
 
 /* ---------- frase-filtro: ogni parola è un <select> con preset sopra gli stessi filtri della barra laterale ---------- */
@@ -962,7 +899,6 @@ function renderList(cur) {
     : Array.isArray(x) ? x[0] - y[0] || cmpTail(x, y) * S.dir // grado [scala, indice, …]: scale sempre UIAA, francese, artificiale; il verso vale dentro la scala
     : (typeof x === "string" ? coll.compare(x, y) : x - y) * S.dir;
   const list = [...cur].sort((a, b) => cmp(key(a), key(b)) || coll.compare(a.Via, b.Via)); // a pari valore: per nome della via
-  const toks = s => s.split(",").map(t => t.trim()).filter(Boolean);
   // un settore per ogni esposizione della via, colorato per sole (indice in DIRS → --e0 nord … --e4 sud)
   const mini = e => e.length ? `<span class="esp" data-tip="${esc(e.join(", "))}">${disc(e)}${DIR_SHORT[DIRS.indexOf(e[0])] || ""}</span>` : `<span class="esp n na">—</span>`;
   // gradi in libera su una riga, separati da virgola e colorati per scala; obbligato sotto
@@ -975,7 +911,7 @@ function renderList(cur) {
   for (const r of list) { const k = gkey(r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
   // pareti chiuse di default, tranne la prima della lista; gopen = scelte fatte a mano (parete → aperta o chiusa)
   // gerarchia; ti = livello del titolo di un gruppo: il più vicino (da i in su) che ha un nome
-  const H = ["Monti", "Gruppo", "Sottogruppo", "Parete", "Settore"], ti = (r, i) => { while (i && !r[H[i]]) i--; return i; };
+  const H = SELECTS, ti = (r, i) => { while (i && !r[H[i]]) i--; return i; };
   const nm = (r, a, b, t) => [...new Set(H.slice(a, b).map(f => r[f]).filter(Boolean))].filter(x => x !== t); // nomi senza ripetizioni
   let gl = [...groups.values()];
   for (const i of [2, 1, 0]) { // pareti con una sola via, o senza nome: unite (se almeno due) per sottogruppo, poi gruppo, poi monti, solo se il livello ha un nome (titolo = quel nome); rs.m = unita
@@ -996,14 +932,14 @@ function renderList(cur) {
     return v;
   };
   // grado della parete: primo grado di ogni via, ordinato, un elenco per scala; l'artificiale invece con tutti i suoi gradi, in qualsiasi posizione; lo stesso dell'intervallo mostrato
-  const first = r => scaleOf((r["G. libera"] || "").split(",")[0].trim()) || undefined; // scala del primo grado
-  const grs = rs => { const gs = {}; for (const [k, i] of up(rs, a => a.flatMap(r => { const t = (r["G. libera"] || "").split(",")[0].trim(), k = first(r);
-    return [...(k && k !== "art" ? [[k, gi(k, t)]] : []), ...r.tok.art.map(i => ["art", i])]; }))) (gs[k] ??= []).push(i);
+  const first = r => r.g0?.[0]; // scala del primo grado
+  const grs = rs => { const gs = {}; for (const [k, i] of up(rs, a => a.flatMap(r => [...(first(r) && first(r) !== "art" ? [r.g0] : []), ...r.tok.art.map(i => ["art", i])]))) (gs[k] ??= []).push(i);
     for (const k in gs) gs[k].sort((x, y) => x - y); return gs; };
   // valore di una parete per l'ordinamento: nome = titolo, giudizio = media dei punti (negata: rank basso = migliore), altro = mediana delle vie.
   // a pari valore: prima la parete con più vie, poi per nome
   const gname = rs => rs[0][H[gt(rs)]] || "Senza parete";
   const gval = rs => { if (S.sort === "nome") return gname(rs);
+    if (S.sort === "vie") return rs.length; // dentro la parete le vie restano per nome
     if (S.sort === "grado") { // prima scala presente nell'intervallo mostrato (UIAA, francese, artificiale); poi grado più basso e più alto di tutto l'intervallo grado più alto delle vie
       const gs = grs(rs), k = Object.keys(GRADES).find(k => gs[k]); if (!k) return;
       const t = Object.keys(GRADES).indexOf(k), hard = Math.max(-1, ...rs.filter(r => r.diff?.[0] === t).flatMap(r => r.tok[k])); // grado più alto delle vie di quella categoria, nella sua scala
@@ -1016,11 +952,11 @@ function renderList(cur) {
     return !v.length ? undefined : S.sort === "giud" ? -sum(v.map(i => PTS[i])) / v.length : med(v); };
   const gv = new Map(gl.map(rs => [rs, gval(rs)]));
   gl.sort((a, b) => cmp(gv.get(a), gv.get(b)) || b.length - a.length || coll.compare(gname(a), gname(b)));
-  // durata complessiva della parete: su due righe "da" (via più breve) "a" (via più lunga), arrotondate; una riga se uguali
+  // durata complessiva della parete, colonna Ore: dalla via più breve alla più lunga, arrotondate
   const totRange = rs => { const v = up(rs, a => vals(a, "tot")); if (!v.length) return "";
     const rd = m => m < 60 ? Math.round(m / 15) * 15 : Math.round(m / 60) * 60; // a 15' sotto l'ora, all'ora sopra
     const lo = rd(Math.min(...v)), hi = rd(Math.max(...v));
-    return `<b class="tot gtr">${lo === hi ? hm(lo) : `<span>da</span> ${hm(lo)}<br><span>a</span> ${hm(hi)}`}</b>`; };
+    return `<span class="gtot" data-fit="r-tot"><b data-tip="Durata complessiva: dalla via più breve alla più lunga">${lo === hi ? hm(lo) : `${lo < 60 === hi < 60 ? hm(lo).slice(0, -1) : hm(lo)} › ${hm(hi)}`}</b></span>`; }; // unità solo in fondo se uguale: 6 › 8h, 30 › 45'; se no 45' › 2h
   const stats = rs => {
     const av = up(rs, a => vals(a, "avv")), sv = up(rs, a => vals(a, "len")), qu = up(rs, a => vals(a, "quota")), ar = up(rs, a => a.map(r => parseFloat(r["Quota arrivo"])).filter(v => !isNaN(v)));
     const gs = grs(rs); // grado: un intervallo per ogni scala presente (primo grado di ogni via; artificiale: tutti)
@@ -1034,30 +970,27 @@ function renderList(cur) {
       return `<span class="gg1">${it(`${GRADES[k].name}: dal più basso al più alto ${k === "art" ? "grado in artificiale" : "primo grado"} delle vie`, a === b ? a : k === "art" ? `${a}-${b.slice(1)}` : `${a} › ${b}`, "gl g" + k)}${
         cn[k] ? `<i style="--k:var(--${k})" data-tip="${cn[k]} ${PL[k][+(cn[k] > 1)]}">${cn[k]}</i>` : ""}</span>`; }).join(`<span class="gl gsep">,</span>`); // virgola come nelle righe: senza colore di scala
     // barra della giornata con le mediane dei tre tratti (avvicinamento, via, discesa), come nelle righe
-    const md = [av, up(rs, a => vals(a, "dur")), up(rs, a => a.map(r => +r["Min. discesa"]).filter(v => v > 0))].map(a => a.length ? Math.round(med(a) / 10) * 10 : 0), tot = sum(md), W = Math.max(DAY, tot), segs = ["s-a", "s-v", "s-d"];
-    const bar = tot ? `<span class="gt"><span class="day" style="--light:${(LIGHT / W * 100).toFixed(2)}%" data-tip="${dayTip(...md.map(v => v || undefined), false, true)}">${
-      md.map((v, i) => v ? `<i class="${segs[i]}" style="width:${(v / W * 100).toFixed(2)}%"></i>` : "").join("")}${totRange(rs)}</span></span>` : "";
+    const md = [av, up(rs, a => vals(a, "dur")), up(rs, a => a.map(r => +r["Min. discesa"]).filter(v => v > 0))].map(a => a.length ? Math.round(med(a) / 10) * 10 : 0), tot = sum(md);
+    const bar = tot ? `<span class="gt">${dayBar(md, Math.max(DAY, tot), dayTip(...md.map(v => v || undefined), false, true))}</span>` : "";
     // sviluppo: dalla via più corta alla più lunga; quota mediana sotto, al passaggio, come il dislivello nelle righe
     const lo = Math.min(...sv), hi = Math.max(...sv), qt = [qu, ar].filter(a => a.length).map(a => fmt(Math.round(med(a) / 10) * 10)).join(" › ");
     const len = sv.length || qt ? `<span class="glen" data-fit="r-len">${sv.length ? `<b data-tip="Sviluppo: dalla via più corta alla più lunga">${lo === hi ? fmt(lo) : `${fmt(lo)} › ${fmt(hi)}`} m</b>` : `<b class="na">—</b>`}${qt ? it("Quota mediana: partenza › arrivo", qt + " mslm") : ""}</span>` : "";
     // le celle seguono le colonne delle righe: grado sotto "Grado", sviluppo sotto "Sviluppo", avvicinamento sotto la barra, esposizione sotto "Espos."
-    return `<span class="gi">${grades ? `<span class="gg" data-fit="r-grade">${grades}</span>` : ""}${len}${bar}${
+    return `<span class="gi">${grades ? `<span class="gg" data-fit="r-grade">${grades}</span>` : ""}${len}${totRange(rs)}${bar}${
       top ? it("Esposizione prevalente: " + top, `${disc(Object.keys(ec), ec)}${DIR_SHORT[DIRS.indexOf(top)]}`, "esp") .replace('class="esp"', 'class="esp" data-fit="esp"') : ""}</span>`; };
   // giudizio medio della parete (punti PTS / 2 = stelle, a mezze stelle), sotto il nome al passaggio
   const grate = rs => { const v = rs.filter(r => r.rank >= 0); if (!v.length) return "";
     const st = Math.round(sum(v.map(r => PTS[r.rank])) / v.length) / 2;
     return `<span class="rate grate${st > 5 ? " top" : ""}" style="--r:${st}" data-tip="Giudizio medio di ${v.length} ${v.length === 1 ? "via" : "vie"}"></span>`; };
   const head = (rs, on) => { const r = rs[0], t = gt(rs), path = nm(r, 0, t, r[H[t]]).join(" – ");
-    return `<button class="gh" data-grp="${esc(gk(rs))}" aria-expanded="${on}" style="--c:${mc(r.Monti)}"><span class="gn"><span class="ch">›</span><span class="gcw"><em class="gc">${rs.length}</em><span>${rs.length === 1 ? "via" : "vie"}</span></span><b>${esc((r[H[t]] || "Senza parete") + (rs.m ? " (altre pareti)" : ""))}${grate(rs)}</b><span class="gp">${esc(path)}</span></span>${stats(rs)}</button>`; };
+    return `<button class="gh" data-grp="${esc(gk(rs))}" aria-expanded="${on}" style="--c:${mc(r.Monti)}"><span class="gn"><span class="ch">›</span><span class="gcw"><em class="gc">${rs.length}</em><span>${rs.length === 1 ? "via" : "vie"}</span></span><b>${esc((r[H[t]] || "Senza parete") + (rs.m ? " (altre pareti)" : ""))}<span class="g2">${grate(rs)}<span class="gp">${esc(path)}</span></span></b><span class="gp">${esc(path)}</span></span>${stats(rs)}</button>`; };
   $("list").innerHTML = list.length ? gl.map((rs, i) => { const on = gopen.get(gk(rs)) ?? i === 0; return `<div class="grp" style="--c:${mc(rs[0].Monti)}">` + head(rs, on) + `<div class="gb${on ? "" : " shut"}">` + rs.map(r => {
     // avvicinamento, via, discesa; est = durata stimata dallo sviluppo (solo tooltip)
     const t = [["avv.", r.n.avv], ["via", r.n.dur, r.durEst], ["disc.", r["Min. discesa"] ? +r["Min. discesa"] : undefined]]
       .map(([l, v, est]) => [l, v === undefined ? "—" : hm(v), est, v]);
     // barra della giornata su 0–DAY; oltre DAY la scala si allarga alla durata totale
-    const W = Math.max(DAY, r.n.tot || 0), seg = ["s-a", "s-v", "s-d"];
-    const day = `<div class="day" style="--light:${(LIGHT / W * 100).toFixed(2)}%" data-tip="${dayTip(t[0][3], t[1][3], t[2][3], r.durEst)}">${
-      t.map(([, , , v], i) => v ? `<i class="${seg[i]}" style="width:${(v / W * 100).toFixed(2)}%"></i>` : "").join("")}${
-      r.n.tot !== undefined ? `<b class="tot">${hm(r.n.tot, 1)}</b>` : ""}</div>
+    const W = Math.max(DAY, r.n.tot || 0);
+    const day = `${dayBar(t.map(x => x[3]), W, dayTip(t[0][3], t[1][3], t[2][3], r.durEst))}
       <div class="day-t">${t.map(([, s, est, v], i) => { const c = (t.slice(0, i).reduce((a, x) => a + (x[3] || 0), 0) + v / 2) / W * 100;
         return v ? `<span style="--c:${c.toFixed(2)}%" data-c="${c.toFixed(2)}" data-tip="${["Avvicinamento", "Durata della via", "Discesa"][i]}${est ? ", stimata dallo sviluppo" : ""}"><i${i === 1 ? "" : ` class="ob"`}>${"↗↑↘"[i]}</i> ${est ? "~" + s : s}</span>` : ""; }).join("")}</div>`;
     return `<details class="route" data-id="${r.id}"${open.has(r.id) ? " open" : ""}>
@@ -1065,6 +998,7 @@ function renderList(cur) {
       <div class="r-name"><b>${r.Via ? `<span class="via">${esc(r.Via)}</span>` : ""}${lab(rs, r) ? ` <span class="set">(${esc(lab(rs, r))})</span>` : ""}</b><div class="sub">${r.rank < 0 ? "" : rate(r)}${r.Comune ? `<span class="loc">${r.rank < 0 ? "" : `<span class="dot">·</span>`}${esc(`${r.Comune} (${r.Provincia})`)}</span>` : ""}${r.Url ? `<a class="ext ms" href="${esc(r.Url)}" target="_blank" rel="noopener" aria-label="Relazione" data-tip="Relazione">open_in_new</a>` : ""}</div></div>
       <div class="r-grade">${grade(r)}</div>
       <div class="r-len">${r.Sviluppo ? `<b>${esc(r.Sviluppo)} m</b>` : `<b class="na">—</b>`}${r["Disl+ totale"] ? `<span data-tip="Dislivello totale">↑ ${esc(r["Disl+ totale"])} m</span>` : ""}</div>
+      <div class="r-tot">${r.n.tot !== undefined ? `<b data-tip="Durata complessiva${r.durEst ? ", via stimata dallo sviluppo" : ""}">${hm(r.n.tot, 1)}</b>` : `<b class="na">—</b>`}</div>
       <div class="r-times">${day}</div>
       ${mini(r.exp)}
     </summary>
@@ -1197,7 +1131,6 @@ function clear(id) {
   else if (id.startsWith("sel:")) S.sel[id.slice(4)] = "";
   else if (id === "tipo") S.tipo = "";
   else if (id === "exp") S.exp.clear();
-  else S[id] = null;
 }
 $("reset2").onclick = () => { const {sort, dir} = S; defaults(); Object.assign(S, {sort, dir}); update(); };
 // "toggle" non risale il DOM: serve la fase di cattura
@@ -1241,11 +1174,10 @@ Promise.all([tsv("data/vie.tsv"), tsv("data/zone.tsv")]).then(([vie, zone]) => {
   PREP = Object.fromEntries(zone.filter(z => z.Prep).map(z => [z.Settore || z.Parete || z.Sottogruppo || z.Gruppo || z.Monti, z.Prep]));
   rows = vie.map(v => ({...v, ...Z[v.Zona]})); // la zona porta Monti › Gruppo › Sottogruppo › Parete › Settore
   rows.forEach(prep);
-  setSteps();
   for (const k in GRADES) ALL[k] = tally(rows, r => maxOf(r, k));
   ALL.exp = tally(rows, r => r.exp);
   inherit();
-  for (const k in FILTRI) ALL[k] = tally(rows, r => r.h[k] === undefined ? undefined : binOf(k, r.h[k])); // vie senza dato: fuori dagli istogrammi
+  for (const k in NUMS) ALL[k] = tally(rows, r => r.h[k] === undefined ? undefined : binOf(k, r.h[k])); // vie senza dato: fuori dagli istogrammi
   build();
   fromQS();
   render();
@@ -1264,17 +1196,16 @@ document.addEventListener("click", e => {
   menu.sel?.classList.remove("open"); // il toggle "closed" del menu di prima arriva dopo (o si fonde con "open"): spegni qui la parola di prima
   menu.sel = s; // niente focus(): in Firefox accende :focus-visible e il bordo
   menu.style.setProperty("--c", getComputedStyle(s).getPropertyValue("--c"));
-  const btn = (v, t, on, c, ph, n) => `<button type="button" data-v="${esc(v)}" class="${on ? "on" : ""}${ph ? " ph" : ""}${n == 0 && n !== undefined ? " zero" : ""}"${c ? ` style="--c:${c};color:var(--c)"` : ""}>${esc(t)}${n !== undefined ? `<span class="n">${n}</span>` : ""}</button>`;
-  const item = o => btn(o.value, o.dataset.m || o.text, o.selected || "on" in o.dataset, o.dataset.c, !o.index && s.matches(".tok"), o.dataset.n); // segnaposto = prima voce, anche con valore "0"
+  const btn = (v, t, on, ph, n) => `<button type="button" data-v="${esc(v)}" class="${on ? "on" : ""}${ph ? " ph" : ""}${n == 0 && n !== undefined ? " zero" : ""}">${esc(t)}${n !== undefined ? `<span class="n">${n}</span>` : ""}</button>`;
+  const item = o => btn(o.value, o.dataset.m || o.text, o.selected || "on" in o.dataset, !o.index && s.matches(".tok"), o.dataset.n); // segnaposto = prima voce, anche con valore "0"
   // voci con profondità (data-d, albero delle zone): ogni nodo con figli apre a lato il suo sottomenu
   const nest = (os, d) => { let h = ""; for (let i = 0, j; i < os.length; i = j) { for (j = i + 1; j < os.length && +os[j].dataset.d > d; j++); const sub = os.slice(i + 1, j); h += sub.length ? `<div class="grp">${item(os[i])}<div class="subs">${nest(sub, d + 1)}</div></div>` : item(os[i]); } return h; };
   const os = [...s.options].filter(o => !o.disabled);
   const tree = os.some(o => o.dataset.d); menu.classList.toggle("zm", tree); // non "tree": è la classe della barra laterale
   menu.innerHTML = tree ? nest(os, 0) : os.map(item).join("");
   const r = s.getBoundingClientRect();
-  const srt = s.id === "sort", g = srt ? 0 : 6; // ordinamento: menu attaccato alla select e largo quanto lei
+  const g = 6;
   menu.style.left = dp(r.left) + "px"; menu.style.top = dp(r.bottom + g) + "px"; // pixel del dispositivo interi: i bordi dei sottomenu si sovrappongono esatti
-  menu.style.minWidth = srt ? r.width + "px" : "";
   menu.style.width = menu.style.height = ""; menu.showPopover(); const mr = menu.getBoundingClientRect(); menu.style.width = dp(mr.width, Math.ceil) + "px"; menu.style.height = dp(mr.height, Math.floor) + "px"; s.classList.add("open"); // parola in stato hover finché il menu è aperto
   const h = menu.offsetHeight; if (r.bottom + g + h > innerHeight) menu.style.top = dp(Math.max(6, r.top - g - h)) + "px"; // niente spazio sotto: sopra
 });

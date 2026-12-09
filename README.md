@@ -7,8 +7,8 @@ Pagina statica per filtrare e analizzare circa 855 vie. Non serve build né back
 - `index.html`: pagina completa (HTML, CSS, JS).
 - `data/vie.tsv`: vie. La colonna `Zona` è l'id di una riga di `data/zone.tsv`.
 - `data/zone.tsv`: zone (Monti, Gruppo, Sottogruppo, Parete, Settore). La pagina legge i due file con `fetch` e li unisce su `Zona`.
-- `vie.tsv`: dati originali, solo lettura. Non li usa la pagina.
-- `split_zone.py`: crea `data/` da `vie.tsv`.
+- `old/vie.tsv`: dati originali, solo lettura. Non li usa la pagina.
+- `old/split_zone.py`: ha creato `data/` da `old/vie.tsv` (`python3 old/split_zone.py old/vie.tsv data`).
 
 ## Funzioni
 
