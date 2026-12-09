@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Domani si scala in Trentino?</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(-10 12 12)' fill='%23cb7310' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E"> <!-- esagono forato delle stelle, arancio (--c2), ruotato di -10° -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(-15 12 12)' fill='%23cb7310' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E"> <!-- esagono forato delle stelle, arancio (--c2), ruotato di -10° -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,1,0&icon_names=add,arrow_outward,casino,check_box,check_box_outline_blank,chevron_right,landscape,open_in_new,remove,restart_alt&display=block" rel="stylesheet">
@@ -117,7 +117,7 @@ select:focus{outline:2px solid var(--accent);outline-offset:-1px}
 /* testo come le altre intestazioni (12px maiuscolo): "ORDINA PER: NOME ⌄ ↑", senza riquadro; fondo tenue al passaggio */
 .sorth{container-type:inline-size;display:flex;align-items:baseline;gap:8px}@container (max-width:250px){.sorth label{display:none}} /* colonna stretta: resta solo il menu */.sorth label{color:var(--text3);white-space:nowrap}
 .sortbox{display:flex;align-items:baseline;gap:2px}
-.sortbox select{appearance:none;field-sizing:content;width:auto;height:auto;margin:-3px 0;padding:3px 20px 3px 4px;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--text);cursor:pointer;--c:var(--text)} /* --c: colore del menu .menu che apre */
+.sortbox select{appearance:none;field-sizing:content;width:auto;height:auto;margin:-3px 0;padding:3px 20px 3px 8px;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--text);cursor:pointer;--c:var(--text)} /* --c: colore del menu .menu che apre */
 .sortbox .btn{margin:-3px 0;padding:3px 5px;border:0;background:none;font-size:13px;line-height:1;color:var(--text)}
 .sortbox select:hover,.sortbox select.open,.sortbox .btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 
@@ -263,7 +263,7 @@ select:focus{outline:2px solid var(--accent);outline-offset:-1px}
 /* giudizio: 5 stelle disegnate in SVG (maschera), grigie sotto e colorate sopra, tagliate a --r / 5 (mezza stella = mezza forma).
    Stupenda (5,5) = 5 stelle + un "+" nello stesso stile (stesso riempimento, stesso spazio di 2/24 di cella prima della forma; cella larga 18/24), con i colori dell'arcobaleno.
    Forme proprie e non glifi: ★ e ✚ vengono da font diversi a seconda del sistema e non si somigliano. */
-.rate{--s:13px;--m5:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath transform='translate(0) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(24) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(48) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(72) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(96) rotate(10 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E") 0 0/calc(5 * var(--s)) var(--s) no-repeat;--m:var(--m5);position:relative;display:inline-block;vertical-align:-1px;width:calc(5 * var(--s));height:var(--s)}
+.rate{--s:13px;--m5:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath transform='translate(0) rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(24) rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(48) rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(72) rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(96) rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E") 0 0/calc(5 * var(--s)) var(--s) no-repeat;--m:var(--m5);position:relative;display:inline-block;vertical-align:-1px;width:calc(5 * var(--s));height:var(--s)}
 .rate.top{width:calc(5.75 * var(--s));--m:var(--m5),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath d='M7 5h4v5h5v4h-5v5H7v-5H2v-4h5z'/%3E%3C/svg%3E") right/calc(.75 * var(--s)) var(--s) no-repeat}
 .rate::before,.rate::after{content:"";position:absolute;inset:0;-webkit-mask:var(--m);mask:var(--m);background:var(--t6)}
 .rate::after{right:auto;width:calc(min(var(--r), 5) / 5 * 100%);background:var(--sun)}
@@ -372,21 +372,30 @@ footer{color:var(--text3);font-size:12px;margin-top:24px}
 .adv-handle[aria-expanded=true]::after{content:"remove"}
 .adv-handle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* filtri: pannello piatto a tutta larghezza; righe separate da filetti, colonne da filetti verticali */
-#adv{--g:20px;grid-column:1/-1;border-top:1px solid var(--edge);background:var(--sector)} /* una sola misura per tutto il pannello: spazio tra le schede, margine interno, spazio tra i grafici */
+#adv{--g:20px;--gv:14px;grid-column:1/-1;border-top:1px solid var(--edge);background:var(--sector)} /* una sola misura per tutto il pannello: spazio tra le schede, margine interno, spazio tra i grafici; --gv = spazio verticale dentro le schede */
 /* grafici su pozzetti bianchi, tracce e colonne "tutte le vie" in --t5, colore solo per ciò che è selezionato */
 #adv .adv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);padding:var(--g)}
-#adv .adv-grid>div{background:var(--bg);border:1px solid var(--edge);padding:var(--g)}
+#adv .adv-grid>div{background:var(--bg);border:1px solid var(--edge);padding:var(--gv) var(--g)}
 #adv #grades>.card{padding:0 var(--g)}#adv #grades>.card:first-child{padding-left:0}#adv #grades>.card:last-child{padding-right:0}
 #adv #grades>.card+.card{border-left:1px solid var(--edge)}
-#adv #nums>.num:nth-child(n+3){padding-top:var(--g)}#adv #nums>.num:nth-child(odd){padding-right:var(--g)}#adv #nums>.num:nth-child(even){padding-left:var(--g);border-left:1px solid var(--edge)} /* separatore verticale come tra le scale dei gradi */
-#adv .adv-grid>div:nth-child(3){grid-column:span 2}
+#adv #nums>.num:nth-child(n+3){padding-top:var(--gv)}#adv #nums>.num:nth-child(odd){padding-right:var(--g)}#adv #nums>.num:nth-child(even){padding-left:var(--g);border-left:1px solid var(--edge)} /* separatore verticale come tra le scale dei gradi */
+#adv .adv-grid>div:has(#nums){grid-column:span 2;grid-row:span 2} /* numeri a sinistra; esposizione e giudizio uno sotto l'altro a destra */
+/* giudizio minimo: 5 stelle (esagoni forati, come .rate); clic = almeno N stelle, rosse fino alla scelta; al passaggio rosse fino al puntatore */
+#adv header:has(.stars){margin-bottom:0}#adv header:has(.stars)>b{flex:none}.stars{display:flex;margin:0 auto 0 8px;touch-action:none} /* nell'intestazione, subito dopo il titolo; touch-action: il drag non scorre la pagina */
+.stars button{width:27px;height:26px;padding:0;border:0;background:none;cursor:grab}.stars.drag,.stars.drag button{cursor:grabbing}
+.stars button::before{content:"";display:block;height:100%;background:var(--t6);-webkit-mask:var(--hex);mask:var(--hex);-webkit-mask-size:26px;mask-size:26px;background:linear-gradient(90deg,var(--red) var(--f,0%),var(--t6) 0)} /* --f = quanto della stella è rosso: 0, 50 % o 100 % */
+.stars{--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+.stars .plus{width:22px}.stars .plus::before{-webkit-mask:var(--plus);mask:var(--plus);-webkit-mask-size:auto 26px;mask-size:auto 26px} /* "+" = Stupenda, come in .rate.top */
+.stars{--plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath d='M7 5h4v5h5v4h-5v5H7v-5H2v-4h5z'/%3E%3C/svg%3E") center no-repeat}
+.stars.top button::before{background:var(--k)} /* Stupenda: arcobaleno come .rate.top */
+.stars button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media(prefers-reduced-motion:no-preference){#adv:not([hidden]) .adv-grid{animation:advIn .2s ease}}
 @keyframes advIn{from{opacity:0;transform:translateY(-6px)}}
 @media(max-width:900px){
   .ask{--g:16px;grid-template-columns:1fr}.ask-r{grid-column:1;grid-row:3;grid-template-rows:none;grid-template-columns:1fr auto;border-left:0;border-top:1px solid var(--edge)}.ask-r .ask-n{padding-block:16px}.ask-bar{border-top:0}.adv-handle{height:auto;padding:0 var(--g)}
   #adv .adv-grid{grid-template-columns:1fr}
-  #adv .adv-grid>div:nth-child(3){grid-column:auto}
-  #adv #grades{grid-template-columns:1fr}#adv #grades>.card{padding:var(--g) 0}#adv #grades>.card:first-child{padding-top:0}#adv #grades>.card+.card{border-left:0;border-top:1px solid var(--edge)}
+  #adv .adv-grid>div:has(#nums){grid-column:auto;grid-row:auto}
+  #adv #grades{grid-template-columns:1fr}#adv #grades>.card{padding:var(--gv) 0}#adv #grades>.card:first-child{padding-top:0}#adv #grades>.card+.card{border-left:0;border-top:1px solid var(--edge)}
 }
 @media(min-width:901px){.side-head{display:none}} /* l'intestazione "Zone" serve solo su schermi piccoli, dove c'è il tasto di chiusura */
 #adv .grade.excluded .nm{color:var(--text2)}
@@ -397,12 +406,13 @@ footer{color:var(--text3);font-size:12px;margin-top:24px}
 #adv header .rng{color:var(--text3);font:12px var(--data)}
 #adv header.dirty .rng{color:var(--text);font-weight:600}
 #adv header .link{width:20px;height:20px;flex:none;display:none;place-items:center;color:var(--text3)}
-#adv header.dirty .link{display:inline-grid}#adv header .link:hover{color:var(--text)}
+#adv header.dirty .link{display:inline-grid;transition:background .15s,color .15s}#adv header .link:hover{background:color-mix(in srgb,currentColor 8%,transparent);color:var(--text)}
 .grade.excluded .rng{display:none}
 .num .dual{margin:2px -9px 0} /* i pollici stanno sui bordi tra le colonne */
 .num .axis{position:relative;height:20px}
 .num .axis span{position:absolute;transform:translateX(-50%);padding-top:4px}
-.num .hist{height:40px}
+.num{display:flex;flex-direction:column}.num .hist{height:auto;min-height:40px;flex:1}
+#adv .adv-grid>div:has(#nums){display:flex;flex-direction:column}#adv #nums{flex:1;grid-template-rows:1fr 1fr} /* i quattro grafici si dividono l'altezza della scheda */
 </style>
 </head>
 <body>
@@ -428,8 +438,9 @@ footer{color:var(--text3);font-size:12px;margin-top:24px}
       <div id="adv" hidden>
         <div class="adv-grid">
           <div style="grid-column:1/-1"><div id="grades"></div></div>
-          <div><header><b>Esposizione</b><span class="rng" id="rng-exp"></span><button class="link ms" data-clear="exp" data-tip="Azzera" aria-label="Azzera">restart_alt</button></header><div id="dial"></div></div>
           <div><div class="card" id="nums" style="--c:var(--c3)"></div></div>
+          <div><header><b>Esposizione</b><span class="rng" id="rng-exp"></span><button class="link ms" data-clear="exp" data-tip="Azzera" aria-label="Azzera">restart_alt</button></header><div id="dial"></div></div>
+          <div><header><b>Giudizio</b><div class="stars" id="giud" role="group" aria-label="Giudizio minimo"><button data-giud="1" style="--k:var(--c1)" aria-label="Almeno 1 stella"></button><button data-giud="2" style="--k:var(--c2)" aria-label="Almeno 2 stelle"></button><button data-giud="3" style="--k:var(--c3)" aria-label="Almeno 3 stelle"></button><button data-giud="4" style="--k:var(--c4)" aria-label="Almeno 4 stelle"></button><button data-giud="5" style="--k:var(--c5)" aria-label="5 stelle"></button><button data-giud="5.5" class="plus" style="--k:var(--c6)" aria-label="Stupenda"></button></div><span class="rng" id="rng-giud"></span><button class="link ms" data-clear="giud" data-tip="Azzera" aria-label="Azzera">restart_alt</button></header></div>
         </div>
       </div>
     </section>
@@ -524,6 +535,9 @@ const disc = (e, w) => { const mx = w ? Math.max(...Object.values(w)) : 1; retur
   e.map(d => DIRS.indexOf(d)).filter(i => i >= 0).map(i => // spicchio di 45° dal centro al bordo del disco (r = 8)
     `<path style="--k:var(--e${SUN[i]})${w ? `;opacity:${(w[DIRS[i]] / mx).toFixed(2)}` : ""}" d="M0 0L${pt((i - .5) * Math.PI / 4, 8)}A8 8 0 0 1 ${pt((i + .5) * Math.PI / 4, 8)}Z"/>`).join("")}</svg>`; };
 const PROT = {"🔩": "Spit", "🔨": "Chiodi"};
+// etichetta del giudizio minimo: la voce più bassa di RANK che passa ("≥ Bella"); da Scarsa in su = tutte le vie con giudizio
+const giudLab = () => "≥ " + (RANK[STARS.findLastIndex(s => s >= S.giud)] ?? "—");
+const GV = [...new Set(STARS)].sort((a, b) => a - b); // valori del filtro: le stelle dei dati → .5 1 2 3 4 4.5 5 5.5 (Stupenda = il "+")
 
 const S = {};
 const ALL = {}; // conteggi originali per scala e grado, su tutte le vie (e per passo, nei filtri numerici)
@@ -597,6 +611,7 @@ function ok(r, skip) {
   if (S.off.size && !Object.keys(GRADES).some(k => !S.off.has(k) && r.tok[k].length)) return false;
   for (const k in NUMS) if (k !== skip && active(k) && !inRange(r, k)) return false;
   if (skip !== "exp" && S.exp.size && !r.exp.some(d => S.exp.has(d))) return false; // almeno una delle esposizioni scelte
+  if (S.giud && !(r.rank >= 0 && STARS[r.rank] >= S.giud)) return false; // giudizio minimo in stelle; una via senza giudizio non passa
   // un livello di zona ignora sé stesso e quelli sotto: il menu di Monti mostra tutti i monti anche con un gruppo scelto (navigazione libera)
   const si = SELECTS.indexOf(skip);
   return SELECTS.every((f, j) => (si >= 0 && j >= si) || !S.sel[f] || r[f] === S.sel[f]);
@@ -619,7 +634,7 @@ const med = a => { if (!a.length) return NaN; const b = [...a].sort((x, y) => x 
 
 /* ---------- stato nell'URL ---------- */
 function defaults() {
-  Object.assign(S, {range: {}, sel: Object.fromEntries(SELECTS.map(f => [f, ""])), exp: new Set(), sort: "nome", dir: 1, off: new Set()});
+  Object.assign(S, {range: {}, sel: Object.fromEntries(SELECTS.map(f => [f, ""])), exp: new Set(), giud: 0, sort: "nome", dir: 1, off: new Set()});
   for (const k in DIMS) S.range[k] = [0, last(k)];
 }
 function toQS() {
@@ -628,6 +643,7 @@ function toQS() {
   for (const k in DIMS) if (active(k)) p.set(k, S.range[k].join("-"));
   for (const f of SELECTS) if (S.sel[f]) p.set(f.toLowerCase(), S.sel[f]);
   if (S.exp.size) p.set("exp", [...S.exp].join(","));
+  if (S.giud) p.set("giud", S.giud);
   if (S.sort !== "nome" || S.dir < 0) p.set("sort", (S.dir < 0 ? "-" : "") + S.sort);
   return p.toString();
 }
@@ -640,6 +656,7 @@ function fromQS() {
   }
   for (const f of SELECTS) S.sel[f] = p.get(f.toLowerCase()) || "";
   S.exp = new Set((p.get("exp") || "").split(",").filter(d => DIRS.includes(d)));
+  const g = +p.get("giud"); if (GV.includes(g)) S.giud = g;
   const t = p.get("tipo") || ""; // link vecchi: ?tipo=uiaa = solo quella scala accesa
   S.off = new Set(Object.hasOwn(GRADES, t) ? Object.keys(GRADES).filter(k => k !== t) : (p.get("off") || "").split(",").filter(k => Object.hasOwn(GRADES, k)));
   const s = p.get("sort") || "nome";
@@ -690,6 +707,9 @@ function syncControls() {
   }
   $("rng-exp").textContent = S.exp.size ? DIR_SHORT.filter((_, i) => S.exp.has(DIRS[i])).join(", ") : "tutte";
   $("rng-exp").parentElement.classList.toggle("dirty", S.exp.size > 0);
+  paintStars(S.giud);
+  $("rng-giud").textContent = S.giud ? giudLab() : "tutti";
+  $("rng-giud").parentElement.classList.toggle("dirty", S.giud > 0);
   $("sort").value = S.sort;
   $("dir").classList.toggle("down", S.dir < 0);
   for (const k in GRADES) {
@@ -702,22 +722,25 @@ function syncControls() {
 }
 
 /* ---------- render ---------- */
-function render() {
+// fast = durante il drag di uno slider: solo la barra laterale; lista, albero e frase dopo 250 ms di quiete (o al rilascio)
+let slowT;
+function render(fast) {
+  clearTimeout(slowT);
   syncControls();
   const cur = pick();
   // pareti contate per gruppo: "Cima del Lago" esiste in due gruppi diversi
   $("showBtn").textContent = `Mostra ${fmt(cur.length)} vie`;
 
-  // colonna di istogramma: ombra = vie in tutto, colore = vie con gli altri filtri; altezza su "top" (conteggi originali), al più max px + 2px di base.
+  // colonna di istogramma: ombra = vie in tutto, colore = vie con gli altri filtri; altezza su "top" (conteggi originali), in % del grafico: 2px di base, al più fino a pad px dal bordo alto (così un grafico più alto ha colonne più alte).
   // i = indice della colonna: clic = solo quella colonna
-  const col = (k, i, off, tip, t, v, top, max) => { const h = n => n && 2 + Math.min(max, n / top * max);
-    return `<button class="col${off ? " off" : ""}" data-k="${k}" data-i="${i}" data-tip="${tip}" aria-label="${tip}"><i class="all" style="height:${h(t)}px"></i><i style="height:${h(v)}px"></i></button>`; };
+  const col = (k, i, off, tip, t, v, top, pad) => { const h = n => n ? `calc(2px + (100% - ${pad + 2}px) * ${Math.min(1, n / top).toFixed(4)})` : 0;
+    return `<button class="col${off ? " off" : ""}" data-k="${k}" data-i="${i}" data-tip="${tip}" aria-label="${tip}"><i class="all" style="height:${h(t)}"></i><i style="height:${h(v)}"></i></button>`; };
   // istogrammi: una via conta una volta, nel suo grado massimo (come il filtro); ogni grafico ignora il proprio filtro
   for (const k in GRADES) {
     // la scala dell'asse y è quella dei conteggi originali, così le colonne filtrate si leggono contro quelle ombreggiate
     const all = ALL[k], c = tally(pick(k), r => maxOf(r, k)), top = Math.max(1, ...GRADES[k].labels.map((g, i) => g === "libera" ? 0 : all[i] || 0)), [a, b] = S.range[k];
     $("cnt-" + k).textContent = `· ${fmt(cur.filter(r => r.tok[k].length).length)} vie`;
-    $("hist-" + k).innerHTML = GRADES[k].labels.map((g, i) => col(k, i, i < a || i > b, `${g} · ${c[i] || 0} vie su ${all[i] || 0}`, all[i] || 0, c[i] || 0, top, 60)).join("");
+    $("hist-" + k).innerHTML = GRADES[k].labels.map((g, i) => col(k, i, i < a || i > b, `${g} · ${c[i] || 0} vie su ${all[i] || 0}`, all[i] || 0, c[i] || 0, top, 8)).join(""); // 70px: colonne fino a 62px, come prima
     $("axis-" + k).innerHTML = GRADES[k].labels.map((g, i) => `<span${i < a || i > b ? ' class="out"' : ""}>${/[+-]$/.test(g) ? "" : g}</span>`).join(""); // etichetta solo per i gradi senza + o -
   }
   // istogrammi dei filtri numerici: una colonna per passo, "da questo passo al successivo"; stessa logica dei gradi
@@ -726,11 +749,9 @@ function render() {
     const bin = r => r.h[k] === undefined ? undefined : binOf(k, r.h[k]), p = pick(k), c = tally(p, bin), inn = tally(p.filter(r => inRange(r, k)), bin);
     const all = ALL[k], st = NUMS[k].steps, f = NUMS[k].f, top = Math.max(1, ...st.map((_, i) => all[i] || 0)), [a, b] = S.range[k];
     $("hist-" + k).innerHTML = st.map((x, i) => { const off = i + 1 <= a || i >= b, v = (off ? c : inn)[i] || 0;
-      return col(k, i, off, `${i === st.length - 1 ? `≥ ${f(x)}` : `${f(x)} – ${f(st[i + 1])}`} · ${v} vie su ${all[i] || 0}`, all[i] || 0, v, top, 34); }).join("");
+      return col(k, i, off, `${i === st.length - 1 ? `≥ ${f(x)}` : `${f(x)} – ${f(st[i + 1])}`} · ${v} vie su ${all[i] || 0}`, all[i] || 0, v, top, 4); }).join(""); // 40px: fino a 36px
     $("axis-" + k).innerHTML = st.map((x, i) => `<span class="${i < a || i > b ? "out" : ""}" style="left:${i / st.length * 100}%">${f(x).replace(/ m$| /g, "")}</span>`).join("") + `<span class="${b < st.length ? "out" : ""}" style="left:100%">+</span>`; // etichette sui bordi tra le colonne (dove stanno i pollici), senza unità né spazi (1h30'); in fondo "+": l'ultima colonna è aperta
   }
-
-  renderTree();
 
   // filtri attivi
   const chips = [];
@@ -742,6 +763,7 @@ function render() {
   for (const k in DIMS) if (!S.off.has(k) && active(k) && !(band && sc.includes(k))) chips.push([k, DIMS[k].name, rangeLabel(k)]);
   for (const f of SELECTS) if (S.sel[f]) chips.push(["sel:" + f, f, S.sel[f]]);
   if (S.exp.size) chips.push(["exp", "Esposizione", DIRS.filter(d => S.exp.has(d)).join(", ")]);
+  if (S.giud) chips.push(["giud", "Giudizio", giudLab()]);
   renderDial(tally(pick("exp"), r => r.exp));
   $("chips").innerHTML = chips.map(([id, k, v]) => `<button class="chip" data-clear="${esc(id)}">${k ? `<span class="k">${esc(k)}:</span>` : ""}<b>${esc(v)}</b></button>`).join("");
   const nf = chips.filter(([id]) => !id.startsWith("sel:")).length; // filtri non di zona: la zona sta nell'albero
@@ -749,9 +771,8 @@ function render() {
   $("reset2").hidden = !chips.length;
   const wc = new Set(cur.map(r => r.Gruppo + "|" + r.Parete)).size; // pareti distinte, come nel sottotitolo
   $("askN").innerHTML = `<div class="nr"><b>${fmt(cur.length)}</b><span class="u">${cur.length === 1 ? "via" : "vie"}</span></div><div class="np">su <b>${fmt(wc)}</b> ${wc === 1 ? "parete" : "pareti"}</div>`;
-  renderAsk(cur.length);
-
-  renderList(cur); fitCols(); placeTot(); cutPaths();
+  const slow = () => { renderTree(); renderAsk(cur.length); renderList(cur); fitCols(); placeTot(); cutPaths(); };
+  fast ? slowT = setTimeout(slow, 250) : slow();
 }
 
 const gopen = new Map(); // pareti aperte/chiuse a mano
@@ -786,24 +807,24 @@ document.fonts?.ready.then(() => { fitCols(); placeTot(); cutPaths(); }); // i f
 // Tutte le barre hanno la stessa larghezza: basta misurarne una. Le larghezze dei testi sono stimate dal numero di caratteri.
 // Etichette dei tempi centrate sopra il segmento, spostate a destra quanto basta per non toccarsi, mai oltre la barra.
 // fasce di parete: .cut se il percorso in riga è tagliato (al passaggio va nella seconda riga); la seconda riga finisce con la colonna del nome
+// cutPaths e placeTot: prima tutte le misure, poi tutte le scritture, così il layout si calcola una volta sola e non una per riga
 function cutPaths() {
-  for (const g of $("list").querySelectorAll(".gh")) {
-    if (g.matches(":hover")) continue; // al passaggio il percorso è nella seconda riga: misura solo a riposo
+  const w = [...$("list").querySelectorAll(".gh")].filter(g => !g.matches(":hover")).map(g => { // al passaggio il percorso è nella seconda riga: misura solo a riposo
     const p = g.querySelector(".gn>.gp"), b = g.querySelector(".gn>b");
-    g.classList.toggle("cut", p.scrollWidth > p.clientWidth);
-    b.querySelector(".g2").style.maxWidth = g.querySelector(".gn").getBoundingClientRect().right - b.getBoundingClientRect().left + "px";
-  }
+    return [g, p.scrollWidth > p.clientWidth, b.querySelector(".g2"), g.querySelector(".gn").getBoundingClientRect().right - b.getBoundingClientRect().left];
+  });
+  for (const [g, cut, g2, mw] of w) { g.classList.toggle("cut", cut); g2.style.maxWidth = mw + "px"; }
 }
 function placeTot() {
   const bw = $("list").querySelector(".day")?.clientWidth;
   if (!bw) return;
-  for (const row of $("list").querySelectorAll(".day-t")) {
+  const all = [...$("list").querySelectorAll(".day-t")].map(row => {
     let end = -Infinity;
     const ls = [...row.children].map(l => { const w = l.offsetWidth; // larghezza reale, freccia compresa
       const x = Math.max(0, end + 8, l.dataset.c / 100 * bw - w / 2); end = x + w; return [l, x]; });
-    const over = Math.max(0, end - bw); // l'ultima etichetta esce dalla barra: sposta tutte a sinistra
-    for (const [l, x] of ls) l.style.cssText = `left:${Math.max(0, x - over)}px;transform:none`;
-  }
+    return [ls, Math.max(0, end - bw)]; // l'ultima etichetta esce dalla barra: sposta tutte a sinistra
+  });
+  for (const [ls, over] of all) for (const [l, x] of ls) l.style.cssText = `left:${Math.max(0, x - over)}px;transform:none`;
 }
 new ResizeObserver(() => { placeTot(); cutPaths(); }).observe($("list"));
 new ResizeObserver(([e]) => document.body.style.setProperty("--lh", e.target.offsetHeight + "px")).observe(document.querySelector(".list-head")); // le intestazioni di parete si fermano sotto di essa
@@ -870,7 +891,7 @@ $("ask").addEventListener("click", e => {
   const ws = [["tipo", ""], ["grado", ""], ["exp", "0"], ["tempo", "0"], ["zona", ""]];
   ws.forEach(([w, v]) => setAsk(w, v));
   for (const [w] of ws.sort(() => Math.random() - .5)) { // ponytail: sort casuale non uniforme, basta per 5 parole
-    render(); // le voci di grado e zona dipendono dalle parole già scelte
+    renderAsk(); // le voci di grado e zona dipendono dalle parole già scelte: basta la frase, il resto lo disegna update alla fine
     const o = [...document.querySelector(`.ask [data-ask=${w}]`).options].filter(o => !o.disabled), keep = structuredClone(S);
     setAsk(w, o[Math.floor(Math.random() * o.length)].value);
     if (!pick().length) { Object.assign(S, keep); break; }
@@ -1092,14 +1113,17 @@ function renderDial(c) {
 $("adv").addEventListener("input", e => {
   const {k, i} = e.target.dataset;
   if (k && i !== undefined) {
-    const r = S.range[k], v = +e.target.value;
+    const r = S.range[k], v = +e.target.value, was = eff(k);
     if (NUMS[k]) { if (+i === 0) r[0] = Math.min(v, +(r[1] - STEP).toFixed(2)); else r[1] = Math.max(v, +(r[0] + STEP).toFixed(2)); } // sempre un intervallo: i due pollici non si toccano
     else { r[i] = v; if (r[0] > r[1]) r[1 - i] = v; } // i due pollici non si incrociano
-    update(k);
+    eff(k) === was ? syncControls() : render(true); // isteresi: il filtro non cambia finché il valore arrotondato resta lo stesso
   }
 });
+// valore effettivo di uno slider (quello che usa inRange): due posizioni con lo stesso valore filtrano le stesse vie
+const eff = k => NUMS[k] ? S.range[k].map((p, i) => p === [0, last(k)][i] ? "-" : valAt(k, p)).join() : S.range[k].join();
 $("adv").addEventListener("change", e => {
   if (e.target.dataset.scale) { const k = e.target.dataset.scale; e.target.checked ? S.off.delete(k) : S.off.add(k); update(); }
+  else if (e.target.dataset.k) update(e.target.dataset.k); // rilascio del pollice: lista subito e un passo nella cronologia
 });
 // quadrante: Invio o Spazio come il clic; il quadrante si ridisegna, quindi il focus torna sul settore
 document.addEventListener("keydown", e => {
@@ -1123,12 +1147,31 @@ document.addEventListener("click", e => {
     else { tog.delete(id); pickNode(+d.node); } }
   update();
 });
+// stelle del giudizio: clic o drag (puntatore), Invio o Spazio (tastiera, stelle intere); lo stesso valore di nuovo = spento
+function paintStars(v) { $("giud").classList.toggle("top", v > 5); for (const b of $("giud").children) { const i = +b.dataset.giud;
+  b.style.setProperty("--f", (i > 5 ? +(v >= i) : Math.min(1, Math.max(0, v - i + 1))) * 100 + "%"); b.setAttribute("aria-pressed", i <= v); } } // il "+" è pieno o vuoto
+// stella sotto il puntatore (metà sinistra = mezza), poi il primo valore dei dati da lì in su (2,5 → 3: stesse vie); il "+" = Stupenda
+const giudAt = e => { const bs = [...$("giud").children], b = bs.find(b => e.clientX < b.getBoundingClientRect().right) || bs.at(-1), i = +b.dataset.giud, r = b.getBoundingClientRect();
+  return i > 5 ? i : GV.find(v => v >= (e.clientX < r.left + r.width / 2 ? i - .5 : i)); }; // stella sotto il puntatore, metà sinistra = mezza
+let gdrag; // drag in corso: valore di partenza e se il valore è cambiato
+$("giud").addEventListener("pointerdown", e => { e.preventDefault(); $("giud").setPointerCapture(e.pointerId);
+  const v = giudAt(e); gdrag = {start: S.giud, moved: false}; $("giud").classList.add("drag"); if (v !== S.giud) { S.giud = v; render(true); } });
+$("giud").addEventListener("pointermove", e => { const v = giudAt(e);
+  if (!gdrag) return paintStars(v); // passaggio: anteprima
+  if (v !== S.giud) { gdrag.moved = true; S.giud = v; render(true); } });
+$("giud").addEventListener("pointerup", e => { if (!gdrag) return;
+  if (!gdrag.moved && gdrag.start === S.giud) S.giud = 0; // clic sul valore già scelto: spento
+  gdrag = null; $("giud").classList.remove("drag"); update("giud"); });
+$("giud").addEventListener("pointercancel", () => { gdrag = null; $("giud").classList.remove("drag"); update("giud"); });
+$("giud").addEventListener("pointerleave", () => gdrag || paintStars(S.giud));
+$("giud").addEventListener("click", e => { if (e.detail) return; const v = +e.target.dataset.giud; S.giud = S.giud === v ? 0 : v; update("giud"); }); // detail 0 = tastiera
 function clear(id) {
   if (DIMS[id]) { S.range[id] = [0, last(id)]; S.off.delete(id); }
   else if (id === "off") S.off.clear();
   else if (id === "grado") for (const k of askScales()) S.range[k] = [0, last(k)];
   else if (id.startsWith("sel:")) S.sel[id.slice(4)] = "";
   else if (id === "exp") S.exp.clear();
+  else if (id === "giud") S.giud = 0;
 }
 $("reset2").onclick = () => { const {sort, dir} = S; defaults(); Object.assign(S, {sort, dir}); update(); };
 // "toggle" non risale il DOM: serve la fase di cattura

@@ -22,6 +22,7 @@ Pagina statica per filtrare e analizzare circa 855 vie. Non serve build né back
 - Una frase sopra i gradi spiega il filtro attivo.
 - Menu dipendenti: Monti, Gruppo, Parete, Settore. Ogni menu mostra il numero di vie per voce.
 - Quadrante dell'esposizione: un clic su una direzione la aggiunge o la toglie. Passano le vie con almeno una delle esposizioni scelte. Anche la rosa dei venti delle statistiche usa lo stesso filtro.
+- Giudizio minimo, sotto l'esposizione: 5 stelle (esagoni). Un clic o un drag sulle stelle mostra le vie con almeno quel giudizio. Le mezze stelle ci sono solo dove i dati le hanno (0,5 e 4,5). Il «+» dopo le stelle vale Stupenda: le stelle diventano arcobaleno. Un clic sul valore già scelto toglie il filtro. Una via senza giudizio non passa. Parametro `giud` nell'URL.
 - Slider per sviluppo, durata via, giornata (avvicinamento + via + discesa), avvicinamento e quota di partenza. Gli estremi sono il minimo e il massimo reali dei dati.
 - Filtri attivi come chip: un clic sul chip rimuove il filtro.
 - Tab **Vie**: lista ordinabile. Un clic su una via apre il dettaglio e il link alla relazione. I gradi in libera stanno su una riga, separati da virgola e colorati per scala. Il grado obbligato sta sotto.
