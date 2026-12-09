@@ -156,7 +156,7 @@ select:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .gh .gi{display:contents}.gh .gi .guiaa{color:var(--uiaa)}.gh .gi .gfr{color:var(--fr)}.gh .gi .gart{color:var(--art)}
 .gh .gg{grid-column:2;display:flex;justify-content:center;white-space:pre}
 /* sotto ogni intervallo di grado, centrato: quante vie hanno il primo grado in quella scala, nel colore della scala */
-.gh .gg1{position:relative}.gh .gg1>i{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;min-width:18px;padding:0 5px;font:700 12px/16px var(--body);font-style:normal;letter-spacing:0;text-align:center;color:var(--t1);background:var(--k)}.gh .gi .gsep{font-weight:400;color:var(--text3);margin-right:.5em}.gh .gt{grid-column:5;display:flex}.gh .gt .day{flex:1;background:linear-gradient(var(--t4),var(--t4)) center/100% 2px no-repeat}
+.gh .gg1{position:relative}.gh .gg1>i{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;min-width:18px;padding:0 5px;font:700 12px/16px var(--body);font-style:normal;letter-spacing:0;text-align:center;color:var(--t1);background:var(--k)}.gh .gt{grid-column:5;display:flex}.gh .gt .day{flex:1;background:linear-gradient(var(--t4),var(--t4)) center/100% 2px no-repeat}
 /* sviluppo (più corta › più lunga) sotto "Sviluppo", allineato a destra; quota mediana sotto, come il dislivello nelle righe */
 .gh .gi .glen{grid-column:3;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:8px;white-space:nowrap}
 .gh .glen>b,.gh .gtot>b{font:700 15px/1 var(--head);letter-spacing:.04em;color:var(--text)}.gh .gi .gtot{grid-column:4;justify-self:end;white-space:nowrap}.gh .glen>b.na{color:var(--text3)}.gh .glen>span{font-size:12px;line-height:1}
@@ -185,7 +185,7 @@ select:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .n.na{color:var(--text3)}
 /* gradi in libera su una riga, separati da virgola e colorati per scala; obbligato sotto */
 .r-grade{display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}.row>:not(.sorth){text-align:center}.row .day-h{align-items:center} /* intestazioni al centro della colonna, tranne l'ordinamento */
-.gl{font:700 17px/1.25 var(--head);letter-spacing:.04em;color:var(--text3)}.gl .sep{font-weight:400}
+.gl{font:700 17px/1.25 var(--head);letter-spacing:.04em;color:var(--text3)}.gl .sep,.gh .gi .gl.gsep{font-weight:400;color:var(--t8)} /* virgola tra i gradi: normale, nelle vie e nelle pareti */
 .r-times{min-width:0;align-self:center}
 /* grado, sviluppo e barra hanno la stessa altezza (--bar): le etichette sotto cadono tutte alla stessa quota, con lo stesso distacco */
 :root{--bar:24px}
@@ -966,7 +966,7 @@ function renderList(cur) {
     const cn = tally(rs, r => r.tok.art.length ? "art" : first(r));
     const grades = Object.keys(GRADES).filter(k => gs[k]).map(k => { const d = gs[k], L = GRADES[k].labels, a = L[d[0]], b = L[d.at(-1)];
       return `<span class="gg1">${it(`${GRADES[k].name}: dal più basso al più alto ${k === "art" ? "grado in artificiale" : "primo grado"} delle vie`, a === b ? a : k === "art" ? `${a}-${b.slice(1)}` : `${a} › ${b}`, "gl g" + k)}${
-        cn[k] ? `<i style="--k:var(--${k})" data-tip="${cn[k]} ${PL[k][+(cn[k] > 1)]}">${cn[k]}</i>` : ""}</span>`; }).join(`<span class="gl gsep">,</span>`); // virgola come nelle righe: senza colore di scala
+        cn[k] ? `<i style="--k:var(--${k})" data-tip="${cn[k]} ${PL[k][+(cn[k] > 1)]}">${cn[k]}</i>` : ""}</span>`; }).join(`<span class="gl gsep">,&nbsp;</span>`); // virgola come nelle righe, senza colore di scala; spazio non separabile: .gg è flex e toglie lo spazio in fondo a ogni elemento
     // barra della giornata con le mediane dei tre tratti (avvicinamento, via, discesa), come nelle righe
     const md = [av, up(rs, a => vals(a, "dur")), up(rs, a => a.map(r => +r["Min. discesa"]).filter(v => v > 0))].map(a => a.length ? Math.round(med(a) / 10) * 10 : 0), tot = sum(md);
     const bar = tot ? `<span class="gt">${dayBar(md, Math.max(DAY, tot), dayTip(...md.map(v => v || undefined), false, true))}</span>` : "";
