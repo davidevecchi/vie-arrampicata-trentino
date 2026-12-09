@@ -674,7 +674,7 @@ function build() {
       ${chart(k, L.length)}</section>`;
   };
   $("grades").innerHTML = card("uiaa") + card("fr") + card("art");
-  $("nums").innerHTML = ["quota", "avv", "len", "tot"].map(k => `<div class="num" style="--n:${NUMS[k].labels.length}">
+  $("nums").innerHTML = ["len", "tot", "quota", "avv"].map(k => `<div class="num" style="--n:${NUMS[k].labels.length}">
     <header><b>${NUMS[k].name}${NUMS[k].u ? ` [${NUMS[k].u}]` : ""}</b>${tail(k)}${chart(k, NUMS[k].steps.length + 1)}</div>`).join("");
 }
 function syncControls() {
