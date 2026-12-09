@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vie di arrampicata in Trentino</title>
+<title>Domani si scala in Trentino?</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(-10 12 12)' fill='%23cb7310' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E"> <!-- esagono forato delle stelle, arancio (--c2), ruotato di -10° -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
@@ -297,6 +297,7 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 /* statistiche */
 /* quadrante dei filtri: un istogramma piegato in cerchio, stesse regole delle colonne (.col): ombra = tutte le vie, colore = vie con gli altri filtri, non scelte = spente */
 .dial{display:block;margin:0 auto;width:180px}
+#adv .adv-grid>div:has(#dial){display:flex;flex-direction:column}#dial{flex:1;display:grid;place-items:center} /* quadrante al centro della scheda, alta quanto quella accanto */
 .dial g{cursor:pointer;outline:none}
 .dial .hit{fill:var(--k);fill-opacity:.2} /* area del clic: traccia tenue nella tinta della direzione */
 .dial .all{fill:var(--t4)}
@@ -343,10 +344,11 @@ main{padding:0}
 .side-head b{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
 .side-head .link{font:400 13px var(--body);text-decoration:underline;color:var(--text2)}
 .tree button{min-height:44px;font-size:15px}.tree button[style*="--d:0"]{font-weight:600}
-.row{padding:8px 12px}
-.route>summary{padding:10px 16px;height:64px} /* tutte le righe uguali */
+.row{padding:8px 16px 8px 12px}
+.route>summary{padding:10px 16px 10px 12px;height:64px} /* tutte le righe uguali; stessi margini della fascia e dell'intestazione: le stesse colonne, al pixel. A destra 16px, come il nome della via a sinistra (12 + 4) */
+.route .r-name{padding-left:4px} /* rientro della via sotto la parete, dentro la colonna e non nel margine */
 .r-name .sub:empty{display:none} /* senza seconda riga la via resta centrata */
-.gh{padding:0 12px;border-block:1px solid var(--text3)} /* linee sopra e sotto la fascia: grigie */
+.gh{padding:0 16px 0 12px;border-block:1px solid var(--text3)} /* linee sopra e sotto la fascia: grigie */
 .list>.grp:first-child .gh,.grp:has(.gb.shut)+.grp .gh{border-top:0} /* una sola linea tra due fasce: niente doppio spessore */
 /* marcatori di zona: l'esagono con foro delle stelle, ruotato di -10° (al posto dei quadratini) */
 /* mobile: la barra laterale (zone) diventa un pannello a schermo intero */
