@@ -6,7 +6,7 @@
 <title>Vie di arrampicata in Trentino</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,1,0&icon_names=add,casino,check_box,check_box_outline_blank,chevron_right,remove,restart_alt&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,1,0&icon_names=add,arrow_outward,casino,check_box,check_box_outline_blank,chevron_right,landscape,open_in_new,remove,restart_alt&display=block" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -15,31 +15,20 @@
      Inter per testo, etichette (11px maiuscolo) e numeri piccoli (cifre tabellari) */
   --head:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --data:var(--body);
   /* scala tortora: 10 gradini dal bianco (t0) a "Filtri" (t9), luminosità OKLCH con passo crescente (più fitto verso il bianco), tono uniforme (H 75, croma 0,026; 0,021 nel tema scuro; vicino al bianco quanto ci sta); t10 = testo. Tutto il resto pesca da qui */
-  --t0:#ffffff; --t1:#fefcf9; --t2:#fcf3e6; --t3:#f2e5d5; --t4:#ded2c2; --t5:#c7bbab; --t6:#ab9f90; --t7:#8b8071; --t8:#685d4f; --t9:#42382a; --t10:#292013;
+  --t0:#ffffff; --t1:#fff7ed; --t2:#fbeede; --t3:#eee2d1; --t4:#dbcfbe; --t5:#c4b8a8; --t6:#a99d8e; --t7:#8a7e70; --t8:#675c4e; --t9:#42382a; --t10:#292013;
   --bg:var(--t1); --card:var(--t0); --side:var(--t2); --warm:var(--t3); --line:var(--t5); --edge:var(--t5); --sector:var(--t3); --grid:var(--t2); --hl:var(--t2); --well:var(--t1);
   /* testo: t10, stesso tono della scala ma un gradino a parte; secondario t9, note t8 (6,5:1 sul bianco; t7 non basta) */
   --text:var(--t10); --text2:var(--t9); --text3:var(--t8);
   /* arcobaleno di 6 tinte (OKLCH H 25 rosso, 60 arancio, 95 giallo, 145 verde, 255 blu, 315 viola): croma simile, luminosità più alta per il giallo, così nessuna tinta è spenta o accesa più delle altre. Contrasto testo su bianco ≥ 4,5:1 per rosso, verde, blu, viola (gradi); ≥ 3:1 per arancio e giallo (solo parole grandi e segni) */
   --c1:#b81c1e; --c2:#cb7310; --c3:#af9313; --c4:#0e8626; --c5:#0a67c5; --c6:#964bb4;
   --uiaa:var(--c4); --fr:var(--c2); --art:var(--c6); --accent:var(--c5); --sel:var(--c1); --red:var(--c1);
-  /* barra della giornata e parole della frase */ --avv:var(--t7); --ink:var(--t9); --disc:var(--t6); --sun:var(--red); --t-tipo:var(--c4); --t-grado:var(--c6); --t-exp:var(--c3); --t-time:var(--c1); --t-zone:var(--c5);
+  /* barra della giornata e parole della frase */ --avv:var(--t7); --ink:var(--t9); --disc:var(--t6); --sun:var(--red); --t-tipo:var(--c2); --t-grado:var(--c4); --t-exp:var(--c3); --t-time:var(--c5); --t-zone:var(--c1);
   /* esposizione, da N (0) a S (4): tinte di "plasma" (matplotlib) a luminosità OKLCH costante, così nessun colore pesa più degli altri */ --e0:#8f5de7; --e1:#b34dc8; --e2:#ce3e98; --e3:#de3950; --e4:#c65f06;
   --shadow:none;
 }
-@media (prefers-color-scheme:dark){
-  :root:where(:not([data-theme="light"])){
-    color-scheme:dark;
-        --t0:#221b11; --t1:#181107; --t2:#251e14; --t3:#373025; --t4:#4d4539; --t5:#645c50; --t6:#7e7569; --t7:#9a9184; --t8:#b8afa2; --t9:#d9cfc1; --t10:#f7eddf;
-    --bg:var(--t1); --card:var(--t0); --side:var(--t2); --warm:var(--t3); --line:var(--t5); --edge:var(--t5); --sector:var(--t3); --grid:var(--t2); --hl:var(--t2); --well:var(--t3);
-    --text:var(--t10); --text2:var(--t9); --text3:var(--t8);
-    --c1:#f90a1f; --c2:#fd9d44; --c3:#ebc831; --c4:#6ed274; --c5:#56a0fc; --c6:#ca83e9;
-    --avv:var(--t7); --ink:var(--t9); --disc:var(--t6); --e0:#b595fd; --e1:#da84ec; --e2:#f57ac0; --e3:#fd7e85; --e4:#fd8635;
-    --shadow:none;
-  }
-}
 :root[data-theme="dark"]{
   color-scheme:dark;
---t0:#221b11; --t1:#181107; --t2:#251e14; --t3:#373025; --t4:#4d4539; --t5:#645c50; --t6:#7e7569; --t7:#9a9184; --t8:#b8afa2; --t9:#d9cfc1; --t10:#f7eddf;
+--t0:#221b11; --t1:#1e170e; --t2:#2c241a; --t3:#3d362b; --t4:#524a3f; --t5:#696055; --t6:#82796d; --t7:#9d9387; --t8:#bab0a3; --t9:#d9cfc1; --t10:#f7eddf;
   --bg:var(--t1); --card:var(--t0); --side:var(--t2); --warm:var(--t3); --line:var(--t5); --edge:var(--t5); --sector:var(--t3); --grid:var(--t2); --hl:var(--t2); --well:var(--t3);
   --text:var(--t10); --text2:var(--t9); --text3:var(--t8);
   --c1:#f90a1f; --c2:#fd9d44; --c3:#ebc831; --c4:#6ed274; --c5:#56a0fc; --c6:#ca83e9;
@@ -121,27 +110,30 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .show-btn{display:none}
 
 /* main */
-.tools{display:flex;gap:8px}
+.tools{display:flex;align-items:center;gap:8px}#theme{display:flex;align-items:center;justify-content:center;line-height:1;padding:2px 10px 6px} /* ◐ al centro del tasto: riga alta un em; 2px in più sotto per alzare il segno, il tasto resta della stessa misura */
 .btn{border:1px solid var(--edge);background:var(--card);border-radius:0;padding:6px 14px;font-size:13px;color:var(--text2);white-space:nowrap}
 .btn:hover{color:var(--text);background:var(--t2);border-color:var(--t5)}
 .btn.filters-btn{display:none}
 
-.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-height:26px;align-items:center}
-.chip{color:var(--text);display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--edge);border-radius:0;padding:3px 10px;font-size:12px}
-.chip:hover{border-color:var(--text3)}.chip::after{content:"✕";color:var(--text3);font-size:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-height:30px;align-items:center}
+/* chip: pastiglia piena t3, senza bordo; al passaggio t4 e la ✕ diventa rossa */
+.chip{color:var(--text);display:inline-flex;align-items:center;gap:6px;height:28px;background:var(--t3);padding:0 6px 0 8px;font-size:12.5px;letter-spacing:.01em;font-variant-numeric:tabular-nums;transition:background .15s,color .15s}
+.chip .k{color:var(--text3)}.chip b{font-weight:500}
+.chip:hover{background:var(--t4);color:var(--text)}.chip::after{content:"✕";color:var(--text3);font-size:11px;transition:color .15s}.chip:hover::after{color:var(--red)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--edge);margin:14px 0 14px}
-.tabs button{padding:10px 14px;font:600 17px var(--head);letter-spacing:-.01em;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs button[aria-selected=true]{color:var(--text);border-color:var(--accent)}
-.tabs button span{font:500 13px var(--body);color:var(--text3);margin-left:4px}
 
-.toolbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--text2)}
-.toolbar select{width:auto;padding:5px 8px;font-size:13px}
+.toolbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:14px;color:var(--text2)}
+.toolbar label{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--text3);white-space:nowrap}
+/* ordinamento: select e verso in un solo controllo, stessa altezza dei chip */
+.sortbox{display:flex}
+.sortbox select{appearance:none;width:auto;height:30px;padding:0 30px 0 10px;font:500 16px var(--head);letter-spacing:-.01em;--c:var(--text)} /* font e --c come il menu .menu che apre */
+.sortbox .btn{width:30px;height:30px;padding:0;border-left:0;font-size:15px;line-height:1}
 
 /* lista vie: <details> nativo, una riga = summary */
 /* filtri attivi, ordinamento e intestazione restano in alto insieme; l'intestazione chiude in alto la scheda della lista */
 .list-head{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:8px;margin-top:-8px}
-.list{overflow:clip} /* clip e non hidden: hidden toglie lo sticky alle intestazioni di parete */
+.list{overflow:clip;border-bottom:2px solid var(--ink)} /* chiude la tabella come la riga d'intestazione .row; clip e non hidden: hidden toglie lo sticky alle intestazioni di parete */
 .row,.route>summary{display:grid;grid-template-columns:minmax(0,1fr) var(--r-grade,160px) var(--r-len,80px) minmax(150px,.48fr) var(--esp,64px); /* larghezze da fitCols */gap:clamp(14px,1.8vw,32px); /* stesso spazio tra tutte le colonne, cresce con lo schermo */align-items:center;padding:20px 20px}
 .row{padding-top:12px;padding-bottom:10px;align-items:end;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--text2);border-bottom:2px solid var(--ink)}
 .route{border-bottom:1px solid var(--edge)}
@@ -153,7 +145,7 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .r-name b{display:block;font:700 16px/1.3 var(--head);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{color:var(--text2);font-size:13px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r-name .via{font-weight:600}.r-name .set{font-weight:400;font-size:14px}
-.gh{position:sticky;top:calc(var(--lh,0px) - 1px);z-index:1;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;background:var(--sector);font:700 14px var(--body)} /* fissa sotto l'intestazione della lista; -1px: la linea sopra la fascia sta sotto l'intestazione, senza spazio */
+.gh{position:sticky;top:calc(var(--lh,0px) - 1px);z-index:1;display:flex;align-items:center;gap:10px;min-height:64px;padding:0 20px;background:var(--sector);font:700 14px var(--body)} /* fissa sotto l'intestazione della lista; -1px: la linea sopra la fascia sta sotto l'intestazione, senza spazio */
 /* ogni parete è un blocco a sé: la fascia resta fissa solo finché ci sono le sue vie (chiusa, scorre via normalmente) */
 .gh[aria-expanded=false]{position:static} /* sticky solo da aperta */
 .gb.shut{height:0;overflow:hidden;visibility:hidden} /* chiusa ma ancora in layout: fitCols e placeTot continuano a misurare le righe */
@@ -161,16 +153,39 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 /* la fascia usa le colonne delle righe, così grado ed esposizione cadono sotto le intestazioni */
 .gh{display:grid;grid-template-columns:minmax(0,1fr) var(--r-grade,160px) var(--r-len,80px) minmax(150px,.48fr) var(--esp,64px);gap:clamp(14px,1.8vw,32px)}
 .gh .gcw{display:flex;align-items:baseline;gap:4px;margin-right:8px;flex:none}.gh .gc{font:700 15px/1 var(--body);color:var(--red);min-width:22px;text-align:right} /* il numero in colore, allineato a destra così le unità cadono in colonna;, "vie" come il percorso Monti – Gruppo */
-.gh .gn{display:flex;align-items:center;gap:6px;min-width:0}.gh .gn>b{margin-right:4px}
+.gh .gn{display:flex;align-items:center;gap:6px;min-width:0}.gh .gn>b{margin-right:4px;position:relative;line-height:1}
+/* giudizio medio sotto il nome, 8px sotto; al passaggio sulla fascia come i dettagli delle righe: nome e percorso salgono, le stelle compaiono e salgono con loro */
+.gh .grate{position:absolute;left:0;top:calc(100% + 8px)}
+@media (hover:hover){
+  .gh{--ease:.22s cubic-bezier(.2,.7,.2,1)}
+  .gh .gn>b,.gh .gp{transition:transform var(--ease)}.gh .grate{top:calc(100% + 10px);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease)}
+  .gh:hover .gn:has(.grate)>b,.gh:hover .gn:has(.grate)>.gp{transform:translateY(-8px)} /* al passaggio sulla fascia, come gli altri dettagli: nome e percorso salgono insieme */.gh:hover .grate{opacity:1;pointer-events:auto;transform:translateY(-2px)}
+}
 .gh .gi{display:contents}.gh .gi .guiaa{color:var(--uiaa)}.gh .gi .gfr{color:var(--fr)}.gh .gi .gart{color:var(--art)}
-.gh .gg{grid-column:2;display:flex;justify-content:center;white-space:pre}.gh .gi .gsep{font-weight:400;color:var(--text3);margin-right:.5em}.gh .gt{grid-column:4;display:flex}.gh .gt .day{flex:1;background:linear-gradient(var(--t5),var(--t5)) center/100% 2px no-repeat}.gh .gi .gq{grid-column:3;justify-self:end} /* quota sotto "Sviluppo", allineata a destra come i valori */
-.gh .gi .gv{font-size:13px;white-space:nowrap}
-.gh .gi .gl{font:700 15px/1.25 var(--head);letter-spacing:.04em;white-space:nowrap}.gh .gi .esp{grid-column:5;font:600 14px/1.25 var(--head);letter-spacing:-.01em;color:var(--text)} /* grado e esposizione come nelle righe delle vie */
-@media (max-width:1250px){.gh .gi .gq{display:none}}
+.gh .gg{grid-column:2;display:flex;justify-content:center;white-space:pre}
+/* sotto ogni intervallo di grado, centrato: quante vie hanno il primo grado in quella scala, nel colore della scala */
+.gh .gg1{position:relative}.gh .gg1>i{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;min-width:18px;padding:0 5px;font:700 12px/16px var(--body);font-style:normal;letter-spacing:0;text-align:center;color:var(--t1);background:var(--k)}.gh .gi .gsep{font-weight:400;color:var(--text3);margin-right:.5em}.gh .gt{grid-column:4;display:flex}.gh .gt .day{flex:1;background:linear-gradient(var(--t4),var(--t4)) center/100% 2px no-repeat}
+/* sviluppo (più corta › più lunga) sotto "Sviluppo", allineato a destra; quota mediana sotto, come il dislivello nelle righe */
+.gh .gi .glen{grid-column:3;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:8px;white-space:nowrap}
+.gh .glen>b{font:700 15px/1 var(--head);letter-spacing:.04em;color:var(--text)}.gh .glen>b.na{color:var(--text3)}.gh .glen>span{font-size:12px;line-height:1}
+/* fascia: valori ed etichette al passaggio con riga di 1em, così gli 8px di distacco valgono dal testo (nome e stelle, gradi e conteggi, sviluppo e quota) */
+.gh .gi .gl{font:700 15px/1.25 var(--head);letter-spacing:.04em;white-space:nowrap}.gh .gi .gg .gl{line-height:1}.gh .gi .esp{grid-column:5;font:600 14px/1.25 var(--head);letter-spacing:-.01em;color:var(--text)} /* grado e esposizione come nelle righe delle vie */
+@media (hover:hover){ /* al passaggio sulla fascia, come nelle righe: gradi e sviluppo salgono, conteggi per tipo e quota compaiono sotto */
+  .gh .gi .glen{position:relative;align-self:stretch;justify-content:center}
+  .gh .glen>b,.gh .gg{transition:transform var(--ease)}
+  .gh .glen>span{position:absolute;right:0;top:calc(50% + 7.5px + 10px);opacity:0; /* 7,5px = metà dello sviluppo (15px): dopo la salita (-8px / -10px) resta a 8px sotto */pointer-events:none;transition:opacity var(--ease),transform var(--ease)}
+  .gh:hover .glen:has(>span)>b{transform:translateY(-8px)}.gh:hover .gg:has(i){transform:translateY(-12px)} /* gradi: (8px + 16px del conteggio) / 2, così gradi e conteggi stanno al centro della fascia */.gh:hover .glen>span{opacity:1;pointer-events:auto;transform:translateY(-10px)}
+  /* conteggi: dentro i gradi, salgono con loro (come le stelle sotto il nome) */
+  .gh .gg1>i{top:calc(100% + 10px);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease)}.gh:hover .gg1>i{opacity:1;pointer-events:auto;transform:translateY(-2px)}
+}
+@media (max-width:1250px){.gh .glen>span{display:none}}
 @media (max-width:900px){.gh{display:flex}.gh .gi{display:none}}
 .gh span{font:400 13px var(--body);color:var(--text2)}
 .r-name .sub{margin-top:6px}
 .sub .loc{display:inline-block;vertical-align:top;max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .3s ease}.route>summary:hover .sub .loc,.sub .loc:first-child{max-width:40ch;opacity:1} /* senza stelle il comune è sempre visibile */ /* comune solo al passaggio */
+/* link alla relazione dopo stelle e comune: sempre visibile al tocco, solo al passaggio col mouse; un link dentro summary apre la pagina senza aprire la scheda */
+.sub .rate{vertical-align:-1.75px}.sub .dot{margin:0 8px}.sub .ext{display:inline-block;margin-left:12px;font-size:18px;padding:1px;vertical-align:-4.25px; /* stelle e icona centrate sulle maiuscole del comune (misurato) */color:var(--t8);text-decoration:none;transition:opacity .3s ease,background .15s,color .15s}.sub .ext:hover{background:var(--t8);color:var(--card)}
+@media (hover:hover){.sub .ext{opacity:0}.route>summary:hover .sub .ext{opacity:1}}
 .n{font:13px var(--data);color:var(--text)}
 /* sviluppo sopra, dislivello sotto, allineati a destra */
 .r-len{display:flex;flex-direction:column;gap:4px;align-items:flex-end;white-space:nowrap}
@@ -211,9 +226,9 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .day i,.leg i{display:block;height:100%}
 .day i+i{border-left:2px solid transparent;background-clip:padding-box} /* 2px tra i tratti, presi dal tratto stesso: la scala resta esatta */
 .s-a{background:var(--avv)}.s-v{background:var(--ink)}.s-d{background:var(--disc)}
-.day .s-v.est{background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 7px)}
 .day::after{content:"";position:absolute;left:var(--light);top:-3px;bottom:-3px;width:3px;background:var(--sun)}
 /* totale: in colonna a destra della traccia, allineato a destra (bordo della cella): le cifre si leggono in colonna */
+.gh .tot.gtr span{font:inherit;font-weight:400;color:var(--text3);margin-right:3px} /* "da" e "a" tenui */
 .day .tot{position:absolute;top:50%;transform:translateY(-50%);right:-52px;text-align:right;font:600 12px/1.2 var(--body);color:var(--text);white-space:nowrap}
 /* etichette dei tempi centrate sotto il proprio segmento; placeTot le sposta a destra se si toccano */
 .day-t{position:relative;height:15px;margin-top:4px;font:12px/15px var(--data);color:var(--text2)}
@@ -226,7 +241,7 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .ask{background:var(--card);border:1px solid var(--edge);border-radius:0;padding:18px 24px;margin:0 0 28px}
 .ask-k{display:flex;align-items:center}.ask-k .ask-n{margin-left:auto;text-transform:none;letter-spacing:0}.ask-k{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
 .ask p{margin:12px 0 14px;font:500 clamp(20px,2.2vw,28px)/1.5 var(--head);letter-spacing:-.015em}
-.tok{appearance:none;-webkit-appearance:none;field-sizing:content;width:auto;max-width:100%;font:inherit;line-height:1.4;color:var(--c,var(--text));border:0;border-bottom:3px solid transparent;background:linear-gradient(90deg,currentColor var(--d,2px),transparent 0) 0 100%/calc(var(--d,2px) + 5px) var(--d,2px) repeat-x border-box;border-radius:0;padding:0 2px;cursor:pointer} /* puntini disegnati col gradiente: border dotted non regola lo spazio (5px) */
+.tok{appearance:none;-webkit-appearance:none;field-sizing:content;width:auto;max-width:100%;font:inherit;line-height:1.4;color:var(--c,var(--text));border:0;border-bottom:3px solid transparent;background:linear-gradient(90deg,currentColor var(--d,2px),transparent 0) 0 100%/calc(var(--d,2px) + 5px) var(--d,2px) repeat-x border-box;border-radius:0;padding:0 4px;cursor:pointer} /* puntini disegnati col gradiente: border dotted non regola lo spazio (5px) */
 .tok:not(:has(option:first-child:checked)){font-weight:700;--d:3px;border-bottom-color:currentColor;background-image:none} /* parola scelta (non la prima voce, "qualsiasi"): grassetto e sottolineatura piena */
 .tok:not(:has(option:first-child:checked)){background-color:color-mix(in srgb,currentColor 8%,transparent)}
 .tok:hover,.tok.open{background-color:color-mix(in srgb,currentColor 8%,transparent)}
@@ -239,8 +254,13 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .menu button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:5px 10px;cursor:pointer;white-space:nowrap;text-decoration:underline dotted 2px transparent;text-underline-offset:5px}
 .menu button:hover,.menu button:focus-visible{outline:none;color:var(--c);text-decoration-color:currentColor;background:color-mix(in srgb,var(--c) 8%,transparent)}
 .menu button.on{color:var(--c);font-weight:700}
+/* zone a cascata: un nodo con figli apre a lato il suo sottomenu; fixed perché l'overflow del menu non lo tagli (posizione dal JS) */
+.menu .grp>button::after{content:"›";padding-left:8px;color:var(--text3)}
+.menu .subs{display:none;position:fixed;min-width:180px;max-height:calc(100vh - 12px);overflow:auto;border:1px solid var(--c);background:var(--card)}
+.menu.zm{max-height:min(680px,85vh)} /* primo livello delle zone: tutti i gruppi senza scorrere */
+.menu .grp:hover>.subs{display:block}.menu .grp:hover>button{color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}
 .menu button.ph{color:var(--text3)} /* segnaposto (prima voce) grigio in tutti i menu */
-.menu button:has(.n){display:flex}.menu .n{order:1;margin-left:auto;padding-left:16px;color:var(--text3)} /* numero di vie a destra, dopo la › dei gruppi */
+.menu button:has(.n){display:flex;align-items:center}.menu .n{order:1;margin-left:auto;padding-left:16px;color:var(--text3)} /* numero di vie a destra; la › dei gruppi resta dopo il nome */
 .menu button.zero{opacity:.45} /* voce senza vie: sbiadita ma si può scegliere */
 .nw{white-space:nowrap}
 .ask-n{font-size:13px;color:var(--text2)}.ask-n b{color:var(--text)}
@@ -261,46 +281,30 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-of
 /* un colore dell'arcobaleno per ogni cella (rosso → blu), il "+" da indaco a viola */
 .rate.top::after{background:linear-gradient(90deg,var(--c1) 0 var(--s),var(--c2) 0 calc(2 * var(--s)),var(--c3) 0 calc(3 * var(--s)),var(--c4) 0 calc(4 * var(--s)),var(--c5) 0 calc(5 * var(--s)),var(--c6) 0)}
 .obbl{font:12px var(--data);color:var(--text2)}.obbl b{font-weight:400;color:var(--text3)}
-.detail{padding:8px 20px 18px;display:grid;grid-template-columns:repeat(6,auto);gap:12px 20px;background:var(--hl)}
-.detail dl{margin:0}
-.detail dt{font:600 11px var(--body);color:var(--text2);text-transform:uppercase;letter-spacing:.08em}
-.detail dd{margin:4px 0 0;line-height:1.25}
-.detail .go{grid-column:1/-1}
-.detail .go a{display:inline-block;background:var(--accent);color:var(--card);text-decoration:none;font-weight:600;padding:7px 14px;border-radius:0;font-size:14px}
+/* scheda aperta: ogni campo largo quanto il suo testo, vanno a capo da soli; linea sottile sotto la riga, link in fondo a destra */
+.route[open]{background:var(--hl)}
+.detail{margin:0 16px;padding:18px 0 22px;border-top:1px dashed var(--edge);display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px 48px}
+.detail dl{margin:0;align-self:flex-start}
+.detail dt{font:600 11px var(--body);color:var(--text3);text-transform:uppercase;letter-spacing:.08em}
+.detail dd{margin:6px 0 0;font:500 15px/1.35 var(--body);color:var(--text)}
+.detail .go{margin-left:auto}
+.detail .go a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--t8);color:var(--t8);text-decoration:none;font-weight:600;padding:8px 14px;font-size:14px;white-space:nowrap;transition:background .15s,color .15s}
+.detail .go a:hover{background:var(--t8);color:var(--card)}
+.detail .go .ms{font-size:18px}
 .empty{padding:40px 16px;text-align:center;color:var(--text2)}
 
 /* statistiche */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.kpi{background:var(--card);border:1px solid var(--edge);border-radius:0;padding:14px 16px;box-shadow:var(--shadow)}
-.kpi span{display:block;color:var(--text2);font-size:12px}
-.kpi b{display:block;font:700 28px var(--head);letter-spacing:-.02em}
-.kpi small{color:var(--text3);font-size:12px}
-.panels{display:grid;grid-template-columns:280px 1fr 1fr;gap:12px;margin-top:12px}
-@media (max-width:1250px){.panels{grid-template-columns:1fr 1fr}.panels>:first-child{grid-row:span 2}}
-.panels .card{padding:16px 18px}
-.panels header b{font-weight:600}
-.compass{display:block;margin:0 auto;max-width:250px}
-/* quadrante dei filtri: settori uguali, colori per sole; acceso = selezionato */
+/* quadrante dei filtri: un istogramma piegato in cerchio, stesse regole delle colonne (.col): ombra = tutte le vie, colore = vie con gli altri filtri, non scelte = spente */
 .dial{display:block;margin:0 auto;width:180px}
 .dial g{cursor:pointer;outline:none}
-.dial path{fill:var(--k)}
-.dial .track{fill-opacity:.1}
-.dial .ring{fill:none;stroke:oklch(from var(--k) calc(l + .3) c h);stroke-width:2} /* selezione: stessa tinta più chiara, non trasparente */
-.dial .bar{opacity:.45;transition:opacity .15s}
-.dial g:hover .bar{opacity:.75}.dial g.on .bar{opacity:1}
-.dial g:focus-visible .track{stroke:var(--text);stroke-width:2}
-.dial text{font:11px var(--data);fill:var(--text2);text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.dial g.on text{fill:var(--text);font-weight:700;font-size:14px}
-.dial .sun{fill:var(--e4);stroke:var(--e4);stroke-width:1.6;stroke-linecap:round;pointer-events:none} /* sole al centro */
-.compass path{cursor:pointer;transition:opacity .15s}.compass path:hover{opacity:.8}
-.hb{display:grid;grid-template-columns:minmax(80px,auto) 1fr;align-items:center;gap:6px 10px;font-size:12px}
-.hb .name{color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
-.hb button{display:flex;align-items:center;gap:6px;text-align:left}
-.hb button i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--accent);transition:width .25s}
-.hb button span{color:var(--text2);font:12px var(--data)}
-.hb button.sel i{background:var(--sel)}
-.hb button:hover i{filter:brightness(1.15)}
-.note{color:var(--text3);font-size:12px;margin-top:8px}
+.dial .hit{fill:var(--k);fill-opacity:.2} /* area del clic: traccia tenue nella tinta della direzione */
+.dial .all{fill:var(--t4)}
+.dial .bar{fill:var(--k);transition:opacity .15s}
+.dial g.off .hit{fill:var(--t5)}.dial g.off .bar{opacity:.2} /* non scelte: traccia neutra, barra tenue */
+.dial g:hover .bar{filter:brightness(1.15)}
+.dial g:focus-visible .hit{stroke:var(--text);stroke-width:2}
+.dial text{font:11px var(--data);fill:var(--text3);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dial g.off text{opacity:.5}.dial g.on text{font-weight:700}
 
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font:12px var(--body);padding:4px 8px;border-radius:0;opacity:0;transition:opacity .1s;z-index:30;white-space:nowrap}
 footer{color:var(--text3);font-size:12px;margin-top:24px}
@@ -308,12 +312,16 @@ footer{color:var(--text3);font-size:12px;margin-top:24px}
 
 /* chevron con apertura di 90° e estremi dritti; ruota di 90° quando aperto (albero, fasce, filtri) */
 /* icone: Material Symbols Sharp, piene (FILL 1); il nome dell'icona è il testo (legatura) */
-.ms,.tree .ch::before,.gh .ch::before,.adv-handle::after{font-family:"Material Symbols Sharp";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:"liga";font-variation-settings:"FILL" 1;-webkit-font-smoothing:antialiased}
+.ms,.tree .ch::before,.gh .ch::before,.sortbox .ch::before,.adv-handle::after{font-family:"Material Symbols Sharp";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:"liga";font-variation-settings:"FILL" 1;-webkit-font-smoothing:antialiased}
 .tree .ch,.gh .ch{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;font-size:0;color:var(--text2);transition:transform .15s ease}
 .gh .ch::before{content:"chevron_right";font-size:18px}
 .tree .ch{color:var(--c);width:22px;height:22px;margin:-4px}
 .tree .ch::before{content:"chevron_right";font-size:20px}
 .tree .ch:empty::before{display:none}
+/* chevron dell'ordinamento al posto della freccia nativa: giù, su quando il menu è aperto */
+.sortbox .sel{position:relative;display:flex}.sortbox .ch{position:absolute;right:6px;top:50%;margin-top:-9px;width:18px;height:18px;display:grid;place-items:center;pointer-events:none;color:var(--text2);transform:rotate(90deg)}
+.sortbox .ch::before{content:"chevron_right";font-size:18px}.sortbox select.open+.ch{transform:rotate(-90deg)}
+#dir span{display:inline-block}#dir.down span{transform:rotate(180deg)} /* verso: freccia capovolta */
 @media (hover:hover){.tree .ch[data-chev]:hover::before{font-variation-settings:"FILL" 1,"wght" 700;-webkit-text-stroke:1.2px currentColor}} /* al passaggio il tratto si ispessisce */
 .tree [aria-expanded=true] .ch,.gh[aria-expanded=true] .ch{transform:rotate(90deg)}
 
@@ -324,19 +332,18 @@ footer{color:var(--text3);font-size:12px;margin-top:24px}
 .tree .z{opacity:.45}
 #adv{margin-top:14px;border-top:1px solid var(--edge)}
 .adv-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 32px}.adv-grid .sec:first-child{margin-top:8px}
-.side-q{width:100%;margin:0 0 10px}
 
 /* ---- aspetto "Esplora": intestazione in alto, zone in una scheda, lista piatta con fasce per parete ---- */
-.app{grid-template-columns:360px minmax(0,1fr);gap:36px;align-items:start;min-height:0;padding:32px 48px 48px 32px}
+.app{--m:32px;grid-template-columns:360px minmax(0,1fr);gap:var(--m);align-items:start;min-height:0;padding:var(--m)} /* --m = un solo margine: bordi della pagina e spazio tra zone e contenuto */
 main{padding:0}
-#side{top:16px;height:auto;max-height:calc(100vh - 64px);background:var(--card);border:1px solid var(--edge);border-radius:0;padding:0}
-@media (min-width:901px){#side{position:fixed;top:32px;left:32px;width:360px}main{grid-column:2}} /* fisso: margine di 16px in alto, non scorre con la pagina */
+#side{top:var(--m);height:auto;max-height:calc(100vh - 2*var(--m));background:var(--card);border:1px solid var(--edge);border-radius:0;padding:0}
+@media (min-width:901px){#side{position:fixed;top:var(--m);left:var(--m);width:360px}main{grid-column:2}} /* fisso: stesso margine in alto e a sinistra, non scorre con la pagina */
 .side-head{margin:0;padding:12px 14px;border-bottom:1px solid var(--edge)}
 .side-head b{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
 .side-head .link{font:400 13px var(--body);text-decoration:underline;color:var(--text2)}
 .tree button{min-height:44px;font-size:15px}.tree button[style*="--d:0"]{font-weight:600}
 .row{padding:8px 12px}
-.route>summary{padding:10px 12px;height:64px} /* tutte le righe uguali */
+.route>summary{padding:10px 16px;height:64px} /* tutte le righe uguali */
 .r-name .sub:empty{display:none} /* senza seconda riga la via resta centrata */
 .gh{padding:0 12px;border-block:1px solid var(--text3)} /* linee sopra e sotto la fascia: grigie */
 .list>.grp:first-child .gh,.grp:has(.gb.shut)+.grp .gh{border-top:0} /* una sola linea tra due fasce: niente doppio spessore */
@@ -357,24 +364,29 @@ main{padding:0}
   .route>summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "grade len" "times esp";gap:6px 12px;padding:16px 14px}
   .r-name{grid-area:name}.r-len{grid-area:len}.r-grade{grid-area:grade;align-items:flex-start}.r-times{grid-area:times}.esp{grid-area:esp}
   .ask{padding:14px 16px}
-  .panels{grid-template-columns:1fr}.panels>:first-child{grid-row:auto}
-  .detail{grid-template-columns:1fr 1fr}
+  .detail{gap:14px 24px;margin:0 14px}
 }
 /* barra laterale: rientro di 12px, riga scelta evidenziata, genitori fissi */
 .tree button{position:relative;isolation:isolate;padding-left:calc(14px + var(--d) * 14px)}
 .tree button.on,.tree button.path{box-shadow:inset 3px 0 0 var(--c,var(--ink))} /* riga scelta e i suoi genitori */
-.tree button.all{border-bottom:1px solid var(--edge);margin-bottom:4px;font-weight:600}
+.tree button.all{min-height:48px;border-bottom:1px solid var(--edge);font-weight:600}
+.tree .all .ch::before{display:block;content:"landscape";color:var(--text2)} /* "Tutto il Trentino": icona dei monti al posto del chevron */
 .tree button[aria-expanded=true]{position:sticky;top:calc(var(--d) * 44px);z-index:calc(10 - var(--d));background:var(--card)}
 .tree button[aria-expanded=true]:hover,.tree button[aria-expanded=true].on{background:var(--sector)} /* il genitore resta in cima mentre scorri i figli */
-.tree .tn:has(>button.l1[aria-expanded=true]){border-block:1px solid color-mix(in srgb,var(--edge) 60%,transparent)} /* linee orizzontali da 1px, molto chiare, solo attorno a un monte aperto */
+/* linee orizzontali da 1px, molto chiare, solo attorno a un monte aperto: disegnate sopra le righe, non occupano spazio, quindi le righe non saltano all'apertura */
+.tree .tn:has(>button.l1[aria-expanded=true]){position:relative}
+.tree .tn:has(>button.l1[aria-expanded=true])::before,.tree .tn:has(>button.l1[aria-expanded=true])::after{content:"";position:absolute;inset:0 0 auto;height:1px;background:color-mix(in srgb,var(--edge) 60%,transparent);z-index:11;pointer-events:none}
+.tree .tn:has(>button.l1[aria-expanded=true])::after{inset:auto 0 0}
+.tree :is(.all,.tn:has(>button.l1[aria-expanded=true]))+.tn::before{display:none} /* una linea sola tra due blocchi vicini */
 
 /* ---- scheda "Cosa cerchi?": due colonne, a sinistra la frase, a destra conteggio e comando; --g = passo unico di spazio ---- */
 .ask{--g:28px;padding:0;margin-bottom:20px;display:grid;grid-template-columns:minmax(0,1fr) 260px}
-.ask-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--g);background:var(--ink);color:var(--card)}
-.ask-top h1{margin:0;font:700 clamp(22px,2.4vw,30px)/1.1 "Space Grotesk",var(--head);letter-spacing:-.02em}
-.ask-top .btn{border-color:transparent;background:none;color:inherit;font-size:18px;padding:4px 10px}.ask-top .btn:hover{background:var(--t8);color:var(--card);border-color:transparent}
+.ask-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--g);background:var(--ink);color:var(--card)} /* come "Filtri" con filtri attivi */
+.ask-top h1{margin:0;font:600 clamp(28px,3.6vw,48px)/1.05 "Space Grotesk",var(--head);letter-spacing:-.03em}
+.ask-top h1 .tok{line-height:1.25;font-weight:700}
+#askZ .tok:not(:hover,.open){background-color:transparent} /* zona scelta: fondo tenue solo al passaggio o col menu aperto */ /* evidenziatura bassa: la parola grande non usa l'interlinea della frase */
+.ask-top .btn{border-color:transparent;background:none;color:inherit;font-size:18px;padding:4px 10px}.ask-top .btn:hover{background:var(--t8);border-color:transparent}
 .ask-main{grid-row:2;padding:18px var(--g) 20px;min-width:0}
-main{padding-top:16px}
 #adv .card header b{font:600 15px var(--head);letter-spacing:0}#adv .card header .rng{font:12px var(--data)}
 .ask-k{min-height:32px}
 .ask p{margin:8px 0 0;min-height:3em} /* spazio per 2 righe (line-height 1.5): il riquadro non salta tra frasi corte e lunghe */
@@ -423,7 +435,6 @@ main{padding-top:16px}
 .col i.all{opacity:1;background:var(--t4)}
 .col.off i:not(.all){opacity:0}
 .dual .track{background:var(--t5);height:3px;top:10.5px}
-.dial .track{fill:var(--t4);fill-opacity:1}.dial .bar{opacity:.6}
 .rng,.grade .cnt,.axis span{color:var(--text3)}.axis span.out{opacity:.5}
 #adv .card header b{color:var(--text)}
 /* caselle di spunta: icone Material Symbols (check_box / check_box_outline_blank), grigie da spente, del colore della scala da accese; tutta l'intestazione è cliccabile */
@@ -453,7 +464,6 @@ main{padding-top:16px}
 <div class="app">
   <aside id="side" aria-label="Zone">
     <div class="side-head"><b>Zone</b><div><button class="btn filters-btn" data-close aria-label="Chiudi zone">✕</button></div></div>
-    <input type="search" id="q" class="side-q" placeholder="Cerca via, parete, località…" aria-label="Cerca">
     <nav class="tree" id="tree" aria-label="Zone"></nav>
   </aside>
   <button class="show-btn" data-close id="showBtn"></button>
@@ -461,7 +471,7 @@ main{padding-top:16px}
   <main>
     <section class="ask" aria-label="Ricerca guidata">
       <header class="ask-top">
-        <h1>Vie di arrampicata in Trentino</h1>
+        <h1 id="askZ">Domani si scala in Trentino?</h1>
         <div class="tools">
           <button class="btn filters-btn" id="openBtn">Zone</button>
           <button class="btn" id="theme" aria-label="Cambia tema">◐</button>
@@ -473,27 +483,22 @@ main{padding-top:16px}
       <div id="adv" hidden>
         <div class="adv-grid">
           <div style="grid-column:1/-1"><div id="grades"></div></div>
-          <div><header><b>Esposizione</b><button class="link ms" data-clear="exp" data-tip="Azzera" aria-label="Azzera">restart_alt</button></header><div id="dial"></div></div>
+          <div><header><b>Esposizione</b><span class="rng" id="rng-exp"></span><button class="link ms" data-clear="exp" data-tip="Azzera" aria-label="Azzera">restart_alt</button></header><div id="dial"></div></div>
           <div><div class="card" id="nums" style="--c:var(--c3)"></div></div>
         </div>
       </div>
     </section>
 
-    <div class="tabs" role="tablist">
-      <button role="tab" data-tab="vie" id="tab-vie">Vie</button>
-      <button role="tab" data-tab="stats" id="tab-stats">Statistiche</button>
-    </div>
-
-    <section id="panel-vie" role="tabpanel" aria-labelledby="tab-vie">
+    <section id="panel-vie">
       <div class="list-head">
         <div class="toolbar">
           <div class="chips" id="chips"></div>
           <label for="sort">Ordina per</label>
-          <select id="sort">
+          <span class="sortbox"><span class="sel"><select id="sort">
             <option value="nome">Nome</option><option value="grado">Grado</option><option value="len">Sviluppo</option>
             <option value="tot">Durata complessiva</option><option value="avv">Avvicinamento</option><option value="quota">Quota partenza</option><option value="giud">Giudizio</option>
-          </select>
-          <button class="btn" id="dir" aria-label="Inverti ordine"></button>
+          </select><span class="ch" aria-hidden="true"></span></span>
+          <button class="btn" id="dir" aria-label="Inverti ordine"><span>↑</span></button></span>
         </div>
         <div class="row" aria-hidden="true"><span></span><span data-col="r-grade">Grado</span><span data-col="r-len">Sviluppo</span>
           <span class="day-h"><span class="leg"><span><i class="s-a"></i>avv.</span><span><i class="s-v"></i>via</span><span><i class="s-d"></i>discesa</span><span class="sun-l" id="sunL"></span></span></span>
@@ -504,15 +509,6 @@ main{padding-top:16px}
       </div>
     </section>
 
-
-    <section id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
-      <div class="kpis" id="kpis"></div>
-      <div class="panels">
-        <div class="card"><header><b>Esposizione</b><button class="link ms" data-clear="exp" title="Azzera" aria-label="Azzera">restart_alt</button></header><div id="compass"></div></div>
-        <div class="card"><header><b>Comuni di partenza</b><span class="rng">top 10</span></header><div id="comuni"></div></div>
-        <div class="card"><header><b>Giudizio</b><button class="link ms" data-clear="giud" title="Azzera" aria-label="Azzera">restart_alt</button></header><div id="giudizio"></div></div>
-      </div>
-    </section>
 
     <footer>Relazioni originali: <a href="https://www.sassbaloss.com" target="_blank" rel="noopener">sassbaloss.com</a>. I filtri sono salvati nell'indirizzo della pagina: copia il link per condividerli.</footer>
   </main>
@@ -552,6 +548,7 @@ const {dur, ...FILTRI} = NUMS; // la durata della sola via resta nei dati, non �
 const DIMS = {...GRADES, ...FILTRI};
 const SELECTS = ["Monti", "Gruppo", "Sottogruppo", "Parete", "Settore"];
 const RANK = ["Stupenda","Ottima","Molto bella","Bella","Buona","Discreta","Sufficiente","Scarsa"];
+const PTS = [11, 10, 9, 8, 6, 4, 2, 1]; // punti per ogni voce di RANK, per la media di una parete
 const STARS = [5.5, 5, 4.5, 4, 3, 2, 1, .5]; // stelle per ogni voce di RANK, come nella colonna Giudizio dei dati (✮ = mezza)
 const rate = r => r.rank < 0 ? "" : `<span class="rate${STARS[r.rank] > 5 ? " top" : ""}" style="--r:${STARS[r.rank]}" role="img" aria-label="${esc(r["Giudizio su"])}" title="${esc(r["Giudizio su"])}"></span>`;
 const DIRS = ["Nord","Nord-Est","Est","Sud-Est","Sud","Sud-Ovest","Ovest","Nord-Ovest"];
@@ -577,11 +574,11 @@ const wedge = (i, r, r0, h = 3, rho = 0) => {
     `L${f(B.in[0])}${k}${f(B.in[1])}A${r0} ${r0} 0 0 0 ${f(A.in[1])}${k}${f(A.in[0])}Z`;
 };
 // disco delle esposizioni, come nella lista: un settore di 45° per direzione, colorato per sole (indice in DIRS → --e0 nord … --e4 sud)
-// w (facoltativo) = vie per direzione: l'opacità dello spicchio cresce con il numero, da .1 a 1
+// w (facoltativo) = vie per direzione: l'opacità dello spicchio va da 0 (0 vie) a 1 (il massimo)
 const disc = (e, w) => { const mx = w ? Math.max(...Object.values(w)) : 1; return `<svg class="mini" viewBox="-10 -10 20 20" data-tip="${esc(w ? e.map(d => `${d}: ${w[d]}`).join(", ") : e.join(", "))}" role="img" aria-label="Esposizione ${esc(e.join(", "))}"><circle class="disc" r="8"/>${
   e.map(d => DIRS.indexOf(d)).filter(i => i >= 0).map(i => // spicchio di 45° dal centro al bordo del disco (r = 8)
-    `<path style="--k:var(--e${SUN[i]})${w ? `;opacity:${(.1 + .9 * w[DIRS[i]] / mx).toFixed(2)}` : ""}" d="M0 0L${pt((i - .5) * Math.PI / 4, 8)}A8 8 0 0 1 ${pt((i + .5) * Math.PI / 4, 8)}Z"/>`).join("")}</svg>`; };
-const PROT = {"🔩": "🔩 spit", "🔨": "🔨 chiodi"};
+    `<path style="--k:var(--e${SUN[i]})${w ? `;opacity:${(w[DIRS[i]] / mx).toFixed(2)}` : ""}" d="M0 0L${pt((i - .5) * Math.PI / 4, 8)}A8 8 0 0 1 ${pt((i + .5) * Math.PI / 4, 8)}Z"/>`).join("")}</svg>`; };
+const PROT = {"🔩": "Spit", "🔨": "Chiodi"};
 
 const S = {};
 const ALL = {}; // conteggi originali per scala e grado, su tutte le vie (e per passo, nei filtri numerici)
@@ -595,10 +592,8 @@ const last = k => NUMS[k] ? NUMS[k].steps.length : DIMS[k].labels.length - 1; //
 const active = k => S.range[k][0] > 0 || S.range[k][1] < last(k);
 const scaleOf = g => Object.keys(GRADES).find(k => GRADES[k].labels.includes(g));
 // grado massimo della via in una scala; senza artificiale = "libera" (indice 0), così A0–A4 = almeno un grado artificiale
+const RK = {uiaa: 0, fr: 100, art: 200}; // scala unica dei gradi per disambiguare l'ordine: UIAA < francese < artificiale
 const maxOf = (r, k) => r.tok[k].length ? Math.max(...r.tok[k]) : k === "art" ? 0 : undefined;
-// UIAA → indice francese, solo per ordinare: tabella usuale da IV- a X+, sotto IV- un passo per grado
-const UIAA_FR = "4a 4b 4c 5a 5a+ 5b 5c 6a 6a+ 6b 6b+ 6c 6c+ 7a+ 7b+ 7c 7c+ 8a 8a+ 8b+ 8c".split(" ").map(g => GRADES.fr.labels.indexOf(g));
-const uiaaFr = i => i < 6 ? i - 6 : UIAA_FR[i - 6]; // 6 = indice di IV-
 // istogramma delle schede zona: un grado intero alpinistico (II…X) o sportivo (4…8) per colonna, in ordine di difficoltà
 // (prima gli alpinistici, poi gli sportivi, poi gli artificiali); colori delle scale come nella sidebar
 const SLOTS = [...ROM.map((l, g) => ({k: "uiaa", g, l, n: 3, c: "--c4", t: "alpinistiche"})),
@@ -648,10 +643,12 @@ function prep(r, i) {
   if (r.durEst) r.n.dur = Math.round((0.6 * r.n.len + 60) / 30) * 30;
   // giornata = avvicinamento + via + discesa; un tempo mancante vale 0, la via può essere stimata
   if (r.n.dur !== undefined) r.n.tot = r.n.dur + (r.n.avv || 0) + (+r["Min. discesa"] || 0);
-  r.diff = r.tok.fr.length + r.tok.uiaa.length ? Math.max(...r.tok.fr, ...r.tok.uiaa.map(uiaaFr)) : undefined;
+  // per ordinare: [scala del primo grado (0 UIAA, 1 francese, 2 artificiale), poi ogni grado in libera nell'ordine della lista su una scala unica
+  // I < … < X < 4a < … < 8c+ < A0 < … < A4 (RK)]; il primo grado decide, gli altri disambiguano. Senza gradi undefined
+  const gl = r["G. libera"].split(",").map(t => t.trim()).map(t => [scaleOf(t), t]).filter(([k]) => k);
+  r.diff = gl.length ? [Object.keys(GRADES).indexOf(gl[0][0]), ...gl.map(([k, t]) => RK[k] + GRADES[k].labels.indexOf(t))] : undefined;
   r.exp = r.Esposizione ? r.Esposizione.split(",").map(s => s.trim()) : [];
   r.rank = RANK.indexOf(r["Giudizio su"]);
-  r.hay = [r.Via, r.Parete, r.Settore, r.Gruppo, r.Comune, r["Località di partenza"]].join(" ").toLowerCase();
 }
 
 // la via passa tutti i filtri tranne `skip`. Slider a fondo scala = inattivo.
@@ -664,9 +661,7 @@ function ok(r, skip) {
   }
   for (const k in FILTRI) if (k !== skip && active(k) && !inRange(r, k)) return false;
   if (skip !== "exp" && S.exp.size && !r.exp.some(d => S.exp.has(d))) return false; // almeno una delle esposizioni scelte
-  if (skip !== "giud" && S.giud && r["Giudizio su"] !== S.giud) return false;
   if (S.tipo && !r.tok[S.tipo].length) return false; // tipo = almeno un grado in libera di quella scala
-  if (S.q && !r.hay.includes(S.q)) return false;
   // un livello di zona ignora sé stesso e quelli sotto: il menu di Monti mostra tutti i monti anche con un gruppo scelto (navigazione libera)
   const si = SELECTS.indexOf(skip);
   return SELECTS.every((f, j) => (si >= 0 && j >= si) || !S.sel[f] || r[f] === S.sel[f]);
@@ -689,19 +684,16 @@ const med = a => { if (!a.length) return NaN; const b = [...a].sort((x, y) => x 
 
 /* ---------- stato nell'URL ---------- */
 function defaults() {
-  Object.assign(S, {range: {}, sel: Object.fromEntries(SELECTS.map(f => [f, ""])), exp: new Set(), giud: null, q: "", sort: "nome", dir: 1, tab: "vie", off: new Set(), tipo: ""});
+  Object.assign(S, {range: {}, sel: Object.fromEntries(SELECTS.map(f => [f, ""])), exp: new Set(), sort: "nome", dir: 1, off: new Set(), tipo: ""});
   for (const k in DIMS) S.range[k] = [0, last(k)];
 }
 function toQS() {
   const p = new URLSearchParams();
-  if (S.tab !== "vie") p.set("tab", S.tab);
-  if (S.q) p.set("q", S.q);
   if (S.tipo) p.set("tipo", S.tipo);
   if (S.off.size) p.set("off", [...S.off].join(","));
   for (const k in DIMS) if (active(k)) p.set(k, S.range[k].join("-"));
   for (const f of SELECTS) if (S.sel[f]) p.set(f.toLowerCase(), S.sel[f]);
   if (S.exp.size) p.set("exp", [...S.exp].join(","));
-  if (S.giud) p.set("giud", S.giud);
   if (S.sort !== "nome" || S.dir < 0) p.set("sort", (S.dir < 0 ? "-" : "") + S.sort);
   return p.toString();
 }
@@ -714,11 +706,8 @@ function fromQS() {
   }
   for (const f of SELECTS) S.sel[f] = p.get(f.toLowerCase()) || "";
   S.exp = new Set((p.get("exp") || "").split(",").filter(d => DIRS.includes(d)));
-  S.giud = RANK.includes(p.get("giud")) ? p.get("giud") : null;
-  S.q = (p.get("q") || "").toLowerCase();
   S.tipo = Object.hasOwn(GRADES, p.get("tipo") || "") ? p.get("tipo") : "";
   S.off = new Set((p.get("off") || "").split(",").filter(k => GRADES[k]));
-  S.tab = ["stats"].includes(p.get("tab")) ? p.get("tab") : "vie";
   const s = p.get("sort") || "nome";
   S.dir = s.startsWith("-") ? -1 : 1;
   S.sort = SORTS[s.replace(/^-/, "")] ? s.replace(/^-/, "") : "nome";
@@ -752,7 +741,7 @@ function build() {
       ${chart(k, L.length)}</section>`;
   };
   $("grades").innerHTML = card("uiaa") + card("fr") + card("art");
-  $("nums").innerHTML = ["len", "avv", "quota", "tot"].map(k => `<div class="num" style="--n:${NUMS[k].labels.length}">
+  $("nums").innerHTML = ["quota", "avv", "len", "tot"].map(k => `<div class="num" style="--n:${NUMS[k].labels.length}">
     <header><b>${NUMS[k].name}${NUMS[k].u ? ` [${NUMS[k].u}]` : ""}</b>${tail(k)}${chart(k, NUMS[k].steps.length + 1)}</div>`).join("");
 }
 function syncControls() {
@@ -765,20 +754,16 @@ function syncControls() {
     $("rng-" + k).textContent = active(k) ? rangeLabel(k) : "tutte"; // scala intera: "tutte" (vie)
     $("rng-" + k).parentElement.classList.toggle("dirty", a !== 0 || b !== m);
   }
-  document.querySelector("#adv [data-clear=exp]").parentElement.classList.toggle("dirty", S.exp.size > 0);
-  $("q").value = S.q;
+  $("rng-exp").textContent = S.exp.size ? DIR_SHORT.filter((_, i) => S.exp.has(DIRS[i])).join(", ") : "tutte";
+  $("rng-exp").parentElement.classList.toggle("dirty", S.exp.size > 0);
   $("sort").value = S.sort;
-  $("dir").textContent = S.dir > 0 ? "↑" : "↓";
+  $("dir").classList.toggle("down", S.dir < 0);
   for (const k in GRADES) {
     const off = S.off.has(k);
     $("card-" + k).classList.toggle("excluded", off);
     document.querySelector(`[data-scale=${k}]`).checked = !off;
     document.querySelectorAll(`.dual input[data-k=${k}]`).forEach(i => i.disabled = off);
     if (off) $("rng-" + k).parentElement.classList.remove("dirty");
-  }
-  for (const t of ["vie", "stats"]) {
-    $("tab-" + t).setAttribute("aria-selected", S.tab === t);
-    $("panel-" + t).hidden = S.tab !== t;
   }
 }
 
@@ -822,17 +807,16 @@ function render() {
 
   // filtri attivi
   const chips = [];
-  if (S.q) chips.push(["q", `“${S.q}”`]);
-  if (S.tipo) chips.push(["tipo", `Solo ${GRADES[S.tipo].name.toLowerCase()}`]);
+  // [id, etichetta (tenue), valore]
+  if (S.tipo) chips.push(["tipo", "Solo", GRADES[S.tipo].name.toLowerCase()]);
   for (const k in DIMS) {
-    if (S.off.has(k)) chips.push(["off:" + k, `Senza ${DIMS[k].name}`]);
-    else if (active(k)) chips.push([k, `${DIMS[k].name} ${rangeLabel(k)}`]);
+    if (S.off.has(k)) chips.push(["off:" + k, "Senza", DIMS[k].name]);
+    else if (active(k)) chips.push([k, DIMS[k].name, rangeLabel(k)]);
   }
-  for (const f of SELECTS) if (S.sel[f]) chips.push(["sel:" + f, `${f}: ${S.sel[f]}`]);
-  if (S.exp.size) chips.push(["exp", `Esposizione: ${DIRS.filter(d => S.exp.has(d)).join(", ")}`]);
-  if (S.giud) chips.push(["giud", `Giudizio: ${S.giud}`]);
+  for (const f of SELECTS) if (S.sel[f]) chips.push(["sel:" + f, f, S.sel[f]]);
+  if (S.exp.size) chips.push(["exp", "Esposizione", DIRS.filter(d => S.exp.has(d)).join(", ")]);
   renderDial(tally(pick("exp"), r => r.exp));
-  $("chips").innerHTML = chips.map(([id, t]) => `<button class="chip" data-clear="${esc(id)}">${esc(t)}</button>`).join("");
+  $("chips").innerHTML = chips.map(([id, k, v]) => `<button class="chip" data-clear="${esc(id)}">${k ? `<span class="k">${esc(k)}:</span>` : ""}<b>${esc(v)}</b></button>`).join("");
   const nf = chips.filter(([id]) => !id.startsWith("sel:")).length; // filtri non di zona: la zona sta nell'albero
   $("advN").textContent = nf || "";
   $("reset2").hidden = !chips.length;
@@ -840,7 +824,7 @@ function render() {
   $("askN").innerHTML = `<div class="nr"><b>${fmt(cur.length)}</b><span class="u">${cur.length === 1 ? "via" : "vie"}</span></div><div class="np">su <b>${fmt(wc)}</b> ${wc === 1 ? "parete" : "pareti"}</div>`;
   renderAsk(cur.length);
 
-  if (S.tab === "vie") { renderList(cur); fitCols(); placeTot(); } else renderStats(cur);
+  renderList(cur); fitCols(); placeTot();
 }
 
 const gopen = new Map(); // pareti aperte/chiuse a mano
@@ -869,7 +853,7 @@ function fitCols() {
   const w = COLS.map(c => Math.max(0, ...[...$("panel-vie").querySelectorAll(`#list .${c},#list [data-fit=${c}],[data-col=${c}]`)].map(e => e.getBoundingClientRect().width)));
   COLS.forEach((c, i) => st.setProperty("--" + c, Math.ceil(w[i]) + "px"));
 }
-document.fonts?.ready.then(() => { if (S.tab === "vie") { fitCols(); placeTot(); } }); // i font cambiano le larghezze
+document.fonts?.ready.then(() => { fitCols(); placeTot(); }); // i font cambiano le larghezze
 
 // Tutte le barre hanno la stessa larghezza: basta misurarne una. Le larghezze dei testi sono stimate dal numero di caratteri.
 // Etichette dei tempi centrate sopra il segmento, spostate a destra quanto basta per non toccarsi, mai oltre la barra.
@@ -898,7 +882,7 @@ const BANDS = [ // fasce di grado; UIAA e francese insieme, così cambiare tipo 
 ];
 const EXPS = [["qualsiasi lato", []], ["Sud", ["Sud", "Sud-Est", "Sud-Ovest"]], ["Est", ["Est", "Nord-Est", "Sud-Est"]],
   ["Ovest", ["Ovest", "Nord-Ovest", "Sud-Ovest"]], ["Nord", ["Nord", "Nord-Est", "Nord-Ovest"]]];
-const TIMES = [["qualsiasi tempo"], ["fretta (< 3h)", 0, 180], ["mezzo dì (3–5h)", 180, 300], ["giornata (5–8h)", 300, 480], ["più giorni (≥ 8h)", 480]]; // fasce disgiunte: da lo incluso a hi escluso
+const TIMES = [["qualsiasi tempo"], ["fretta (< 3h)", 0, 180], ["mezzo dì (3–5h)", 180, 300], ["giornata (5–8h)", 300, 480], ["24 ore (8–24h)", 480]]; // fasce disgiunte: da lo incluso a hi escluso
 const TIPI = [["", "di qualsiasi tipo"], ["uiaa", "alpinistica"], ["fr", "sportiva"], ["art", "artificiale"]];
 const askScales = () => S.tipo === "art" ? ["art"] : S.tipo ? [S.tipo] : ["uiaa", "fr"];
 const bandRange = (k, [lo, hi]) => [gi(k, lo), gi(k, hi)];
@@ -909,29 +893,36 @@ function renderAsk(n) {
   // cur undefined = filtro impostato dalla barra laterale che nessun preset descrive: la parola mostra il filtro com'è
   // p = punteggiatura dopo la parola, sulla stessa riga della parola
   const sel = (name, c, opts, cur, custom, p = "") => `<span class="nw"><select class="tok" data-ask="${name}" style="--c:var(--${c})">${
-    opts.map(([v, l, m]) => { const k = count(name, v); return `<option value="${esc(v)}" data-n="${k}"${v === cur ? " selected" : ""}${m ? ` data-m="${esc(m)}"` : ""}>${esc(l)}</option>`; }).join("")}${
+    opts.map(([v, l, m, n, d, on]) => { const k = n ?? count(name, v); return `<option value="${esc(v)}" data-n="${k}"${v === cur ? " selected" : ""}${m ? ` data-m="${esc(m)}"` : ""}${d !== undefined ? ` data-d="${d}"` : ""}${on ? " data-on" : ""}>${esc(l)}</option>`; }).join("")}${
     cur === undefined ? `<option selected disabled>${esc(custom)}</option>` : ""}</select>${p}</span>`;
   const sc = askScales();
   const bands = BANDS.map((b, i) => [String(i), b]).filter(([, b]) => b[sc[0]]);
   const free = sc.every(k => !active(k)) ? "" : bands.find(([, b]) => sc.every(k => same(bandRange(k, b[k]), S.range[k])))?.[0];
   // filtro artificiale attivo con un tipo in libera: la parola "grado" lo somma, es. "intermedio | ≤ A1"
   const artX = S.tipo !== "art" && active("art") && !S.off.has("art"), gCur = artX ? undefined : free;
-  const gTxt = [free === "" ? (artX ? "" : "qualsiasi") : free ? BANDS[free].l : sc.filter(k => active(k) && !S.off.has(k)).map(k => rangeLabel(k)).join(" | "), artX && rangeLabel("art")].filter(Boolean).join(" | "), gAny = gCur === "" || !gTxt || gTxt === "qualsiasi", gLab = gAny ? "qualsiasi" : gTxt;
+  const gTxt = [free === "" ? (artX ? "" : "qualsiasi") : free ? BANDS[free].l : sc.filter(k => active(k) && !S.off.has(k)).map(k => rangeLabel(k)).join(" | "), artX && rangeLabel("art")].filter(Boolean).join(" | "), gAny = gCur === "" || !gTxt || gTxt === "qualsiasi", gLab = gAny ? "qualsiasi grado" : gTxt;
   // interruttori delle scale non tutti accesi (e nessun tipo dalla frase): la parola "tipo" elenca le scale accese
   const kCur = S.tipo || !S.off.size ? S.tipo : undefined, kLab = TIPI.filter(([k]) => k && !S.off.has(k)).map(t => t[1]).join(" o ") || "nessun tipo";
   const eCur = EXPS.findIndex(([, d]) => d.length === S.exp.size && d.every(x => S.exp.has(x)));
   const times = TIMES.map((t, i) => [String(i), t[0], timeRange(t)]).filter(([, , r]) => !r.includes(-1));
   const tCur = times.find(t => same(t[2], S.range.tot))?.[0];
-  const zone = Object.entries(tally(rows, r => r.Gruppo)).sort((x, y) => y[1] - x[1]).map(([g]) => [g, g]); // ordine per numero di vie, senza conteggio
+  // la parola "zona" apre l'albero a cascata dai gruppi (Gruppo › Parete › Settore): i monti sono già aperti; il menu nativo lo mostra rientrato
+  TREE ??= buildTree();
+  const zc = treeCnt(pick("Monti")), zone = [];
+  const zwalk = (m, d) => kids(m, zc).forEach(n => { ZN.set(n.id, n); const i = TLEV.indexOf(n.f);
+    const l = n.virt ? `Altro (${n.r.Monti})` : n.n;
+    zone.push([n.id, "\u00a0\u00a0\u00a0".repeat(d) + l, l, zc[n.id] || 0, d, !n.virt && TLEV.slice(0, i + 1).every(f => S.sel[f] === n.r[f]) && !TLEV.slice(i + 1).some(f => S.sel[f])]); zwalk(n, d + 1); });
+  zwalk({k: new Map([...TREE.k.values()].flatMap(m => [...m.k.values()].map(g => [g.id, g])))}, 0); // tutti i gruppi insieme, per numero di vie
   // la parola "zona" mostra la briciola più a destra (es. Boè, una parete) nel colore dei monti; il menu resta quello dei gruppi
   const leafF = SELECTS.findLast(f => S.sel[f]), leaf = leafF ? S.sel[leafF] : "";
-  const zCur = !leaf || (leafF === "Gruppo" && zone.some(z => z[0] === leaf)) ? leaf : undefined;
   $("ask").innerHTML = `<div class="ask-k">Cosa cerchi? <button class="link" id="shuffle" title="Frase a caso" aria-label="Frase a caso"><span class="ms" aria-hidden="true">casino</span></button></div><p>Una via ${
-    sel("tipo", S.tipo || "t-tipo", TIPI, kCur, kLab)} di grado ${
-    sel("grado", S.tipo || "t-grado", [["", "qualsiasi", "qualsiasi grado"], ...bands.map(([i, b]) => [i, b.l])], gCur, gLab, ",")} esposta a ${
+    sel("tipo", S.tipo || "t-tipo", TIPI, kCur, kLab)} di ${gAny ? "" : "grado "}${ // "qualsiasi grado" nel colore della parola; con una fascia "grado" resta testo normale
+    sel("grado", S.tipo || "t-grado", [["", "qualsiasi grado"], ...bands.map(([i, b]) => [i, b.l])], gCur, gLab, ",")} esposta a ${
     sel("exp", "t-exp", EXPS.map(([l], i) => [String(i), l]), eCur < 0 ? undefined : String(eCur), S.exp.size === 1 ? [...S.exp][0] : DIRS.filter(d => S.exp.has(d)).map(d => DIR_SHORT[DIRS.indexOf(d)]).join(" | "), ",")} da chiudere in ${
-    sel("tempo", "t-time", times.map(([i, l]) => [i, l]), tCur, rangeLabel("tot"), ",")} in ${leaf ? "zona " : ""}${
-    sel("zona", "zc", [["", "tutte le zone"], ...zone], zCur, leaf, ".")}</p>`;
+    sel("tempo", "t-time", times.map(([i, l]) => [i, l]), tCur, rangeLabel("tot"), ".")}</p>`;
+  // la parola "zona" sta nel titolo, con la sua preposizione: "Domani si scala sulle Pale di S. Martino?"
+  const pz = leaf ? prepOf(leaf) : "in";
+  $("askZ").innerHTML = `Domani si scala ${pz}${pz.endsWith("'") ? "" : " "}${sel("zona", "t-zone", [["", "Trentino", "tutto il Trentino"], ...zone], leaf ? undefined : "", leaf, "?")}`;
 }
 $("ask").addEventListener("click", e => {
   if (!e.target.closest("#shuffle")) return;
@@ -941,14 +932,14 @@ $("ask").addEventListener("click", e => {
     for (const k in GRADES) S.range[k] = [0, last(k)]; // gradi da zero: un tipo nuovo non eredita la fascia della scala di prima
     for (const w of ["tipo", "grado", "exp", "tempo", "zona"]) {
       render();
-      const o = [...$("ask").querySelector(`[data-ask=${w}]`).options].filter(o => !o.disabled);
+      const o = [...document.querySelector(`.ask [data-ask=${w}]`).options].filter(o => !o.disabled);
       setAsk(w, o[Math.floor(Math.random() * o.length)].value);
     }
     if (pick().length) break;
   }
   update("dice");
 });
-$("ask").addEventListener("change", e => { setAsk(e.target.dataset.ask, e.target.value); update(); });
+document.querySelector(".ask").addEventListener("change", e => { if (!e.target.dataset.ask) return; setAsk(e.target.dataset.ask, e.target.value); update(); });
 function setAsk(ask, v) {
   if (ask === "tipo") {
     // tra artificiale e gli altri tipi la parola "grado" cambia scala: i gradi ripartono da tutti
@@ -959,15 +950,15 @@ function setAsk(ask, v) {
     else for (const [k, b] of Object.entries(BANDS[v])) if (askScales().includes(k)) S.range[k] = bandRange(k, b); // solo le scale della frase: "facile" con tipo qualsiasi non tocca l'artificiale
   } else if (ask === "exp") S.exp = new Set(EXPS[v][1]);
   else if (ask === "tempo") S.range.tot = timeRange(TIMES[v]);
-  else if (ask === "zona") { for (const f of SELECTS) S.sel[f] = ""; setZone("Gruppo", v); } // un gruppo dalla frase sostituisce tutto il percorso, con i suoi monti
+  else if (ask === "zona") { const n = ZN.get(v), k = n ? SELECTS.indexOf(n.f) : -1; SELECTS.forEach((f, j) => S.sel[f] = j <= k ? n.r[f] : ""); } // nodo dell'albero: tutto il percorso fino a lui ("Altro" = solo i monti)
 }
 function renderList(cur) {
   const key = SORTS[S.sort];
-  const list = [...cur].sort((a, b) => {
-    const x = key(a), y = key(b);
-    if (x === undefined || y === undefined) return (x === undefined) - (y === undefined); // dati mancanti sempre in fondo
-    return (typeof x === "string" ? coll.compare(x, y) : x - y) * S.dir;
-  });
+  const cmpTail = (x, y) => { for (let i = 1; i < Math.max(x.length, y.length); i++) if ((x[i] ?? -1) !== (y[i] ?? -1)) return (x[i] ?? -1) - (y[i] ?? -1); return 0; }; // grado che manca = più basso di tutti
+  const cmp = (x, y) => x === undefined || y === undefined ? (x === undefined) - (y === undefined) // dati mancanti sempre in fondo
+    : Array.isArray(x) ? x[0] - y[0] || cmpTail(x, y) * S.dir // grado [scala, indice, …]: scale sempre UIAA, francese, artificiale; il verso vale dentro la scala
+    : (typeof x === "string" ? coll.compare(x, y) : x - y) * S.dir;
+  const list = [...cur].sort((a, b) => cmp(key(a), key(b)) || coll.compare(a.Via, b.Via)); // a pari valore: per nome della via
   const toks = s => s.split(",").map(t => t.trim()).filter(Boolean);
   // un settore per ogni esposizione della via, colorato per sole (indice in DIRS → --e0 nord … --e4 sud)
   const mini = e => e.length ? `<span class="esp" data-tip="${esc(e.join(", "))}">${disc(e)}${DIR_SHORT[DIRS.indexOf(e[0])] || ""}</span>` : `<span class="esp n na">—</span>`;
@@ -976,8 +967,7 @@ function renderList(cur) {
     (r["G. obbligato"] ? `<span class="obbl" data-tip="Grado obbligato"><b>obbl.</b> ${esc(toks(r["G. obbligato"]).join(", "))}</span>` : "");
   const dd = (l, v) => v ? `<dl><dt>${l}</dt><dd>${v}</dd></dl>` : "";
   const m = v => v ? esc(v) + " m" : "";
-  // sempre raggruppate per parete: dentro il gruppo vale l'ordinamento scelto, i gruppi seguono la loro via di testa
-  // (la prima della lista ordinata: la più bassa se crescente, la più alta se decrescente)
+  // sempre raggruppate per parete: dentro il gruppo vale l'ordinamento scelto; i gruppi si ordinano prima, con gval
   const gkey = r => r.Monti + "|" + r.Gruppo + "|" + r.Parete, groups = new Map();
   for (const r of list) { const k = gkey(r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
   // pareti chiuse di default, tranne la prima della lista; gopen = scelte fatte a mano (parete → aperta o chiusa)
@@ -993,8 +983,7 @@ function renderList(cur) {
   }
   const gt = rs => rs.ti ?? ti(rs[0], 3), gk = rs => rs.m ? rs.k : gkey(rs[0]);
   const lab = (rs, r) => nm(r, gt(rs) + 1, 5, r[H[gt(rs)]]).join(" - "); // i livelli sotto il titolo
-  // riepilogo della parete: avvicinamento mediano, quota mediana di partenza → arrivo (a 10 m), primo grado di ogni via, un intervallo per scala (senza il 5 % più basso e più alto), esposizione dominante
-  const pct = (a, q) => a[Math.round(q * (a.length - 1))];
+  // riepilogo della parete: avvicinamento mediano, quota mediana di partenza → arrivo (a 10 m), primo grado di ogni via, un intervallo per scala (dal più basso al più alto), esposizione dominante
   // dato che manca in tutte le vie filtrate: si prende da tutte le vie della parete (senza filtri), se no del sottogruppo, del gruppo, dei monti.
   // così la riga di parete non resta vuota; le righe delle vie mostrano solo i loro dati
   const up = (rs, fn) => {
@@ -1003,23 +992,60 @@ function renderList(cur) {
     for (const sel of [r => ks.has(gkey(r)), ...[2, 1, 0].map(j => r => pre(r, j) === pre(rs[0], j))]) if ((v = fn(rows.filter(sel))).length) return v;
     return v;
   };
+  // grado della parete: primo grado di ogni via, ordinato, un elenco per scala; l'artificiale invece con tutti i suoi gradi, in qualsiasi posizione; lo stesso dell'intervallo mostrato
+  const first = r => scaleOf((r["G. libera"] || "").split(",")[0].trim()) || undefined; // scala del primo grado
+  const grs = rs => { const gs = {}; for (const [k, i] of up(rs, a => a.flatMap(r => { const t = (r["G. libera"] || "").split(",")[0].trim(), k = first(r);
+    return [...(k && k !== "art" ? [[k, gi(k, t)]] : []), ...r.tok.art.map(i => ["art", i])]; }))) (gs[k] ??= []).push(i);
+    for (const k in gs) gs[k].sort((x, y) => x - y); return gs; };
+  // valore di una parete per l'ordinamento: nome = titolo, giudizio = media dei punti (negata: rank basso = migliore), altro = mediana delle vie.
+  // a pari valore: prima la parete con più vie, poi per nome
+  const gname = rs => rs[0][H[gt(rs)]] || "Senza parete";
+  const gval = rs => { if (S.sort === "nome") return gname(rs);
+    if (S.sort === "grado") { // prima scala presente nell'intervallo mostrato (UIAA, francese, artificiale); poi grado più basso e più alto di tutto l'intervallo grado più alto delle vie
+      const gs = grs(rs), k = Object.keys(GRADES).find(k => gs[k]); if (!k) return;
+      const t = Object.keys(GRADES).indexOf(k), hard = Math.max(-1, ...rs.filter(r => r.diff?.[0] === t).flatMap(r => r.tok[k])); // grado più alto delle vie di quella categoria, nella sua scala
+      return [t, gs[k][0], gs[k].at(-1), hard]; }
+    if (S.sort === "tot" || S.sort === "avv" || S.sort === "len") { // durata, avvicinamento e sviluppo: crescente = via più breve, decrescente = più lunga; l'altro estremo disambigua
+      const v = up(rs, a => vals(a, S.sort)); if (!v.length) return;
+      const lo = Math.min(...v), hi = Math.max(...v); return S.dir > 0 ? [0, lo, hi] : [0, hi, lo]; } // 0: nessuna categoria
+    if (S.sort === "quota") { const v = up(rs, a => vals(a, "quota")); return v.length ? med(v) : undefined; } // come la quota mostrata nella fascia, con lo stesso ripiego
+    const v = rs.map(key).filter(x => x !== undefined);
+    return !v.length ? undefined : S.sort === "giud" ? -sum(v.map(i => PTS[i])) / v.length : med(v); };
+  const gv = new Map(gl.map(rs => [rs, gval(rs)]));
+  gl.sort((a, b) => cmp(gv.get(a), gv.get(b)) || b.length - a.length || coll.compare(gname(a), gname(b)));
+  // durata complessiva della parete: su due righe "da" (via più breve) "a" (via più lunga), arrotondate; una riga se uguali
+  const totRange = rs => { const v = up(rs, a => vals(a, "tot")); if (!v.length) return "";
+    const rd = m => m < 60 ? Math.round(m / 15) * 15 : Math.round(m / 60) * 60; // a 15' sotto l'ora, all'ora sopra
+    const lo = rd(Math.min(...v)), hi = rd(Math.max(...v));
+    return `<b class="tot gtr">${lo === hi ? hm(lo) : `<span>da</span> ${hm(lo)}<br><span>a</span> ${hm(hi)}`}</b>`; };
   const stats = rs => {
-    const av = up(rs, a => vals(a, "avv")), qu = up(rs, a => vals(a, "quota")), ar = up(rs, a => a.map(r => parseFloat(r["Quota arrivo"])).filter(v => !isNaN(v)));
-    const gs = {}; for (const [k, i] of up(rs, a => a.flatMap(r => { const t = (r["G. libera"] || "").split(",")[0].trim(), k = scaleOf(t); return k ? [[k, gi(k, t)]] : []; }))) (gs[k] ??= []).push(i); // grado: solo il primo della lista di ogni via, un intervallo per ogni scala presente
+    const av = up(rs, a => vals(a, "avv")), sv = up(rs, a => vals(a, "len")), qu = up(rs, a => vals(a, "quota")), ar = up(rs, a => a.map(r => parseFloat(r["Quota arrivo"])).filter(v => !isNaN(v)));
+    const gs = grs(rs); // grado: un intervallo per ogni scala presente (primo grado di ogni via; artificiale: tutti)
     const ec = tally(up(rs, a => a.flatMap(r => r.exp)), d => d), top = Object.keys(ec).sort((x, y) => ec[y] - ec[x])[0];
     const it = (tip, t, c = "") => `<span class="${c}" data-tip="${tip}">${t}</span>`;
-    const grades = Object.keys(GRADES).filter(k => gs[k]).map(k => { const d = gs[k].sort((x, y) => x - y), L = GRADES[k].labels, a = L[pct(d, .05)], b = L[pct(d, .95)];
-      return it(`${GRADES[k].name}: primo grado di ogni via, senza il 5 % più basso e più alto`, a === b ? a : k === "art" ? `${a}-${b.slice(1)}` : `${a} › ${b}`, "gl g" + k); }).join(`<span class="gl gsep">,</span>`); // virgola come nelle righe: senza colore di scala
+    // vie per tipo, sotto ogni intervallo di grado: conta la scala del primo grado di ogni via (come l'intervallo);
+    // una via con un grado in artificiale in qualsiasi posizione conta solo come artificiale
+    const PL = {uiaa: ["via alpinistica", "vie alpinistiche"], fr: ["via sportiva", "vie sportive"], art: ["via artificiale", "vie artificiali"]};
+    const cn = tally(rs, r => r.tok.art.length ? "art" : first(r));
+    const grades = Object.keys(GRADES).filter(k => gs[k]).map(k => { const d = gs[k], L = GRADES[k].labels, a = L[d[0]], b = L[d.at(-1)];
+      return `<span class="gg1">${it(`${GRADES[k].name}: dal più basso al più alto ${k === "art" ? "grado in artificiale" : "primo grado"} delle vie`, a === b ? a : k === "art" ? `${a}-${b.slice(1)}` : `${a} › ${b}`, "gl g" + k)}${
+        cn[k] ? `<i style="--k:var(--${k})" data-tip="${cn[k]} ${PL[k][+(cn[k] > 1)]}">${cn[k]}</i>` : ""}</span>`; }).join(`<span class="gl gsep">,</span>`); // virgola come nelle righe: senza colore di scala
     // barra della giornata con le mediane dei tre tratti (avvicinamento, via, discesa), come nelle righe
     const md = [av, up(rs, a => vals(a, "dur")), up(rs, a => a.map(r => +r["Min. discesa"]).filter(v => v > 0))].map(a => a.length ? Math.round(med(a) / 10) * 10 : 0), tot = sum(md), W = Math.max(DAY, tot), segs = ["s-a", "s-v", "s-d"];
     const bar = tot ? `<span class="gt"><span class="day" style="--light:${(LIGHT / W * 100).toFixed(2)}%" data-tip="${dayTip(...md.map(v => v || undefined), false, true)}">${
-      md.map((v, i) => v ? `<i class="${segs[i]}" style="width:${(v / W * 100).toFixed(2)}%"></i>` : "").join("")}<b class="tot">${hm(tot, 1)}</b></span></span>` : "";
-    // le celle seguono le colonne delle righe: grado sotto "Grado", avvicinamento e quota sotto la barra, esposizione sotto "Espos."
-    return `<span class="gi">${grades ? `<span class="gg" data-fit="r-grade">${grades}</span>` : ""}${
-      qu.length || ar.length ? it("Quota mediana: partenza › arrivo", [qu, ar].filter(a => a.length).map(a => fmt(Math.round(med(a) / 10) * 10)).join(" › ") + " m", "gv gq").replace('class="gv gq"', 'class="gv gq" data-fit="r-len"') : ""}${bar}${
+      md.map((v, i) => v ? `<i class="${segs[i]}" style="width:${(v / W * 100).toFixed(2)}%"></i>` : "").join("")}${totRange(rs)}</span></span>` : "";
+    // sviluppo: dalla via più corta alla più lunga; quota mediana sotto, al passaggio, come il dislivello nelle righe
+    const lo = Math.min(...sv), hi = Math.max(...sv), qt = [qu, ar].filter(a => a.length).map(a => fmt(Math.round(med(a) / 10) * 10)).join(" › ");
+    const len = sv.length || qt ? `<span class="glen" data-fit="r-len">${sv.length ? `<b data-tip="Sviluppo: dalla via più corta alla più lunga">${lo === hi ? fmt(lo) : `${fmt(lo)} › ${fmt(hi)}`} m</b>` : `<b class="na">—</b>`}${qt ? it("Quota mediana: partenza › arrivo", qt + " mslm") : ""}</span>` : "";
+    // le celle seguono le colonne delle righe: grado sotto "Grado", sviluppo sotto "Sviluppo", avvicinamento sotto la barra, esposizione sotto "Espos."
+    return `<span class="gi">${grades ? `<span class="gg" data-fit="r-grade">${grades}</span>` : ""}${len}${bar}${
       top ? it("Esposizione prevalente: " + top, `${disc(Object.keys(ec), ec)}${DIR_SHORT[DIRS.indexOf(top)]}`, "esp") .replace('class="esp"', 'class="esp" data-fit="esp"') : ""}</span>`; };
+  // giudizio medio della parete (punti PTS / 2 = stelle, a mezze stelle), sotto il nome al passaggio
+  const grate = rs => { const v = rs.filter(r => r.rank >= 0); if (!v.length) return "";
+    const st = Math.round(sum(v.map(r => PTS[r.rank])) / v.length) / 2;
+    return `<span class="rate grate${st > 5 ? " top" : ""}" style="--r:${st}" data-tip="Giudizio medio di ${v.length} ${v.length === 1 ? "via" : "vie"}"></span>`; };
   const head = (rs, on) => { const r = rs[0], t = gt(rs), path = nm(r, 0, t, r[H[t]]).join(" – ");
-    return `<button class="gh" data-grp="${esc(gk(rs))}" aria-expanded="${on}" style="--c:${mc(r.Monti)}"><span class="gn"><span class="ch">›</span><span class="gcw"><em class="gc">${rs.length}</em><span>${rs.length === 1 ? "via" : "vie"}</span></span><b>${esc((r[H[t]] || "Senza parete") + (rs.m ? " (altre pareti)" : ""))}</b><span class="gp">${esc(path)}</span></span>${stats(rs)}</button>`; };
+    return `<button class="gh" data-grp="${esc(gk(rs))}" aria-expanded="${on}" style="--c:${mc(r.Monti)}"><span class="gn"><span class="ch">›</span><span class="gcw"><em class="gc">${rs.length}</em><span>${rs.length === 1 ? "via" : "vie"}</span></span><b>${esc((r[H[t]] || "Senza parete") + (rs.m ? " (altre pareti)" : ""))}${grate(rs)}</b><span class="gp">${esc(path)}</span></span>${stats(rs)}</button>`; };
   $("list").innerHTML = list.length ? gl.map((rs, i) => { const on = gopen.get(gk(rs)) ?? i === 0; return `<div class="grp" style="--c:${mc(rs[0].Monti)}">` + head(rs, on) + `<div class="gb${on ? "" : " shut"}">` + rs.map(r => {
     // avvicinamento, via, discesa; est = durata stimata dallo sviluppo (solo tooltip)
     const t = [["avv.", r.n.avv], ["via", r.n.dur, r.durEst], ["disc.", r["Min. discesa"] ? +r["Min. discesa"] : undefined]]
@@ -1027,55 +1053,60 @@ function renderList(cur) {
     // barra della giornata su 0–DAY; oltre DAY la scala si allarga alla durata totale
     const W = Math.max(DAY, r.n.tot || 0), seg = ["s-a", "s-v", "s-d"];
     const day = `<div class="day" style="--light:${(LIGHT / W * 100).toFixed(2)}%" data-tip="${dayTip(t[0][3], t[1][3], t[2][3], r.durEst)}">${
-      t.map(([, , est, v], i) => v ? `<i class="${seg[i]}${est ? " est" : ""}" style="width:${(v / W * 100).toFixed(2)}%"></i>` : "").join("")}${
+      t.map(([, , , v], i) => v ? `<i class="${seg[i]}" style="width:${(v / W * 100).toFixed(2)}%"></i>` : "").join("")}${
       r.n.tot !== undefined ? `<b class="tot">${hm(r.n.tot, 1)}</b>` : ""}</div>
       <div class="day-t">${t.map(([, s, est, v], i) => { const c = (t.slice(0, i).reduce((a, x) => a + (x[3] || 0), 0) + v / 2) / W * 100;
         return v ? `<span style="--c:${c.toFixed(2)}%" data-c="${c.toFixed(2)}" data-tip="${["Avvicinamento", "Durata della via", "Discesa"][i]}${est ? ", stimata dallo sviluppo" : ""}"><i${i === 1 ? "" : ` class="ob"`}>${"↗↑↘"[i]}</i> ${est ? "~" + s : s}</span>` : ""; }).join("")}</div>`;
     return `<details class="route" data-id="${r.id}"${open.has(r.id) ? " open" : ""}>
     <summary>
-      <div class="r-name"><b>${r.Via ? `<span class="via">${esc(r.Via)}</span>` : ""}${lab(rs, r) ? ` <span class="set">(${esc(lab(rs, r))})</span>` : ""}</b><div class="sub">${r.rank < 0 ? "" : rate(r)}${r.Comune ? `<span class="loc">${r.rank < 0 ? "" : "\u00a0·\u00a0"}${esc(`${r.Comune} (${r.Provincia})`)}</span>` : ""}</div></div>
+      <div class="r-name"><b>${r.Via ? `<span class="via">${esc(r.Via)}</span>` : ""}${lab(rs, r) ? ` <span class="set">(${esc(lab(rs, r))})</span>` : ""}</b><div class="sub">${r.rank < 0 ? "" : rate(r)}${r.Comune ? `<span class="loc">${r.rank < 0 ? "" : `<span class="dot">·</span>`}${esc(`${r.Comune} (${r.Provincia})`)}</span>` : ""}${r.Url ? `<a class="ext ms" href="${esc(r.Url)}" target="_blank" rel="noopener" aria-label="Relazione" data-tip="Relazione">open_in_new</a>` : ""}</div></div>
       <div class="r-grade">${grade(r)}</div>
       <div class="r-len">${r.Sviluppo ? `<b>${esc(r.Sviluppo)} m</b>` : `<b class="na">—</b>`}${r["Disl+ totale"] ? `<span data-tip="Dislivello totale">↑ ${esc(r["Disl+ totale"])} m</span>` : ""}</div>
       <div class="r-times">${day}</div>
       ${mini(r.exp)}
     </summary>
     <div class="detail">
-      ${dd("Partenza", [r["Località di partenza"], r.Comune && `${r.Comune} (${r.Provincia})`].filter(Boolean).map(esc).join(", ").replaceAll(", ", "<br>"))}
-      ${r["G. obbligato"] ? dd("Grado / G. Obbligato", esc(toks(r["G. libera"]).join(", ") + " / " + toks(r["G. obbligato"]).join(", ")))
+      ${dd("Partenza", [r["Località di partenza"], r.Comune && `${r.Comune} (${r.Provincia})`].filter(Boolean).map(esc).join(", "))}
+      ${r["G. obbligato"] ? dd("Grado / Obbligato", esc(toks(r["G. libera"]).join(", ") + " / " + toks(r["G. obbligato"]).join(", ")))
         : dd("Grado", esc(toks(r["G. libera"]).join(", ")))}
       ${dd("Protezioni", toks(r.Protezioni).map(p => PROT[p] || esc(p)).join(", "))}
       ${dd("Esposizione", esc(r.Esposizione))}
-      ${dd("Quote", r["Quota partenza"] ? `${m(r["Quota partenza"])} → ${m(r["Quota arrivo"])}` : "")}
+      ${dd("Quote", r["Quota partenza"] ? `${m(r["Quota partenza"])} › ${m(r["Quota arrivo"])}` : "")}
       ${dd("Giudizio", esc(r["Giudizio su"]))}
       ${dd("Aggiornata", esc(r["Data uscita/update"]))}
-      ${r.Url ? `<div class="go"><a href="${esc(r.Url)}" target="_blank" rel="noopener">Relazione completa ↗</a></div>` : ""}
+      ${r.Url ? `<div class="go"><a href="${esc(r.Url)}" target="_blank" rel="noopener">Relazione <span class="ms">arrow_outward</span></a></div>` : ""}
     </div></details>`;
   }).join("") + "</div></div>"; }).join("") : `<div class="empty">Nessuna via con questi filtri.<br>Rimuovi un filtro dai chip in alto.</div>`;
 }
 
-function renderStats(cur) {
-  const sv = vals(cur, "len"), dis = cur.map(r => parseFloat(r["Disl+ totale"])).filter(v => !isNaN(v));
-  const kpi = (l, v, s = "") => `<div class="kpi"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
-  $("kpis").innerHTML =
-    kpi("Vie", fmt(cur.length), `su ${fmt(rows.length)}`) +
-    kpi("Pareti", fmt(new Set(cur.map(r => r.Parete).filter(Boolean)).size), "distinte") +
-    kpi("Sviluppo totale", (sum(sv) / 1000).toLocaleString("it-IT", {maximumFractionDigits: 1}) + " km", `mediano ${sv.length ? Math.round(med(sv)) + " m" : "—"}`) +
-    kpi("Dislivello mediano", dis.length ? fmt(Math.round(med(dis))) + " m" : "—", "totale per uscita") +
-    kpi("Durata via mediana", hm(med(vals(cur, "dur"))), `avvicinamento ${hm(med(vals(cur, "avv")))}`);
-
-  renderCompass(tally(pick("exp"), r => r.exp));
-  renderBars("comuni", Object.entries(tally(cur, r => r.Comune)).sort((x, y) => y[1] - x[1]).slice(0, 10));
-  const gp = pick("giud"), gm = tally(gp, r => r["Giudizio su"]);
-  renderBars("giudizio", RANK.filter(g => gm[g]).map(g => [g, gm[g]]), "giud", S.giud);
-  const nd = gp.filter(r => !r["Giudizio su"]).length;
-  if (nd) $("giudizio").insertAdjacentHTML("beforeend", `<div class="note">Senza giudizio: ${nd} vie</div>`);
-}
-
-// tab Zone: una scheda per gruppo (le 9 zone senza gruppo restano schede a sé), raggruppate per monti; i filtri valgono, la zona scelta no (si può girare tra le zone)
 // albero delle zone Monti › Gruppo › Parete › Settore; le vie senza gruppo stanno in "Altro", sempre in fondo
 const TLEV = ["Monti", "Gruppo", "Parete", "Settore"], altri = new Set(), tog = new Map(); // tog = id nodo → aperto/chiuso a mano dal chevron (vale più della scelta e dell'apertura automatica), senza scegliere la zona; // altri = monti con "Altro" aperto a mano
 const tv = (r, f) => r[f] || (f === "Gruppo" ? "Altro" : ""); // nome del nodo; "Altro" è virtuale
 let TREE, NODES = [];
+const ZN = new Map(); // id nodo → nodo, per la parola "zona"
+/* prep: preposizione del titolo ("Domani si scala sul Sella?"). Prima la colonna Prep di zone.tsv (per il nome più basso della riga),
+   poi la regola sulla prima parola del nome, poi "a". Nomi con l'articolo proprio ("La Cingla") prendono "su". */
+const PREP_W = Object.fromEntries(Object.entries({
+  sul: "Monte Piz Sass Sasso Sas Col Campanile Dente Pilastro Primo Secondo Terzo Castelletto Crozzon Cimon Massiccio Mur Muro Lastone Spallone Avancorpo Settore Strapiombo Salame Scoglio Torrione Croz Pertugio Pretipizio Mulaz Cir Grande Piccolo Brenta Sella Catinaccio Sassolungo Carega Puez Conturines Boè Cherle Pissadù Putia Vallon Ortiga Adamello Antiscudo Anglone Brento Casale Colodri Colt Dain Vael",
+  sulla: "Cima Torre Punta Parete Pala Rupe Croda Guglia Roda Corna Forcella Furchetta Piramide Prima Seconda Terza Quarta Quinta Spalla Anticima Croce Costiera Paganella Piccola Placconata Zebrata P.",
+  sui: "Monti Strapiombi Dirupi Lastoni Pilastri Monzoni", sulle: "Pale Torri Cime Coste Odle Fanis Porte Coronelle Mésules Meisules",
+  nel: "Lagorai", nella: "Gola", nelle: "Dolomiti Prealpi Alpi Piccole", in: "Val Valle Vallarsa Marmolada Trentino",
+}).flatMap(([p, ws]) => ws.split(" ").map(w => [w, p])));
+// forma base + iniziale del nome: sull'Antiscudo, sullo Scudo, sugli Strapiombi, ad Anglone
+function artic(p, name) {
+  const v = /^[aeiouàèéìòóù]/i.test(name), sc = /^(s[^aeiouàèéìòóù]|z|gn|ps|x|y)/i.test(name);
+  if (p === "sul" || p === "nel") return v ? p + "l'" : sc ? p + "lo" : p;
+  if (p === "sulla" || p === "nella") return v ? p.slice(0, -1) + "'" : p;
+  if (p === "sui" || p === "nei") return v || sc ? p.slice(0, -1) + "gli" : p;
+  if (p === "a") return /^a/i.test(name) ? "ad" : p;
+  return p;
+}
+let PREP = {}; // nome → preposizione, dalla colonna Prep di zone.tsv
+const prepRule = name => /^(il|lo|la|i|gli|le|l')\b/i.test(name) ? "su" : artic(PREP_W[name.split(/[\s\/'-]/)[0]] || "a", name);
+const prepOf = name => PREP[name] || prepRule(name);
+/* /prep */
+const treeCnt = rs => { const cnt = {}; for (const r of rs) { let p = ""; for (const f of TLEV) { const v = tv(r, f); if (v) { p += "\u0001" + v; cnt[p] = (cnt[p] || 0) + 1; } } } return cnt; };
+const kids = (m, cnt) => [...m.k.values()].sort((a, b) => a.virt - b.virt || (cnt[b.id] || 0) - (cnt[a.id] || 0) || a.n.localeCompare(b.n, "it"));
 function buildTree() {
   const root = {k: new Map()};
   for (const r of rows) { let n = root, path = "";
@@ -1086,14 +1117,14 @@ function buildTree() {
 }
 function renderTree() {
   TREE ??= buildTree();
-  const cnt = {}, cur = pick("Monti"); // i conteggi ignorano la zona scelta: navigazione libera
-  for (const r of cur) { let p = ""; for (const f of TLEV) { const v = tv(r, f); if (v) { p += "\u0001" + v; cnt[p] = (cnt[p] || 0) + 1; } } }
+  const cur = pick("Monti"), cnt = treeCnt(cur); // i conteggi ignorano la zona scelta: navigazione libera
   NODES = [];
   const out = [`<button class="all${SELECTS.some(f => S.sel[f]) ? "" : " on"}" data-node="-1" style="--d:0"><span class="ch"></span><span class="nm">Tutto il Trentino</span><span class="n">${fmt(cur.length)}</span></button>`];
-  const walk = (m, d) => [...m.k.values()].sort((a, b) => a.virt - b.virt || (cnt[b.id] || 0) - (cnt[a.id] || 0) || a.n.localeCompare(b.n, "it")).forEach(n => {
+  const walk = (m, d) => kids(m, cnt).forEach(n => {
     const i = TLEV.indexOf(n.f), here = TLEV.slice(0, i + 1).every(f => S.sel[f] === n.r[f]); // il percorso scelto passa da qui (per "Altro": Gruppo vuoto)
     const on = !n.virt && here && !TLEV.slice(i + 1).some(f => S.sel[f]);
     const auto = n.virt ? altri.has(n.r.Monti) || (here && S.sel.Parete) : here && S.sel[n.f], open = n.k.size && (tog.get(n.id) ?? (auto || m.k.size === 1)); // aperto: scelta a mano, poi percorso scelto, poi figlio unico
+    if (open) tog.set(n.id, true); // aperto resta aperto: scegliere un'altra zona non chiude i rami già aperti (solo il chevron li chiude)
     NODES.push(n); const c = cnt[n.id] || 0;
     out.push(`<div class="tn"><button class="${on ? "on" : here && !n.virt ? "path" : ""}${c ? "" : " z"}${d ? "" : " l1"}" data-node="${NODES.length - 1}" style="--d:${d};--c:${mc(n.r.Monti)}"${n.k.size ? ` aria-expanded="${!!open}"` : ""}><span class="ch"${n.k.size ? " data-chev" : ""}>${n.k.size ? "›" : ""}</span><span class="nm">${esc(n.n)}</span><span class="n">${c}</span></button>`);
     if (open) walk(n, d + 1);
@@ -1111,41 +1142,15 @@ function pickNode(i) {
   SELECTS.forEach((f, j) => S.sel[f] = j <= (was ? k - 1 : k) ? n.r[f] : "");
 }
 
-function renderBars(id, entries, key, selected) {
-  const top = Math.max(1, ...entries.map(e => e[1]));
-  $(id).innerHTML = entries.length ? `<div class="hb">${entries.map(([k, v]) =>
-    `<span class="name" title="${esc(k)}">${esc(k)}</span>${key
-      ? `<button class="${k === selected ? "sel" : ""}" data-bar="${key}" data-v="${esc(k)}" data-tip="${esc(k)}: ${v} vie">`
-      : `<button tabindex="-1" style="cursor:default" data-tip="${esc(k)}: ${v} vie">`}
-      <i style="width:${v / top * 75}%"></i><span>${v}</span></button>`).join("")}</div>` : `<div class="note">Nessun dato</div>`;
-}
-
-// rosa dei venti: un settore per direzione, raggio ∝ √conteggio (area ∝ conteggio)
-function renderCompass(c) {
-  const R = 100, r0 = 14, max = Math.max(1, ...DIRS.map(d => c[d] || 0));
-  const rings = [.25, .5, .75, 1].map(f => `<circle r="${r0 + (R - r0) * f}" fill="none" stroke="var(--grid)"/>`).join("");
-  const wedges = DIRS.map((d, i) => {
-    const v = c[d] || 0, r = r0 + (R - r0) * Math.sqrt(v / max);
-    return `<path d="${wedge(i, Math.max(r, r0 + 1), r0)}" fill="${S.exp.has(d) ? "var(--sel)" : "var(--accent)"}" fill-opacity="${S.exp.size && !S.exp.has(d) ? .3 : .9}" data-exp="${d}" data-tip="${d}: ${v} vie"/>`;
-  }).join("");
-  const labels = DIR_SHORT.map((d, i) => { const [x, y] = pt(i * 45 * Math.PI / 180, R + 14);
-    return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--text2)">${d}</text>`; }).join("");
-  $("compass").innerHTML = `<svg class="compass" viewBox="-125 -125 250 250" role="img" aria-label="Vie per esposizione">${rings}${wedges}${labels}</svg>` +
-    `<div class="note" style="text-align:center">Clic su un settore per filtrare</div>`;
-}
-
-// quadrante dei filtri: per ogni direzione una traccia (area del clic) e una barra lunga come il numero di vie.
-// Selezione: contorno spostato in fuori di 1 (metà spessore), così sta tutto fuori dalla traccia.
-// Barra minima di 3 unità, così una direzione senza vie resta visibile. Clic = aggiungi o togli. Conteggi con tutti gli altri filtri.
+// quadrante dei filtri: per ogni direzione un'area del clic, un'ombra lunga come le vie in tutto e una barra lunga come le vie con gli altri filtri.
+// Come gli istogrammi: lunghezza sui conteggi originali, 2 unità di base, niente per 0 vie; con una scelta le direzioni non scelte restano solo ombra.
 function renderDial(c) {
-  const R = 64, r0 = 19, max = Math.max(1, ...DIRS.map(d => c[d] || 0));
+  const R = 64, r0 = 19, top = Math.max(1, ...DIRS.map(d => ALL.exp[d] || 0)), len = n => n && r0 + 2 + (R - r0 - 2) * Math.min(1, n / top);
   $("dial").innerHTML = `<svg class="dial" viewBox="-90 -90 180 180" role="group" aria-label="Esposizione">${DIRS.map((d, i) => {
-    const on = S.exp.has(d), [x, y] = pt(i * Math.PI / 4, 76), tip = `${d}: ${c[d] || 0} vie`;
-    return `<g class="${on ? "on" : ""}" style="--k:var(--e${SUN[i]})" data-exp="${d}" data-tip="${tip}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${tip}">
-      <path class="track" d="${wedge(i, R, r0, 3, 5)}"/><path class="bar" d="${wedge(i, r0 + Math.max(3, (R - r0) * (c[d] || 0) / max), r0, 3, 4)}"/>${
-      on ? `<path class="ring" d="${wedge(i, R + 1, r0 - 1, 2, 6)}"/>` : ""}<text x="${x}" y="${y}">${DIR_SHORT[i]}</text></g>`;
-  }).join("")}<g class="sun"><circle r="4"/>${DIRS.map((_, i) => { const [x1, y1] = pt(i * Math.PI / 4, 6.5), [x2, y2] = pt(i * Math.PI / 4, 9.5);
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }).join("")}</g></svg>`;
+    const on = S.exp.has(d), off = S.exp.size && !on, v = c[d] || 0, t = ALL.exp[d] || 0, [x, y] = pt(i * Math.PI / 4, 76), tip = `${d}: ${v} vie su ${t}`;
+    return `<g class="${on ? "on" : off ? "off" : ""}" style="--k:var(--e${SUN[i]})" data-exp="${d}" data-tip="${tip}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${tip}">
+      <path class="hit" d="${wedge(i, R, r0, 3)}"/>${t ? `<path class="all" d="${wedge(i, len(t), r0, 3)}"/>` : ""}${v ? `<path class="bar" d="${wedge(i, len(v), r0, 3)}"/>` : ""}<text x="${x}" y="${y}">${DIR_SHORT[i]}</text></g>`;
+  }).join("")}</svg>`;
 }
 
 /* ---------- eventi ---------- */
@@ -1156,15 +1161,8 @@ $("adv").addEventListener("input", e => {
     if (NUMS[k]) { if (+i === 0) r[0] = Math.min(v, +(r[1] - STEP).toFixed(2)); else r[1] = Math.max(v, +(r[0] + STEP).toFixed(2)); } // sempre un intervallo: i due pollici non si toccano
     else { r[i] = v; if (r[0] > r[1]) r[1 - i] = v; } // i due pollici non si incrociano
     update(k);
-  } else if (e.target.id === "q") { S.q = e.target.value.trim().toLowerCase(); update("q"); }
+  }
 });
-// un livello cambiato azzera quelli sotto: una parete di un altro gruppo non ha senso
-// i livelli sopra prendono i valori della zona scelta (es. un gruppo dalla frase porta i suoi monti): "Cima del Lago" sta in due gruppi, quindi la zona deve rispettare i livelli già scelti
-function setZone(f, v) {
-  const i = SELECTS.indexOf(f), z = v && rows.find(r => r[f] === v && SELECTS.slice(0, i).every(g => !S.sel[g] || r[g] === S.sel[g]));
-  SELECTS.forEach((g, j) => { if (j > i) S.sel[g] = ""; else if (j < i && z) S.sel[g] = z[g]; });
-  S.sel[f] = v;
-}
 $("adv").addEventListener("change", e => {
   if (e.target.dataset.scale) { const k = e.target.dataset.scale; e.target.checked ? S.off.delete(k) : S.off.add(k); update(); }
 });
@@ -1179,30 +1177,26 @@ document.addEventListener("keydown", e => {
 $("sort").onchange = e => { S.sort = e.target.value; update(); };
 $("dir").onclick = () => { S.dir = -S.dir; update(); };
 document.addEventListener("click", e => {
-  const t = e.target.closest("button[data-i],[data-clear],[data-bar],[data-exp],[data-tab],[data-node]");
+  const t = e.target.closest("button[data-i],[data-clear],[data-exp],[data-node]");
   if (!t) return;
   const d = t.dataset;
   if (d.i !== undefined) { S.range[d.k] = [+d.i, +d.i + (NUMS[d.k] ? 1 : 0)]; S.off.delete(d.k); } // colonna numerica: dal suo bordo sinistro al destro
   else if (d.clear) clear(d.clear);
-  else if (d.bar) { const cur = d.bar === "giud" ? S.giud : S.sel[d.bar], v = cur === d.v ? "" : d.v;
-    if (d.bar === "giud") S.giud = v || null; else S.sel[d.bar] = v; }
   else if (d.exp) S.exp.has(d.exp) ? S.exp.delete(d.exp) : S.exp.add(d.exp);
   else if (d.node !== undefined) { const id = NODES[+d.node]?.id;
     if (e.target.closest("[data-chev]")) tog.set(id, e.target.closest("[data-node]").getAttribute("aria-expanded") !== "true"); // chevron: apre o chiude, la zona scelta non cambia
     else { tog.delete(id); pickNode(+d.node); } }
-  else if (d.tab) S.tab = d.tab;
   update();
 });
 function clear(id) {
   if (DIMS[id]) { S.range[id] = [0, last(id)]; S.off.delete(id); }
   else if (id.startsWith("off:")) S.off.delete(id.slice(4));
   else if (id.startsWith("sel:")) S.sel[id.slice(4)] = "";
-  else if (id === "q") S.q = "";
   else if (id === "tipo") S.tipo = "";
   else if (id === "exp") S.exp.clear();
   else S[id] = null;
 }
-$("reset2").onclick = () => { const {tab, sort, dir} = S; defaults(); Object.assign(S, {tab, sort, dir}); update(); };
+$("reset2").onclick = () => { const {sort, dir} = S; defaults(); Object.assign(S, {sort, dir}); update(); };
 // "toggle" non risale il DOM: serve la fase di cattura
 $("list").addEventListener("click", e => {
   const b = e.target.closest(".gh"); if (!b) return;
@@ -1241,10 +1235,12 @@ const tsv = f => fetch(f).then(r => r.text()).then(t => {
 });
 Promise.all([tsv("data/vie.tsv"), tsv("data/zone.tsv")]).then(([vie, zone]) => {
   const Z = Object.fromEntries(zone.map(z => [z.Zona, z]));
+  PREP = Object.fromEntries(zone.filter(z => z.Prep).map(z => [z.Settore || z.Parete || z.Sottogruppo || z.Gruppo || z.Monti, z.Prep]));
   rows = vie.map(v => ({...v, ...Z[v.Zona]})); // la zona porta Monti › Gruppo › Sottogruppo › Parete › Settore
   rows.forEach(prep);
   setSteps();
   for (const k in GRADES) ALL[k] = tally(rows, r => maxOf(r, k));
+  ALL.exp = tally(rows, r => r.exp);
   inherit();
   for (const k in FILTRI) ALL[k] = tally(rows, r => r.h[k] === undefined ? undefined : binOf(k, r.h[k])); // vie senza dato: fuori dagli istogrammi
   build();
@@ -1252,23 +1248,32 @@ Promise.all([tsv("data/vie.tsv"), tsv("data/zone.tsv")]).then(([vie, zone]) => {
   render();
 });
 
-// parole della frase e briciole: con il mouse si apre il menu .menu invece di quello nativo (tastiera e touch restano nativi)
+// parole della frase, briciole e ordinamento: con il mouse si apre il menu .menu invece di quello nativo (tastiera e touch restano nativi)
 const menu = $("menu");
+const dp = (v, f = Math.round) => f(v * devicePixelRatio) / devicePixelRatio; // su pixel interi del dispositivo
 // mousedown blocca il menu nativo; il popover si apre al click, dopo il pointerup (aperto prima, il light dismiss lo chiude subito)
-const ours = e => !e.button && matchMedia("(pointer:fine)").matches && e.target.closest("select.tok");
-document.addEventListener("mousedown", e => { if (ours(e)) e.preventDefault(); });
+const ours = e => !e.button && matchMedia("(pointer:fine)").matches && e.target.closest("select.tok, #sort");
+// menu già aperto da questa select: il light dismiss lo chiude al pointerup, il click non deve riaprirlo
+document.addEventListener("mousedown", e => { const s = ours(e); if (s) { e.preventDefault(); menu.was = s === menu.sel && menu.matches(":popover-open"); } });
 document.addEventListener("click", e => {
   const s = ours(e);
-  if (!s) return;
+  if (!s || menu.was) return;
   menu.sel?.classList.remove("open"); // il toggle "closed" del menu di prima arriva dopo (o si fonde con "open"): spegni qui la parola di prima
   menu.sel = s; // niente focus(): in Firefox accende :focus-visible e il bordo
   menu.style.setProperty("--c", getComputedStyle(s).getPropertyValue("--c"));
   const btn = (v, t, on, c, ph, n) => `<button type="button" data-v="${esc(v)}" class="${on ? "on" : ""}${ph ? " ph" : ""}${n == 0 && n !== undefined ? " zero" : ""}"${c ? ` style="--c:${c};color:var(--c)"` : ""}>${esc(t)}${n !== undefined ? `<span class="n">${n}</span>` : ""}</button>`;
-  menu.innerHTML = [...s.options].filter(o => !o.disabled).map(o => btn(o.value, o.dataset.m || o.text, o.selected, o.dataset.c, !o.index, o.dataset.n)).join(""); // segnaposto = prima voce, anche con valore "0"
+  const item = o => btn(o.value, o.dataset.m || o.text, o.selected || "on" in o.dataset, o.dataset.c, !o.index && s.matches(".tok"), o.dataset.n); // segnaposto = prima voce, anche con valore "0"
+  // voci con profondità (data-d, albero delle zone): ogni nodo con figli apre a lato il suo sottomenu
+  const nest = (os, d) => { let h = ""; for (let i = 0, j; i < os.length; i = j) { for (j = i + 1; j < os.length && +os[j].dataset.d > d; j++); const sub = os.slice(i + 1, j); h += sub.length ? `<div class="grp">${item(os[i])}<div class="subs">${nest(sub, d + 1)}</div></div>` : item(os[i]); } return h; };
+  const os = [...s.options].filter(o => !o.disabled);
+  const tree = os.some(o => o.dataset.d); menu.classList.toggle("zm", tree); // non "tree": è la classe della barra laterale
+  menu.innerHTML = tree ? nest(os, 0) : os.map(item).join("");
   const r = s.getBoundingClientRect();
-  menu.style.left = r.left + "px"; menu.style.top = r.bottom + 6 + "px";
-  menu.showPopover(); s.classList.add("open"); // parola in stato hover finché il menu è aperto
-  const h = menu.offsetHeight; if (r.bottom + 6 + h > innerHeight) menu.style.top = Math.max(6, r.top - 6 - h) + "px"; // niente spazio sotto: sopra
+  const srt = s.id === "sort", g = srt ? 0 : 6; // ordinamento: menu attaccato alla select e largo quanto lei
+  menu.style.left = dp(r.left) + "px"; menu.style.top = dp(r.bottom + g) + "px"; // pixel del dispositivo interi: i bordi dei sottomenu si sovrappongono esatti
+  menu.style.minWidth = srt ? r.width + "px" : "";
+  menu.style.width = menu.style.height = ""; menu.showPopover(); const mr = menu.getBoundingClientRect(); menu.style.width = dp(mr.width, Math.ceil) + "px"; menu.style.height = dp(mr.height, Math.floor) + "px"; s.classList.add("open"); // parola in stato hover finché il menu è aperto
+  const h = menu.offsetHeight; if (r.bottom + g + h > innerHeight) menu.style.top = dp(Math.max(6, r.top - g - h)) + "px"; // niente spazio sotto: sopra
 });
 menu.addEventListener("click", e => {
   const b = e.target.closest("button"), s = menu.sel;
@@ -1276,7 +1281,22 @@ menu.addEventListener("click", e => {
   menu.hidePopover();
   if (s.value !== b.dataset.v) { s.value = b.dataset.v; s.dispatchEvent(new Event("change", {bubbles: true})); }
 });
-addEventListener("scroll", e => e.target !== menu && menu.matches(":popover-open") && menu.hidePopover(), true); // la lista stessa può scorrere
+addEventListener("scroll", e => !menu.contains(e.target) && menu.matches(":popover-open") && menu.hidePopover(), true); // la lista stessa può scorrere
+menu.addEventListener("mouseover", e => { // cascata: il sottomenu accanto al suo nodo, dentro la finestra
+  const g = e.target.closest(".grp"); if (!g) return;
+  // stesso verso del livello sopra (a destra dal menu); cambia verso solo se non c'è spazio. Bordo sopra bordo: -1 / +1
+  const sb = g.querySelector(":scope>.subs"), up = g.parentElement, p = up.getBoundingClientRect(), t = g.getBoundingClientRect().top;
+  sb.style.width = sb.style.height = ""; const sr = sb.getBoundingClientRect(), sw = dp(sr.width, Math.ceil);
+  sb.style.width = sw + "px"; sb.style.height = dp(sr.height, Math.floor) + "px"; // anche l'altezza su pixel interi: bordo sotto netto
+  // bordo sopra bordo: si sposta di quanto è largo il bordo disegnato (con zoom 144% 1px CSS = 1 pixel del dispositivo, non 1,44)
+  const bw = parseFloat(getComputedStyle(sb).borderTopWidth);
+  const left = up.dataset.dir === "l" ? p.left - sw + bw >= 0 : p.right - bw + sw > innerWidth;
+  sb.dataset.dir = left ? "l" : "r";
+  const x = dp(left ? p.left - sw + bw : p.right - bw), y = dp(Math.max(6, Math.min(t - bw, innerHeight - sb.offsetHeight - 6)));
+  sb.style.left = x + "px"; sb.style.top = y + "px";
+  const a = sb.getBoundingClientRect(); // alcuni browser misurano il fixed dal menu (popover), non dalla finestra: correggi lo scarto (1px per bordo)
+  sb.style.left = x + (x - a.left) + "px"; sb.style.top = y + (y - a.top) + "px";
+});
 menu.addEventListener("toggle", e => e.newState === "closed" && menu.sel?.classList.remove("open"));
 addEventListener("resize", () => menu.matches(":popover-open") && menu.hidePopover());
 </script>
