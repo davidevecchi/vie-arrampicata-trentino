@@ -228,7 +228,7 @@ select:focus{outline:2px solid var(--accent);outline-offset:-1px}
 /* frase-filtro: ogni parola è un <select> nativo */
 /* scheda "Cosa cerchi?": due colonne, a sinistra la frase, a destra conteggio e comando; --g = passo unico di spazio */
 .ask{--g:28px;display:grid;grid-template-columns:minmax(0,1fr) 260px;background:var(--card);border:1px solid var(--edge);margin:0 0 20px}
-.ask-k{display:flex;align-items:center;min-height:32px;font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
+.ask-k{display:flex;align-items:center;min-height:32px;font:600 15px var(--body);letter-spacing:.04em;font-variant-caps:all-small-caps;color:var(--text3)} /* lettere in maiuscoletto, cifre alte: i numeri spiccano */
 .ask p{margin:8px 0 0;min-height:3em;font:500 clamp(20px,2.2vw,28px)/1.5 var(--head);letter-spacing:-.015em} /* min-height: spazio per 2 righe (line-height 1.5): il riquadro non salta tra frasi corte e lunghe */
 .tok{appearance:none;-webkit-appearance:none;field-sizing:content;width:auto;max-width:100%;font:inherit;line-height:1.4;color:var(--c,var(--text));border:0;border-bottom:3px solid transparent;background:linear-gradient(90deg,currentColor var(--d,2px),transparent 0) 0 100%/calc(var(--d,2px) + 5px) var(--d,2px) repeat-x border-box;border-radius:0;padding:0 4px;cursor:pointer} /* puntini disegnati col gradiente: border dotted non regola lo spazio (5px) */
 .tok:not(:has(option:first-child:checked)){font-weight:700;--d:3px;border-bottom-color:currentColor;background-image:none} /* parola scelta (non la prima voce, "qualsiasi"): grassetto e sottolineatura piena */
@@ -287,7 +287,6 @@ select:focus{outline:2px solid var(--accent);outline-offset:-1px}
 #adv .adv-grid>div:has(#dial){display:flex;flex-direction:column}#dial{flex:1;display:grid;place-items:center} /* quadrante al centro della scheda, alta quanto quella accanto */
 .dial g{cursor:pointer;outline:none}
 .dial .hit{fill:var(--k);fill-opacity:.2} /* area del clic: traccia tenue nella tinta della direzione */
-.dial .all{fill:var(--t4)}
 .dial .bar{fill:var(--k);transition:opacity .15s}
 .dial g.off .hit{fill:var(--t5)}.dial g.off .bar{opacity:.2} /* non scelte: traccia neutra, barra tenue */
 .dial g:hover .bar{filter:brightness(1.15)}
@@ -589,16 +588,14 @@ function prep(r, i) {
 }
 
 // la via passa tutti i filtri tranne `skip`. Slider a fondo scala = inattivo.
-// Gradi: grado massimo della scala nell'intervallo; vie senza gradi UIAA o francesi passano quello slider, vie senza artificiale valgono "libera", il primo grado Artificiale. Scala esclusa = nessun grado di quella scala ammesso.
+// Gradi: grado massimo della scala nell'intervallo; vie senza gradi UIAA o francesi passano quello slider, vie senza artificiale valgono "libera", il primo grado Artificiale.
+// Tipo = scale accese (S.off = spente): con qualche scala spenta passa solo una via con almeno un grado in una scala accesa; lo slider di una scala spenta non conta.
 // Numeri: valore degli istogrammi (r.h, quota ereditata); una via senza il dato passa sempre, come per i gradi.
 function ok(r, skip) {
-  for (const k in GRADES) {
-    if (k === skip) continue;
-    if (S.off.has(k) ? r.tok[k].length : active(k) && !inRange(r, k)) return false;
-  }
+  for (const k in GRADES) if (k !== skip && !S.off.has(k) && active(k) && !inRange(r, k)) return false;
+  if (S.off.size && !Object.keys(GRADES).some(k => !S.off.has(k) && r.tok[k].length)) return false;
   for (const k in NUMS) if (k !== skip && active(k) && !inRange(r, k)) return false;
   if (skip !== "exp" && S.exp.size && !r.exp.some(d => S.exp.has(d))) return false; // almeno una delle esposizioni scelte
-  if (S.tipo && !r.tok[S.tipo].length) return false; // tipo = almeno un grado in libera di quella scala
   // un livello di zona ignora sé stesso e quelli sotto: il menu di Monti mostra tutti i monti anche con un gruppo scelto (navigazione libera)
   const si = SELECTS.indexOf(skip);
   return SELECTS.every((f, j) => (si >= 0 && j >= si) || !S.sel[f] || r[f] === S.sel[f]);
@@ -621,12 +618,11 @@ const med = a => { if (!a.length) return NaN; const b = [...a].sort((x, y) => x 
 
 /* ---------- stato nell'URL ---------- */
 function defaults() {
-  Object.assign(S, {range: {}, sel: Object.fromEntries(SELECTS.map(f => [f, ""])), exp: new Set(), sort: "nome", dir: 1, off: new Set(), tipo: ""});
+  Object.assign(S, {range: {}, sel: Object.fromEntries(SELECTS.map(f => [f, ""])), exp: new Set(), sort: "nome", dir: 1, off: new Set()});
   for (const k in DIMS) S.range[k] = [0, last(k)];
 }
 function toQS() {
   const p = new URLSearchParams();
-  if (S.tipo) p.set("tipo", S.tipo);
   if (S.off.size) p.set("off", [...S.off].join(","));
   for (const k in DIMS) if (active(k)) p.set(k, S.range[k].join("-"));
   for (const f of SELECTS) if (S.sel[f]) p.set(f.toLowerCase(), S.sel[f]);
@@ -643,8 +639,8 @@ function fromQS() {
   }
   for (const f of SELECTS) S.sel[f] = p.get(f.toLowerCase()) || "";
   S.exp = new Set((p.get("exp") || "").split(",").filter(d => DIRS.includes(d)));
-  S.tipo = Object.hasOwn(GRADES, p.get("tipo") || "") ? p.get("tipo") : "";
-  S.off = new Set((p.get("off") || "").split(",").filter(k => GRADES[k]));
+  const t = p.get("tipo") || ""; // link vecchi: ?tipo=uiaa = solo quella scala accesa
+  S.off = new Set(Object.hasOwn(GRADES, t) ? Object.keys(GRADES).filter(k => k !== t) : (p.get("off") || "").split(",").filter(k => Object.hasOwn(GRADES, k)));
   const s = p.get("sort") || "nome";
   S.dir = s.startsWith("-") ? -1 : 1;
   S.sort = SORTS[s.replace(/^-/, "")] ? s.replace(/^-/, "") : "nome";
@@ -738,11 +734,11 @@ function render() {
   // filtri attivi
   const chips = [];
   // [id, etichetta (tenue), valore]
-  if (S.tipo) chips.push(["tipo", "Solo", GRADES[S.tipo].name.toLowerCase()]);
-  for (const k in DIMS) {
-    if (S.off.has(k)) chips.push(["off:" + k, "Senza", DIMS[k].name]);
-    else if (active(k)) chips.push([k, DIMS[k].name, rangeLabel(k)]);
-  }
+  // tipo e grado come nella frase: una fascia di grado è un chip solo, anche se tocca UIAA e francese
+  const band = askBand(), sc = askScales();
+  if (S.off.size) chips.push(["off", "Tipo", tipoLab()]);
+  if (band) chips.push(["grado", "Grado", BANDS[band].l]);
+  for (const k in DIMS) if (!S.off.has(k) && active(k) && !(band && sc.includes(k))) chips.push([k, DIMS[k].name, rangeLabel(k)]);
   for (const f of SELECTS) if (S.sel[f]) chips.push(["sel:" + f, f, S.sel[f]]);
   if (S.exp.size) chips.push(["exp", "Esposizione", DIRS.filter(d => S.exp.has(d)).join(", ")]);
   renderDial(tally(pick("exp"), r => r.exp));
@@ -824,7 +820,10 @@ const EXPS = [["qualsiasi lato", []], ["Sud", ["Sud", "Sud-Est", "Sud-Ovest"]], 
   ["Ovest", ["Ovest", "Nord-Ovest", "Sud-Ovest"]], ["Nord", ["Nord", "Nord-Est", "Nord-Ovest"]]];
 const TIMES = [["qualsiasi tempo"], ["fretta (< 3h)", 0, 180], ["mezzo dì (3–5h)", 180, 300], ["giornata (5–8h)", 300, 480], ["24 ore (8–24h)", 480]]; // fasce disgiunte: da lo incluso a hi escluso
 const TIPI = [["", "di qualsiasi tipo"], ["uiaa", "alpinistica"], ["fr", "sportiva"], ["art", "artificiale"]];
-const askScales = () => S.tipo === "art" ? ["art"] : S.tipo ? [S.tipo] : ["uiaa", "fr"];
+const askScales = () => S.off.size === 2 && !S.off.has("art") ? ["art"] : ["uiaa", "fr"].filter(k => !S.off.has(k)); // scale della parola "grado"
+const tipoLab = () => TIPI.filter(([k]) => k && !S.off.has(k)).map(t => t[1]).join(" o ") || "nessun tipo";
+// fascia della frase che descrive i gradi: "" = nessun grado scelto, undefined = nessuna fascia
+const askBand = () => { const sc = askScales(); if (sc.every(k => !active(k))) return ""; const i = BANDS.findIndex(b => b[sc[0]] && sc.every(k => same(bandRange(k, b[k]), S.range[k]))); return i < 0 ? undefined : String(i); };
 const bandRange = (k, [lo, hi]) => [gi(k, lo), gi(k, hi)];
 const timeRange = ([, lo, hi]) => { const st = NUMS.tot.steps; return [lo ? st.indexOf(lo) : 0, hi ? st.indexOf(hi) : last("tot")]; };
 $("advT").onclick = e => { const o = $("adv").hidden = !$("adv").hidden; e.currentTarget.setAttribute("aria-expanded", !o); };
@@ -837,12 +836,12 @@ function renderAsk(n) {
     cur === undefined ? `<option selected disabled>${esc(custom)}</option>` : ""}</select>${p}</span>`;
   const sc = askScales();
   const bands = BANDS.map((b, i) => [String(i), b]).filter(([, b]) => b[sc[0]]);
-  const free = sc.every(k => !active(k)) ? "" : bands.find(([, b]) => sc.every(k => same(bandRange(k, b[k]), S.range[k])))?.[0];
+  const free = askBand();
   // filtro artificiale attivo con un tipo in libera: la parola "grado" lo somma, es. "intermedio | ≤ A1"
-  const artX = S.tipo !== "art" && active("art") && !S.off.has("art"), gCur = artX ? undefined : free;
+  const artX = sc[0] !== "art" && active("art") && !S.off.has("art"), gCur = artX ? undefined : free;
   const gTxt = [free === "" ? (artX ? "" : "qualsiasi") : free ? BANDS[free].l : sc.filter(k => active(k) && !S.off.has(k)).map(k => rangeLabel(k)).join(" | "), artX && rangeLabel("art")].filter(Boolean).join(" | "), gAny = gCur === "" || !gTxt || gTxt === "qualsiasi", gLab = gAny ? "qualsiasi grado" : gTxt;
-  // interruttori delle scale non tutti accesi (e nessun tipo dalla frase): la parola "tipo" elenca le scale accese
-  const kCur = S.tipo || !S.off.size ? S.tipo : undefined, kLab = TIPI.filter(([k]) => k && !S.off.has(k)).map(t => t[1]).join(" o ") || "nessun tipo";
+  // tipo = scale accese: tutte = qualsiasi, una = quel tipo, altrimenti la parola le elenca
+  const on = Object.keys(GRADES).filter(k => !S.off.has(k)), kCur = on.length === 3 ? "" : on.length === 1 ? on[0] : undefined;
   const eCur = EXPS.findIndex(([, d]) => d.length === S.exp.size && d.every(x => S.exp.has(x)));
   const times = TIMES.map((t, i) => [String(i), t[0], timeRange(t)]).filter(([, , r]) => !r.includes(-1));
   const tCur = times.find(t => same(t[2], S.range.tot))?.[0];
@@ -855,9 +854,9 @@ function renderAsk(n) {
   zwalk({k: new Map([...TREE.k.values()].flatMap(m => [...m.k.values()].map(g => [g.id, g])))}, 0); // tutti i gruppi insieme, per numero di vie
   // la parola "zona" mostra la briciola più a destra (es. Boè, una parete) nel colore dei monti; il menu resta quello dei gruppi
   const leafF = SELECTS.findLast(f => S.sel[f]), leaf = leafF ? S.sel[leafF] : "";
-  $("ask").innerHTML = `<div class="ask-k">Cosa cerchi? <button class="link" id="shuffle" title="Frase a caso" aria-label="Frase a caso"><span class="ms" aria-hidden="true">casino</span></button></div><p>Una via ${
-    sel("tipo", S.tipo || "t-tipo", TIPI, kCur, kLab)} di ${gAny ? "" : "grado "}${ // "qualsiasi grado" nel colore della parola; con una fascia "grado" resta testo normale
-    sel("grado", S.tipo || "t-grado", [["", "qualsiasi grado"], ...bands.map(([i, b]) => [i, b.l])], gCur, gLab, ",")} esposta a ${
+  $("ask").innerHTML = `<div class="ask-k">Cerca fra ${fmt(rows.length)} vie lunghe su ${fmt(new Set(rows.map(r => r.Gruppo + "|" + r.Parete)).size)} pareti <button class="link" id="shuffle" title="Frase a caso" aria-label="Frase a caso"><span class="ms" aria-hidden="true">casino</span></button></div><p>Una via ${
+    sel("tipo", "t-tipo", TIPI, kCur, tipoLab())} di ${gAny ? "" : "grado "}${ // "qualsiasi grado" nel colore della parola; con una fascia "grado" resta testo normale
+    sel("grado", "t-grado", [["", "qualsiasi grado"], ...bands.map(([i, b]) => [i, b.l])], gCur, gLab, ",")} esposta a ${
     sel("exp", "t-exp", EXPS.map(([l], i) => [String(i), l]), eCur < 0 ? undefined : String(eCur), S.exp.size === 1 ? [...S.exp][0] : DIRS.filter(d => S.exp.has(d)).map(d => DIR_SHORT[DIRS.indexOf(d)]).join(" | "), ",")} da chiudere in ${
     sel("tempo", "t-time", times.map(([i, l]) => [i, l]), tCur, rangeLabel("tot"), ".")}</p>`;
   // la parola "zona" sta nel titolo, con la sua preposizione: "Domani si scala sulle Pale di S. Martino?"
@@ -866,16 +865,14 @@ function renderAsk(n) {
 }
 $("ask").addEventListener("click", e => {
   if (!e.target.closest("#shuffle")) return;
-  // parole a caso, una alla volta nell'ordine della frase: grado e zona dipendono dalle parole prima.
-  // Una frase senza vie si rifà (max 20 volte); una sola voce nella cronologia.
-  for (let n = 0; n < 20; n++) {
-    for (const k in GRADES) S.range[k] = [0, last(k)]; // gradi da zero: un tipo nuovo non eredita la fascia della scala di prima
-    for (const w of ["tipo", "grado", "exp", "tempo", "zona"]) {
-      render();
-      const o = [...document.querySelector(`.ask [data-ask=${w}]`).options].filter(o => !o.disabled);
-      setAsk(w, o[Math.floor(Math.random() * o.length)].value);
-    }
-    if (pick().length) break;
+  // frase da zero, poi parole a caso in ordine a caso: alla prima scelta senza vie si toglie l'ultima e ci si ferma; una sola voce nella cronologia
+  const ws = [["tipo", ""], ["grado", ""], ["exp", "0"], ["tempo", "0"], ["zona", ""]];
+  ws.forEach(([w, v]) => setAsk(w, v));
+  for (const [w] of ws.sort(() => Math.random() - .5)) { // ponytail: sort casuale non uniforme, basta per 5 parole
+    render(); // le voci di grado e zona dipendono dalle parole già scelte
+    const o = [...document.querySelector(`.ask [data-ask=${w}]`).options].filter(o => !o.disabled), keep = structuredClone(S);
+    setAsk(w, o[Math.floor(Math.random() * o.length)].value);
+    if (!pick().length) { Object.assign(S, keep); break; }
   }
   update("dice");
 });
@@ -883,8 +880,8 @@ document.querySelector(".ask").addEventListener("change", e => { if (!e.target.d
 function setAsk(ask, v) {
   if (ask === "tipo") {
     // tra artificiale e gli altri tipi la parola "grado" cambia scala: i gradi ripartono da tutti
-    if ((S.tipo === "art") !== (v === "art")) for (const k in GRADES) S.range[k] = [0, last(k)];
-    S.tipo = v; v ? S.off.delete(v) : S.off.clear(); // "qualsiasi tipo" riaccende tutte le scale
+    if ((askScales()[0] === "art") !== (v === "art")) for (const k in GRADES) S.range[k] = [0, last(k)];
+    S.off = new Set(v ? Object.keys(GRADES).filter(k => k !== v) : []); // un tipo = solo la sua scala accesa; "qualsiasi" le riaccende tutte
   } else if (ask === "grado") {
     if (v === "") for (const k in GRADES) S.range[k] = [0, last(k)]; // "qualsiasi" azzera anche l'artificiale sommato
     else for (const [k, b] of Object.entries(BANDS[v])) if (askScales().includes(k)) S.range[k] = bandRange(k, b); // solo le scale della frase: "facile" con tipo qualsiasi non tocca l'artificiale
@@ -1079,14 +1076,14 @@ function pickNode(i) {
   SELECTS.forEach((f, j) => S.sel[f] = j <= (was ? k - 1 : k) ? n.r[f] : "");
 }
 
-// quadrante dei filtri: per ogni direzione un'area del clic, un'ombra lunga come le vie in tutto e una barra lunga come le vie con gli altri filtri.
-// Come gli istogrammi: lunghezza sui conteggi originali, 2 unità di base, niente per 0 vie; con una scelta le direzioni non scelte restano solo ombra.
+// quadrante dei filtri: per ogni direzione un'area del clic e una barra lunga come le vie con gli altri filtri.
+// Lunghezza sulla direzione più piena con i filtri di ora (niente ombra dei conteggi originali), 2 unità di base, niente per 0 vie.
 function renderDial(c) {
-  const R = 64, r0 = 19, top = Math.max(1, ...DIRS.map(d => ALL.exp[d] || 0)), len = n => n && r0 + 2 + (R - r0 - 2) * Math.min(1, n / top);
+  const R = 64, r0 = 19, top = Math.max(1, ...DIRS.map(d => c[d] || 0)), len = n => n && r0 + 2 + (R - r0 - 2) * Math.min(1, n / top);
   $("dial").innerHTML = `<svg class="dial" viewBox="-90 -90 180 180" role="group" aria-label="Esposizione">${DIRS.map((d, i) => {
     const on = S.exp.has(d), off = S.exp.size && !on, v = c[d] || 0, t = ALL.exp[d] || 0, [x, y] = pt(i * Math.PI / 4, 76), tip = `${d}: ${v} vie su ${t}`;
     return `<g class="${on ? "on" : off ? "off" : ""}" style="--k:var(--e${SUN[i]})" data-exp="${d}" data-tip="${tip}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${tip}">
-      <path class="hit" d="${wedge(i, R, r0, 3)}"/>${t ? `<path class="all" d="${wedge(i, len(t), r0, 3)}"/>` : ""}${v ? `<path class="bar" d="${wedge(i, len(v), r0, 3)}"/>` : ""}<text x="${x}" y="${y}">${DIR_SHORT[i]}</text></g>`;
+      <path class="hit" d="${wedge(i, R, r0, 3)}"/>${v ? `<path class="bar" d="${wedge(i, len(v), r0, 3)}"/>` : ""}<text x="${x}" y="${y}">${DIR_SHORT[i]}</text></g>`;
   }).join("")}</svg>`;
 }
 
@@ -1127,9 +1124,9 @@ document.addEventListener("click", e => {
 });
 function clear(id) {
   if (DIMS[id]) { S.range[id] = [0, last(id)]; S.off.delete(id); }
-  else if (id.startsWith("off:")) S.off.delete(id.slice(4));
+  else if (id === "off") S.off.clear();
+  else if (id === "grado") for (const k of askScales()) S.range[k] = [0, last(k)];
   else if (id.startsWith("sel:")) S.sel[id.slice(4)] = "";
-  else if (id === "tipo") S.tipo = "";
   else if (id === "exp") S.exp.clear();
 }
 $("reset2").onclick = () => { const {sort, dir} = S; defaults(); Object.assign(S, {sort, dir}); update(); };
